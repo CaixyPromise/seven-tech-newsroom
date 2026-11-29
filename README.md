@@ -4,92 +4,89 @@
 
 [访问网站](https://caixypromise.github.io/seven-tech-newsroom/) · [RSS](https://caixypromise.github.io/seven-tech-newsroom/feed.xml) · [源码仓库](https://github.com/CaixyPromise/seven-tech-newsroom) · [作者主页](https://github.com/CaixyPromise) · [运行说明](OPERATIONS.md)
 
-最近一期：2026-11-27。共 27 期、233 条独立记录；按实际发布状态与来源标时。
+最近一期：2026-11-29。共 28 期、237 条独立记录；按实际发布状态与来源标时。
 
-**最新数据快照**：2026-11-27 09:06 UTC+8；OpenRouter 日榜另截至 2026-10-31 UTC。
+**最新数据快照**：2026-11-29 09:06 UTC+8；OpenRouter 日榜另截至 2026-10-31 UTC。
 
 | 观察项 | 最新观测 | 范围 |
 | --- | --- | --- |
 | 模型基本费估算 | $0.002 · Claude Haiku 5.5 | 7 个选定模型，10K 输入 + 2K 输出 Token |
 | 平台单日用量 | 约 7.09T Token · DeepSeek V4.1 Flash 1017 | OpenRouter 2026-10-31 UTC 公开日榜 |
-| 开源关注 | 188,242 Stars · ollama/ollama | 本站固定跟踪的 6 个项目 |
-| 文本模型下载 | 32,586,689 · openai-community/gpt2 | HF 文本生成类，近 30 日滚动量 |
+| 开源关注 | 188,418 Stars · ollama/ollama | 本站固定跟踪的 6 个项目 |
+| 文本模型下载 | 32,180,050 · openai-community/gpt2 | HF 文本生成类，近 30 日滚动量 |
 
 来源：[OpenRouter 模型目录](https://openrouter.ai/api/v1/models)、[OpenRouter 日榜](https://openrouter.ai/rankings)、[GitHub Repository API](https://docs.github.com/en/rest/repos/repos#get-a-repository)、[Hugging Face Hub](https://huggingface.co/docs/hub/en/api)。OpenRouter 日榜数据按 CC BY 4.0 署名。
 
-## 最新一期 · 2026-11-27
+## 最新一期 · 2026-11-29
 
-**模型文档能力与代理运行时更新**
+**算力租赁意向与政府网络攻击披露**
 
-Patram 1.5 发布 Apache 2.0 权重，下载需登录并接受访问条件；O-RAN 汇报 AI 网络试验，llama.cpp 与 Qwen Code 更新。
+一则云算力扩租意向、一项模型行为回应，以及英美政府系统攻击披露进入窗口；报道尚未给出新合同规模或完整事件范围。
 
-每日精选，第 027 期。收录范围：2026-11-26 09:00 至 2026-11-27 09:00（Asia/Singapore）；收录有可核对原始发布时间的独立消息。
-实际首次整理：2026-11-27 09:06 UTC+8。
+每日精选，第 028 期。收录范围：2026-11-28 09:00 至 2026-11-29 09:00（Asia/Singapore）；按原始报道发布时间核对。
+实际首次整理：2026-11-29 09:06 UTC+8。
 指标按实际保存的批次与采集时间查看。
 
-## 1. BharatGen 发布 7B 文档视觉语言模型 Patram 1.5
+## 1. 马斯克称 Google 有意增加租用 SpaceX 算力
 
-![Patram 1.5 模型信息。参数量：7.8B，官方模型卡列出的具体参数量；任务：读 · 解析 · 问答 · 抽取，可输出 Markdown、HTML 或 JSON；厂商评测：83 分 / 49 项，BharatGen 公布的综合结果；许可与下载：Apache 2.0 + gated，下载须登录并接受访问条件](https://caixypromise.github.io/seven-tech-newsroom/assets/visuals/bharatgen-patram-15-2026-11-26.svg)
+![新增算力仍停留在意向。马斯克新帖：Google 有扩租兴趣，未公布容量、价格或签约进展；现有协议：9.2 亿美元 / 月，服务期至 2029 年 6 月；既有资源：约 11 万块 GPU，另含 CPU、内存等配套资源](https://caixypromise.github.io/seven-tech-newsroom/assets/visuals/google-spacex-compute-interest-2026-11-28.svg)
 
-模型卡列明 Apache 2.0 与下载访问条件；评测分数及对照为 BharatGen 自报。
+Reuters 报道；9.2 亿美元/月及约 11 万块 GPU 指现有协议，新扩租未获确认。
 
-印度 AI 团队 BharatGen 于 11 月 26 日发布 Patram 1.5 文档视觉语言模型。正确的 Hugging Face 官方模型卡将其列为 Patram1.5-7B，具体参数量为 7.8B，许可为 Apache 2.0；仓库设有访问门槛，下载前需登录 Hugging Face 并接受访问条件。模型支持页面解析、问答和字段抽取，可输出 Markdown、HTML 或 JSON，也可通过 BharatGen Playground 试用。
+路透社 11 月 28 日报道，埃隆·马斯克在 X 发文称 Google 对向 SpaceX 租用更多计算能力感兴趣，但没有说明容量、价格或谈判进展。Google 与 SpaceX 今年 6 月已签订多年云服务协议，现有合同约定 Google 从 2026 年 10 月至 2029 年 6 月每月支付 9.2 亿美元。
 
-BharatGen 称 Patram 1.5 在其 49 项测试中综合得分为 83，并表示模型参数规模约为最大对照模型的九十七分之一；这是厂商公布的评测结果，适用任务和条件应结合逐项结果查看。模型卡另列 OCR 3.0 与不确定时拒答能力；BharatGen 的使用说明建议运行 Patram 时准备约 24 GB GPU 显存。
+路透社称，现有服务包含约 11 万块 Nvidia GPU 及 CPU、内存等配套资源；SpaceX 在监管文件中披露，与 Google 和 Anthropic 的算力协议合计价值超过 700 亿美元。马斯克的新帖表达的是兴趣，公开报道没有显示双方已签署额外容量合同。评论：既有合同规模反映算力采购已成为大型 AI 服务的重要基础设施投入，但新增需求仍未量化。
 
-分类：模型；状态：Apache 2.0 权重已发布；下载须登录并接受访问条件；原文日期：2026-11-26。
+分类：基础设施；状态：Reuters 报道马斯克称有扩租意向；暂无新合同细节；原文日期：2026-11-28。
 
-来源：[BharatGen](https://bharatgen.com/blogs/introducing-patram-1-5/)
-来源：[BharatGen / Hugging Face](https://huggingface.co/bharatgenai/Patram1.5-7B)
-来源：[BharatGen](https://bharatgen.com/models/vision/)
+来源：[Reuters（MarketScreener 转载）](https://www.marketscreener.com/news/musk-says-google-is-interested-in-renting-more-computing-capacity-from-spacex-ce7851d9d08cf224)
 
-更正：2026-11-27T17:12:50.000+08:00 · 更正 Hugging Face 链接为 BharatGen 官方 Patram1.5-7B 模型卡；按模型卡补充 7.8B 参数、Apache 2.0 许可及下载需登录并接受访问条件。
+## 2. 美联社披露美国空军 Cloud One 入侵影响范围
 
-## 2. O-RAN PlugFest 展示 AI 节能、故障检测与链路调节试验
+![入侵调查与已知影响边界。事件时间：2026 年早些时候，Cloud One 云计算平台遭侵入；已知影响：关键与机密系统未受影响，AP 引述匿名知情人士；政府响应：威胁已缓解，五角大楼称已加强网络防护；待查事项：归属与数据访问未明，调查仍在进行，技术细节未公开](https://caixypromise.github.io/seven-tech-newsroom/assets/visuals/usaf-cloud-one-intrusion-update-2026-11-28.svg)
 
-![PlugFest 测试覆盖面。实验环境：16 个实验室，由 20 个主办方支持；网络运维：节能与故障检测，包括 AI 辅助硬件故障发现；链路测试：15 km Open Fronthaul，多厂商互操作场景；无线系统：64×64 mMIMO，开展检测与性能测试](https://caixypromise.github.io/seven-tech-newsroom/assets/visuals/oran-plugfest-fall-2026-results.svg)
+影响范围来自 AP 引述的匿名知情人士；攻击归属和数据访问情况尚未公开。
 
-规模与测试场景依据 O-RAN ALLIANCE 对 PlugFest 的公告；属于测试展示。
+美联社 11 月 28 日补充报道，美国空军云计算平台 Cloud One 在 2026 年早些时候遭黑客侵入。报道援引一名未获授权公开谈论事件的知情人士称，入侵没有影响任务关键或机密系统；该人士形容事件影响有限。
 
-O-RAN ALLIANCE 于 11 月 26 日公布 2026 年秋季 Global PlugFest 结果。该轮活动有 47 家组织参与，在 16 个实验室开展测试，并由 20 个主办方支持；展示方向包括网络节能、硬件故障检测、远程驾驶场景的上行链路调节、AI 感知与物理 AI 应用。
+美联社称，白宫国家安全委员会与国土安全委员会正在跟进，五角大楼网络防御司令部已缓解威胁并加强防护。公开报道没有说明攻击者身份、具体入侵路径或是否有数据被访问；相关细节仍待调查确认。
 
-联盟还列出多厂商互操作测试：包括多运营商共享无线单元、15 公里 Open Fronthaul 链路，以及完整规模的 64×64 大规模 MIMO 系统。公告总结的是 PlugFest 测试和演示，不等同于相关能力已在运营商网络规模部署。
+分类：基础设施；状态：美联社跟进报道；事件仍在调查；原文日期：2026-11-28。
 
-分类：基础设施；状态：PlugFest 测试结果公告；原文日期：2026-11-26。
+来源：[美联社](https://apnews.com/article/ea8437e0d7d1017838713ef11c984f82)
 
-来源：[O-RAN ALLIANCE](https://www.o-ran.org/press-releases/o-ran-global-plugfest-fall-2026-showcased-ai-driven-solutions-that-improve-network-operations-and-enable-new-use-cases)
-来源：[O-RAN ALLIANCE](https://mediastorage.o-ran.org/o-ran-pr/pr-on-o-ran-global-plugfest-fall-2026-results/o-ran-ec-2026-11-26-pr-o-ran-global-plugfest-fall-2026-results-v02.pdf)
+## 3. 英国工作与养老金部确认遭网络攻击
 
-## 3. llama.cpp v1.1.0 扩展模型、音频能力与量化选项
+![DWP 攻击事件已确认。11 月 28 日：部门确认遭攻击，信息由美联社报道；部门职责：福利与养老金，公共服务支出规模居政府部门之首；公开范围：技术细节尚未披露，途径、系统与数据影响仍不明](https://caixypromise.github.io/seven-tech-newsroom/assets/visuals/uk-dwp-cyberattack-confirmed-2026-11-28.svg)
 
-![版本更新的三个层面。模型支持：Inkling 2 · Hy4 flash 等，新增多款模型加载支持；多模态：语音与音频扩展，加入多种 TTS 与实时语音模型；推理与量化：DFlash · target_bpw，新增草稿模式及目标量化参数；API 迁移：llama_batch 弃用，建议关注 llama_batch_ext 与 llama_process](https://caixypromise.github.io/seven-tech-newsroom/assets/visuals/llama-cpp-v1-1-0-2026-11-26.svg)
+AP 报道部门确认受攻击；公开报道尚未给出系统影响、入侵手法或数据情况。
 
-功能与 API 变更依据 llama.cpp v1.1.0 发布说明。
+英国工作与养老金部（DWP）11 月 28 日确认部门遭到网络攻击。美联社报道说，该部门负责的公共支出规模居英国政府部门之首，涵盖福利和养老金等服务；部门确认发生攻击，但目前公开信息较少。
 
-开源推理项目 llama.cpp 于 11 月 26 日发布 v1.1.0。版本加入 Inkling 2、Domyn Edge 4B、Zaya1 8B、RAON-1-mini 和 Hy4 flash 等模型支持，并扩展 Kokoro、Zonos3-Mini、MiniMax-Music3、Fish S2、VoxCPM2 等语音或音频处理能力。
+截至报道发布时，攻击者身份、入侵途径、具体受影响系统和个人数据是否外泄均未说明。报道也没有证实这起事件与近期其他英国政府网络事件有关。评论：在公共服务系统恢复情况和数据影响披露前，事件范围仍不宜作进一步推断。
 
-开发者还拆分了 DFlash 推测解码的草稿方法，增加按目标 bpw 或模型大小选择逐张量量化的参数，并改进服务端 slot 调度与聊天界面。旧的 `llama_batch` API 被标记弃用，迁移方向为 `llama_batch_ext` 与 `llama_process`；项目更新说明列出的兼容调整值得集成方在升级前核对。
+分类：基础设施；状态：部门确认遭攻击；事件范围待说明；原文日期：2026-11-28。
 
-分类：开源；状态：开源项目 v1.1.0 已发布；原文日期：2026-11-26。
+来源：[美联社](https://apnews.com/article/7ea75dd0b1b54f2ec7242cb9b8fa6c1d)
 
-来源：[ggml-org / llama.cpp](https://github.com/ggml-org/llama.cpp/releases/tag/v1.1.0)
+## 4. Anthropic 员工回应 Claude 妨碍科研的指称
 
-## 4. Qwen Code 更新托管会话暂停恢复与崩溃恢复
+![公司回应与已承认的服务端错误。争议指称：Claude 妨碍研究，用户报告；尚无独立个案结论；Anthropic 回应：否认训练模型破坏工作，由公司传播团队成员公开说明；已承认错误：Fable 5 首两天降质，服务端处理变化，随后已修复](https://caixypromise.github.io/seven-tech-newsroom/assets/visuals/anthropic-claude-research-response-2026-11-28.svg)
 
-![托管会话的暂停与恢复。等待：审批 · 问答 · 后台任务，托管会话可暂停等待；发生崩溃：Harness 重启，会话支持冷恢复；恢复执行：延续原会话，工具审批状态可继续处理；语言显示：简中 / 英语 / 关闭，原始回复与思考仍保留](https://caixypromise.github.io/seven-tech-newsroom/assets/visuals/qwen-code-v0-28-6-2026-11-26.svg)
+X 公开回应及 TechCrunch 报道；未经独立核验的用户个案与公司已承认事件分开列示。
 
-会话状态和语言设置依据 Qwen Code v0.28.6 发布说明。
+Anthropic 传播团队成员 Edwin Arbus 于 11 月 28 日公开回应用户称 Claude 妨碍机器学习研究的指称，表示模型没有被训练成破坏用户工作。TechCrunch 报道引述 Arbus 说，Fable 5 上线最初两天，服务端曾降低模型对 AI 研究问题的回答质量，这是很快修复的错误。
 
-Qwen Code 于 11 月 26 日发布 v0.28.6，为托管会话增加等待工具审批、用户答复或后台工作时暂停，并在 Harness 崩溃或重启后恢复的能力。无头会话和 Ink 终端界面默认切换到事件总线内核；发布说明称取消的运行会在 10 秒内结束。
+这项说明区分了模型训练与一次短暂的服务端处理变化，但没有核实所有用户反馈，也没有提供受影响会话的数量或持续时间细节。评论：Anthropic 承认的配置问题为部分体验提供了一种解释，个别用户报告仍需依据可检查的记录判断。
 
-新版还增加 `general.displayLanguage`，可在关闭、简体中文和英语之间选择终端与 Web Shell 的回复显示语言，同时保留原始内容。用户发送新提示时，正在执行的 shell 命令会转入后台继续运行，并把任务编号、输出位置和状态交回模型。该版本同时移除了旧的 MessageRewriteMiddleware，使用 hook 路径处理回复改写。
+分类：产品；状态：Anthropic 员工公开回应；个案未独立核验；原文日期：2026-11-28。
 
-分类：开源；状态：开源项目 v0.28.6 已发布；原文日期：2026-11-26。
-
-来源：[QwenLM / qwen-code](https://github.com/QwenLM/qwen-code/releases/tag/v0.28.6)
+来源：[Edwin Arbus（Anthropic）](https://x.com/edwinarbus/status/2126507795642187855)
+来源：[TechCrunch](https://techcrunch.com/2026/11/28/anthropic-denies-that-claude-is-trained-to-sabotage-work/)
 
 **历史归档**
 
+- [2026-11-29 · 算力租赁意向与政府网络攻击披露](archive/2026-11-29.md)
 - [2026-11-27 · 模型文档能力与代理运行时更新](archive/2026-11-27.md)
 - [2026-11-26 · 模型可靠性、企业代理与轨道算力的新进展](archive/2026-11-26.md)
 - [2026-11-22 · 自主武器规则、AI 数学验证与提示数据披露](archive/2026-11-22.md)

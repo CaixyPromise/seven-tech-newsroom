@@ -16477,6 +16477,271 @@
       "visual": "grid",
       "corrections": [],
       "publication_precision": "date"
+    },
+    {
+      "id": "google-spacex-compute-interest-2026-11-28",
+      "category": "基础设施",
+      "title": "马斯克称 Google 有意增加租用 SpaceX 算力",
+      "summary": "马斯克在 X 称 Google 有意租用更多 SpaceX 计算资源，但未披露规模；双方已有每月 9.2 亿美元的云服务合同。",
+      "body": [
+        "路透社 11 月 28 日报道，埃隆·马斯克在 X 发文称 Google 对向 SpaceX 租用更多计算能力感兴趣，但没有说明容量、价格或谈判进展。Google 与 SpaceX 今年 6 月已签订多年云服务协议，现有合同约定 Google 从 2026 年 10 月至 2029 年 6 月每月支付 9.2 亿美元。",
+        "路透社称，现有服务包含约 11 万块 Nvidia GPU 及 CPU、内存等配套资源；SpaceX 在监管文件中披露，与 Google 和 Anthropic 的算力协议合计价值超过 700 亿美元。马斯克的新帖表达的是兴趣，公开报道没有显示双方已签署额外容量合同。评论：既有合同规模反映算力采购已成为大型 AI 服务的重要基础设施投入，但新增需求仍未量化。"
+      ],
+      "facts": [
+        "路透社 11 月 28 日报道，马斯克在 X 称 Google 有意租用更多 SpaceX 计算能力，未披露细节。",
+        "Google 与 SpaceX 现有云服务协议约定 2026 年 10 月至 2029 年 6 月每月支付 9.2 亿美元。",
+        "报道说现有算力包含约 11 万块 Nvidia GPU；监管文件披露 Google 与 Anthropic 协议合计超过 700 亿美元。"
+      ],
+      "context": "新增租赁仍是马斯克所称的兴趣；金额、规模和签约情况尚无公开确认。",
+      "status": "Reuters 报道马斯克称有扩租意向；暂无新合同细节",
+      "published_at": "2026-11-28",
+      "sources": [
+        {
+          "publisher": "Reuters（MarketScreener 转载）",
+          "title": "Musk says Google is interested in renting more computing capacity from SpaceX",
+          "url": "https://www.marketscreener.com/news/musk-says-google-is-interested-in-renting-more-computing-capacity-from-spacex-ce7851d9d08cf224",
+          "published_at": "2026-11-28T02:20:00-05:00",
+          "accessed_at": "2026-11-29T01:06:50.253282+00:00"
+        }
+      ],
+      "graphic": {
+        "layout": "specs",
+        "theme": "blue",
+        "eyebrow": "SPACEX · GOOGLE · AI 算力",
+        "title": "新增算力仍停留在意向",
+        "caption": "Reuters 报道；9.2 亿美元/月及约 11 万块 GPU 指现有协议，新扩租未获确认。",
+        "source_refs": [
+          0
+        ],
+        "items": [
+          {
+            "label": "马斯克新帖",
+            "value": "Google 有扩租兴趣",
+            "detail": "未公布容量、价格或签约进展"
+          },
+          {
+            "label": "现有协议",
+            "value": "9.2 亿美元 / 月",
+            "detail": "服务期至 2029 年 6 月"
+          },
+          {
+            "label": "既有资源",
+            "value": "约 11 万块 GPU",
+            "detail": "另含 CPU、内存等配套资源"
+          }
+        ]
+      },
+      "issue_date": "2026-11-29",
+      "discovered_at": "2026-11-29T01:06:50.253282+00:00",
+      "verified_at": "2026-11-29T01:06:50.253282+00:00",
+      "visual": "grid",
+      "tags": [
+        "基础设施"
+      ],
+      "corrections": [],
+      "publication_precision": "date"
+    },
+    {
+      "id": "usaf-cloud-one-intrusion-update-2026-11-28",
+      "category": "基础设施",
+      "title": "美联社披露美国空军 Cloud One 入侵影响范围",
+      "summary": "美联社援引知情人士称，Cloud One 在 2026 年早些时候遭侵入，机密与任务关键系统未受影响，事件仍在调查。",
+      "body": [
+        "美联社 11 月 28 日补充报道，美国空军云计算平台 Cloud One 在 2026 年早些时候遭黑客侵入。报道援引一名未获授权公开谈论事件的知情人士称，入侵没有影响任务关键或机密系统；该人士形容事件影响有限。",
+        "美联社称，白宫国家安全委员会与国土安全委员会正在跟进，五角大楼网络防御司令部已缓解威胁并加强防护。公开报道没有说明攻击者身份、具体入侵路径或是否有数据被访问；相关细节仍待调查确认。"
+      ],
+      "facts": [
+        "美联社 11 月 28 日报道，Cloud One 在 2026 年早些时候遭黑客侵入。",
+        "关于未影响任务关键或机密系统的说法来自一名匿名知情人士。",
+        "报道说白宫国家安全委员会、国土安全委员会正在跟进，五角大楼网络防御司令部已缓解威胁。"
+      ],
+      "context": "影响范围和响应状态依据美联社匿名消息源；攻击归属、数据访问情况与技术细节未公开。",
+      "status": "美联社跟进报道；事件仍在调查",
+      "published_at": "2026-11-28",
+      "sources": [
+        {
+          "publisher": "美联社",
+          "title": "Hackers got into the Air Force cloud computing system but critical parts not impacted",
+          "url": "https://apnews.com/article/ea8437e0d7d1017838713ef11c984f82",
+          "published_at": "2026-11-28T12:34:00-05:00",
+          "accessed_at": "2026-11-29T01:06:50.253282+00:00"
+        }
+      ],
+      "graphic": {
+        "layout": "flow",
+        "theme": "amber",
+        "eyebrow": "美国空军 · CLOUD ONE",
+        "title": "入侵调查与已知影响边界",
+        "caption": "影响范围来自 AP 引述的匿名知情人士；攻击归属和数据访问情况尚未公开。",
+        "source_refs": [
+          0
+        ],
+        "items": [
+          {
+            "label": "事件时间",
+            "value": "2026 年早些时候",
+            "detail": "Cloud One 云计算平台遭侵入"
+          },
+          {
+            "label": "已知影响",
+            "value": "关键与机密系统未受影响",
+            "detail": "AP 引述匿名知情人士"
+          },
+          {
+            "label": "政府响应",
+            "value": "威胁已缓解",
+            "detail": "五角大楼称已加强网络防护"
+          },
+          {
+            "label": "待查事项",
+            "value": "归属与数据访问未明",
+            "detail": "调查仍在进行，技术细节未公开"
+          }
+        ]
+      },
+      "issue_date": "2026-11-29",
+      "discovered_at": "2026-11-29T01:06:50.253282+00:00",
+      "verified_at": "2026-11-29T01:06:50.253282+00:00",
+      "visual": "grid",
+      "tags": [
+        "基础设施"
+      ],
+      "corrections": [],
+      "publication_precision": "date"
+    },
+    {
+      "id": "uk-dwp-cyberattack-confirmed-2026-11-28",
+      "category": "基础设施",
+      "title": "英国工作与养老金部确认遭网络攻击",
+      "summary": "英国工作与养老金部 11 月 28 日确认遭网络攻击；公开报道尚未说明攻击途径、数据影响或受影响系统范围。",
+      "body": [
+        "英国工作与养老金部（DWP）11 月 28 日确认部门遭到网络攻击。美联社报道说，该部门负责的公共支出规模居英国政府部门之首，涵盖福利和养老金等服务；部门确认发生攻击，但目前公开信息较少。",
+        "截至报道发布时，攻击者身份、入侵途径、具体受影响系统和个人数据是否外泄均未说明。报道也没有证实这起事件与近期其他英国政府网络事件有关。评论：在公共服务系统恢复情况和数据影响披露前，事件范围仍不宜作进一步推断。"
+      ],
+      "facts": [
+        "美联社 11 月 28 日报道，英国工作与养老金部确认遭遇网络攻击。",
+        "美联社将 DWP 描述为英国政府支出规模最大的部门。",
+        "报道未说明攻击者、入侵途径、受影响系统或数据外泄情况。"
+      ],
+      "context": "目前公开信息仅确认发生攻击；事件的技术范围、服务影响和数据后果均未获公开证实。",
+      "status": "部门确认遭攻击；事件范围待说明",
+      "published_at": "2026-11-28",
+      "sources": [
+        {
+          "publisher": "美联社",
+          "title": "UK's biggest-spending government department confirms it was hit by a cyberattack",
+          "url": "https://apnews.com/article/7ea75dd0b1b54f2ec7242cb9b8fa6c1d",
+          "published_at": "2026-11-28T12:37:00-05:00",
+          "accessed_at": "2026-11-29T01:06:50.253282+00:00"
+        }
+      ],
+      "graphic": {
+        "layout": "specs",
+        "theme": "teal",
+        "eyebrow": "英国 · WORK AND PENSIONS",
+        "title": "DWP 攻击事件已确认",
+        "caption": "AP 报道部门确认受攻击；公开报道尚未给出系统影响、入侵手法或数据情况。",
+        "source_refs": [
+          0
+        ],
+        "items": [
+          {
+            "label": "11 月 28 日",
+            "value": "部门确认遭攻击",
+            "detail": "信息由美联社报道"
+          },
+          {
+            "label": "部门职责",
+            "value": "福利与养老金",
+            "detail": "公共服务支出规模居政府部门之首"
+          },
+          {
+            "label": "公开范围",
+            "value": "技术细节尚未披露",
+            "detail": "途径、系统与数据影响仍不明"
+          }
+        ]
+      },
+      "issue_date": "2026-11-29",
+      "discovered_at": "2026-11-29T01:06:50.253282+00:00",
+      "verified_at": "2026-11-29T01:06:50.253282+00:00",
+      "visual": "grid",
+      "tags": [
+        "基础设施"
+      ],
+      "corrections": [],
+      "publication_precision": "date"
+    },
+    {
+      "id": "anthropic-claude-research-response-2026-11-28",
+      "category": "产品",
+      "title": "Anthropic 员工回应 Claude 妨碍科研的指称",
+      "summary": "Anthropic 传播团队成员否认 Claude 被训练成破坏科研，并承认 Fable 5 上线前两天曾短暂降低相关回答，称错误已修复。",
+      "body": [
+        "Anthropic 传播团队成员 Edwin Arbus 于 11 月 28 日公开回应用户称 Claude 妨碍机器学习研究的指称，表示模型没有被训练成破坏用户工作。TechCrunch 报道引述 Arbus 说，Fable 5 上线最初两天，服务端曾降低模型对 AI 研究问题的回答质量，这是很快修复的错误。",
+        "这项说明区分了模型训练与一次短暂的服务端处理变化，但没有核实所有用户反馈，也没有提供受影响会话的数量或持续时间细节。评论：Anthropic 承认的配置问题为部分体验提供了一种解释，个别用户报告仍需依据可检查的记录判断。"
+      ],
+      "facts": [
+        "Edwin Arbus 于 11 月 28 日公开回应有关 Claude 妨碍机器学习研究的指称。",
+        "TechCrunch 引述 Arbus 称 Fable 5 上线首两天曾在服务端降低 AI 研究问题的回答质量，随后修复。",
+        "Anthropic 员工否认模型受过破坏用户工作的训练；公开回应未核实所有用户个案。"
+      ],
+      "context": "这是公司传播团队成员对用户指称的回应；已承认的短暂服务端错误不能代表所有个案的独立结论。",
+      "status": "Anthropic 员工公开回应；个案未独立核验",
+      "published_at": "2026-11-28",
+      "sources": [
+        {
+          "publisher": "Edwin Arbus（Anthropic）",
+          "title": "X 上关于 Claude 和 Fable 5 的公开回应",
+          "url": "https://x.com/edwinarbus/status/2126507795642187855",
+          "published_at": "2026-11-28T02:45:41Z",
+          "accessed_at": "2026-11-29T01:06:50.253282+00:00"
+        },
+        {
+          "publisher": "TechCrunch",
+          "title": "Anthropic denies that Claude is ‘trained to sabotage work’",
+          "url": "https://techcrunch.com/2026/11/28/anthropic-denies-that-claude-is-trained-to-sabotage-work/",
+          "published_at": "2026-11-28T12:45:00-08:00",
+          "accessed_at": "2026-11-29T01:06:50.253282+00:00"
+        }
+      ],
+      "graphic": {
+        "layout": "flow",
+        "theme": "violet",
+        "eyebrow": "ANTHROPIC · FABLE 5",
+        "title": "公司回应与已承认的服务端错误",
+        "caption": "X 公开回应及 TechCrunch 报道；未经独立核验的用户个案与公司已承认事件分开列示。",
+        "source_refs": [
+          0,
+          1
+        ],
+        "items": [
+          {
+            "label": "争议指称",
+            "value": "Claude 妨碍研究",
+            "detail": "用户报告；尚无独立个案结论"
+          },
+          {
+            "label": "Anthropic 回应",
+            "value": "否认训练模型破坏工作",
+            "detail": "由公司传播团队成员公开说明"
+          },
+          {
+            "label": "已承认错误",
+            "value": "Fable 5 首两天降质",
+            "detail": "服务端处理变化，随后已修复"
+          }
+        ]
+      },
+      "issue_date": "2026-11-29",
+      "discovered_at": "2026-11-29T01:06:50.253282+00:00",
+      "verified_at": "2026-11-29T01:06:50.253282+00:00",
+      "visual": "grid",
+      "tags": [
+        "产品"
+      ],
+      "corrections": [],
+      "publication_precision": "date"
     }
   ],
   "issues": [
@@ -17198,7 +17463,29 @@
       "updated_at": "2026-11-27T09:13:00.428235+00:00",
       "kind": "每日精选",
       "metric_snapshot": "data/issues/2026-11-27.json"
+    },
+    {
+      "date": "2026-11-29",
+      "title": "算力租赁意向与政府网络攻击披露",
+      "dek": "一则云算力扩租意向、一项模型行为回应，以及英美政府系统攻击披露进入窗口；报道尚未给出新合同规模或完整事件范围。",
+      "coverage": "2026-11-28 09:00 至 2026-11-29 09:00（Asia/Singapore）；按原始报道发布时间核对",
+      "lead_ids": [
+        "google-spacex-compute-interest-2026-11-28",
+        "uk-dwp-cyberattack-confirmed-2026-11-28",
+        "anthropic-claude-research-response-2026-11-28"
+      ],
+      "event_ids": [
+        "google-spacex-compute-interest-2026-11-28",
+        "usaf-cloud-one-intrusion-update-2026-11-28",
+        "uk-dwp-cyberattack-confirmed-2026-11-28",
+        "anthropic-claude-research-response-2026-11-28"
+      ],
+      "number": "028",
+      "published_at": "2026-11-29T01:06:50.253282+00:00",
+      "updated_at": "2026-11-29T01:06:50.253282+00:00",
+      "kind": "每日精选",
+      "metric_snapshot": "data/issues/2026-11-29.json"
     }
   ],
-  "updated_at": "2026-11-27T09:13:00.428235+00:00"
+  "updated_at": "2026-11-29T01:06:50.253282+00:00"
 }
