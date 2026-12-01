@@ -16742,6 +16742,370 @@
       ],
       "corrections": [],
       "publication_precision": "date"
+    },
+    {
+      "id": "mistral-clipstral-2026-11-30",
+      "category": "开源",
+      "title": "Mistral 发布 Clipstral 多模态检索模型",
+      "summary": "Mistral 发布 1.24B 参数的开源权重嵌入模型 Clipstral，可将图像、视频和多语言文本映射到同一向量空间；权重与推理代码采用 Apache 2.0 许可。",
+      "body": [
+        "Mistral 于 11 月 30 日发布 Mistral Multimodal Embed，别名 Clipstral。这款 12.4 亿参数模型把图像、视频片段和多语言文本编码到同一向量空间，面向跨媒体检索、分类和数据集整理。",
+        "公司称，模型可处理原始分辨率图像、视频帧和较长文本，权重、推理代码及技术报告已按 Apache 2.0 许可开放。Mistral 在自建的 37 项基准测试中报告了与其他开放权重编码器的比较结果；这些成绩来自厂商测试，实际效果仍取决于数据集和部署配置。"
+      ],
+      "facts": [
+        "官方页面的结构化元数据记录发布时间为 2026-11-30 12:00:18 UTC。",
+        "模型总参数为 1.24B，由 409M 视觉编码器、50M 视频时空编码器和 783M 文本编码器组成。",
+        "官方报告称使用 14 个开放权重编码器、37 项基准比较；权重、推理代码和技术报告以 Apache 2.0 发布。"
+      ],
+      "context": "模型架构和比较结果来自 Mistral；其基准不代表所有检索场景的独立评测。",
+      "status": "开放权重已发布；厂商基准结果",
+      "published_at": "2026-11-30",
+      "sources": [
+        {
+          "publisher": "Mistral",
+          "title": "Introducing Mistral Multimodal Embed",
+          "url": "https://mistral.ai/news/mistral-multimodal-embed/",
+          "accessed_at": "2026-12-01T03:23:46.343055+00:00",
+          "published_at": "2026-11-30"
+        }
+      ],
+      "graphic": {
+        "layout": "specs",
+        "theme": "teal",
+        "eyebrow": "MISTRAL · CLIPSTRAL",
+        "title": "一个向量空间覆盖图像、视频与文本",
+        "caption": "参数、输入和许可来自 Mistral 发布页；对比成绩为厂商自测。",
+        "source_refs": [
+          0
+        ],
+        "items": [
+          {
+            "label": "模型规模",
+            "value": "1.24B 参数",
+            "detail": "视觉 409M · 视频 50M · 文本 783M"
+          },
+          {
+            "label": "输入",
+            "value": "图像 / 视频 / 多语言文本",
+            "detail": "图像保留原始分辨率；视频按片段编码"
+          },
+          {
+            "label": "用途",
+            "value": "检索与分类",
+            "detail": "也可用于去重和数据集整理"
+          },
+          {
+            "label": "授权",
+            "value": "Apache 2.0",
+            "detail": "权重、推理代码与技术报告已开放"
+          }
+        ]
+      },
+      "issue_date": "2026-12-01",
+      "discovered_at": "2026-12-01T03:23:46.343055+00:00",
+      "verified_at": "2026-12-01T03:25:24.571152+00:00",
+      "visual": "grid",
+      "tags": [
+        "开源"
+      ],
+      "corrections": [],
+      "publication_precision": "date"
+    },
+    {
+      "id": "nvidia-israel-ai-factories-2026-11-30",
+      "category": "基础设施",
+      "title": "NVIDIA 与合作方公布以色列 AI 算力建设计划",
+      "summary": "NVIDIA 表示将与 Crusoe、Highrise AI、Nebius 和 SDS AI 在以色列分阶段部署超过 20 万块 GPU，建设计划延续至 2030 年。",
+      "body": [
+        "NVIDIA 于 11 月 30 日宣布，将与 Crusoe、Highrise AI、Nebius 和 SDS AI 在以色列建设 AI 数据中心，计划分阶段部署超过 20 万块 Blackwell 与 Rubin GPU，相关设施预计到 2030 年陆续上线。",
+        "NVIDIA 称，项目已启动，目标是让当地企业、初创公司和研究人员获得训练与推理算力。公告中的总规模和上线时间属于合作方建设计划；各参与方的容量、资金与具体进度仍需以项目落地情况为准。"
+      ],
+      "facts": [
+        "NVIDIA 11 月 30 日公告称，四家合作方计划在以色列部署超过 200,000 块 GPU，分阶段至 2030 年上线。",
+        "计划使用 Blackwell 与 Rubin GPU，并配套 Grace、Vera CPU 及 NVIDIA 网络产品。",
+        "公告称建设已在进行；NVIDIA 将设施面向以色列初创企业、企业和研究人员。"
+      ],
+      "context": "总 GPU 数、技术配置和项目效益是 NVIDIA 公告中的规划与公司主张，不能视为已投运容量。",
+      "status": "建设计划；分阶段至 2030 年",
+      "published_at": "2026-11-30",
+      "sources": [
+        {
+          "publisher": "NVIDIA",
+          "title": "NVIDIA and Partners Power Israel’s AI Infrastructure Buildout",
+          "url": "https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-and-Partners-Power-Israels-AI-Infrastructure-Buildout/default.aspx",
+          "accessed_at": "2026-12-01T03:23:46.343055+00:00",
+          "published_at": "2026-11-30"
+        },
+        {
+          "publisher": "Associated Press",
+          "title": "Nvidia and others unveil plans for AI factory build-out in Israel",
+          "url": "https://apnews.com/article/eb8da43ddb57206f53777f53a6b877fe",
+          "accessed_at": "2026-12-01T03:23:46.343055+00:00",
+          "published_at": "2026-11-30"
+        }
+      ],
+      "graphic": {
+        "layout": "timeline",
+        "theme": "blue",
+        "eyebrow": "ISRAEL · AI INFRASTRUCTURE",
+        "title": "四家合作方按阶段扩建算力",
+        "caption": "GPU 总量与时间表来自 NVIDIA 公告，属于计划容量。",
+        "source_refs": [
+          0
+        ],
+        "items": [
+          {
+            "label": "合作方",
+            "value": "4 家",
+            "detail": "Crusoe · Highrise AI · Nebius · SDS AI"
+          },
+          {
+            "label": "规划规模",
+            "value": "超过 200,000 块 GPU",
+            "detail": "Blackwell 与 Rubin；尚非全部投运"
+          },
+          {
+            "label": "建设状态",
+            "value": "已启动",
+            "detail": "NVIDIA 公告所述项目进度"
+          },
+          {
+            "label": "上线阶段",
+            "value": "至 2030 年",
+            "detail": "预计分阶段上线"
+          }
+        ]
+      },
+      "issue_date": "2026-12-01",
+      "discovered_at": "2026-12-01T03:23:46.343055+00:00",
+      "verified_at": "2026-12-01T03:25:24.571152+00:00",
+      "visual": "grid",
+      "tags": [
+        "基础设施"
+      ],
+      "corrections": [],
+      "publication_precision": "date"
+    },
+    {
+      "id": "ai2-olmicro-2026-11-30",
+      "category": "研究",
+      "title": "Ai2 发布五款小型模型供研究训练过程",
+      "summary": "Ai2 发布 Olmicro 模型套件，包含 2.75 亿至 27 亿参数的五款混合架构语言模型，并公开训练检查点、代码、日志和评估结果。",
+      "body": [
+        "艾伦人工智能研究所（Ai2）11 月 30 日发布 Olmicro，一个用于研究模型能力如何随规模和训练阶段变化的小型语言模型套件。套件包含五个采用共同架构和训练方案的混合模型，参数规模从 2.75 亿到 27 亿。",
+        "Ai2 同时开放训练过程中的检查点、代码、日志、评估结果和较短的架构实验，方便研究者在相近条件下比较模型变化或从中间检查点分支实验。Ai2 表示本周还会陆续公布另外三项工具；截至公告时，这些内容尚未发布。"
+      ],
+      "facts": [
+        "官方公告日期为 2026-11-30；Olmicro 包含五个模型，参数为 275M 至 2.7B。",
+        "模型使用共同架构和训练方案，目标是比较规模及训练阶段的影响。",
+        "训练检查点、代码、日志、评估结果与架构实验一并开放；Ai2 称另外三项工具将在本周公布。"
+      ],
+      "context": "公告中的其余三项属于计划发布，本期只报道已公布的 Olmicro。",
+      "status": "模型套件已发布；其余工具待发布",
+      "published_at": "2026-11-30",
+      "sources": [
+        {
+          "publisher": "Ai2",
+          "title": "One week, four new tools to help researchers study and build AI",
+          "url": "https://allenai.org/blog/beyond-the-model",
+          "accessed_at": "2026-12-01T03:23:46.343055+00:00",
+          "published_at": "2026-11-30"
+        }
+      ],
+      "graphic": {
+        "layout": "specs",
+        "theme": "violet",
+        "eyebrow": "AI2 · OLmicro",
+        "title": "同一训练方案下比较模型成长",
+        "caption": "规模与开放内容来自 Ai2；目前公布的是本周四项计划中的第一项。",
+        "source_refs": [
+          0
+        ],
+        "items": [
+          {
+            "label": "模型数量",
+            "value": "5 款",
+            "detail": "共享架构与训练方案"
+          },
+          {
+            "label": "参数范围",
+            "value": "275M–2.7B",
+            "detail": "小型混合架构语言模型"
+          },
+          {
+            "label": "开放材料",
+            "value": "检查点 / 代码 / 日志",
+            "detail": "另含评估结果与短架构实验"
+          },
+          {
+            "label": "发布进度",
+            "value": "第 1 项已公布",
+            "detail": "另外 3 项计划于本周陆续发布"
+          }
+        ]
+      },
+      "issue_date": "2026-12-01",
+      "discovered_at": "2026-12-01T03:23:46.343055+00:00",
+      "verified_at": "2026-12-01T03:25:24.571152+00:00",
+      "visual": "grid",
+      "tags": [
+        "研究"
+      ],
+      "corrections": [],
+      "publication_precision": "date"
+    },
+    {
+      "id": "reflection-project-iris-safety-2026-11-30",
+      "category": "治理",
+      "title": "Reflection 开放模型安全评测与两项防护工具",
+      "summary": "Reflection 发布开源安全评测 ISE，并开放可在生成中监测网络滥用的 Iris Cyber Probe，以及用于对话审核的 Iris Content Guard。",
+      "body": [
+        "Reflection 11 月 30 日通过 Project Iris 发布开放模型安全评测 ISE，并开放两项防护工具：Iris Cyber Probe（ICP）监测生成过程中的网络滥用，Iris Content Guard（ICG）则对完整对话进行分类审核。ISE 的提示集、评审规则和评分代码已公开。",
+        "Reflection 在内部测试中报告，ICP 在误报率设为 5% 时识别出 93.1% 的有害代理会话；公司报告其吞吐损失约 0.8%。ICG 有 287 亿总参数、32 亿激活参数，可在单张 80GB H100 上运行。上述数字来自 Reflection 自有测试，仍需外部复现；公司也提出由 NIST 制定开放权重模型的自愿安全标准。"
+      ],
+      "facts": [
+        "ISE 提供安全评测提示、评审规则和评分代码，覆盖 15 类危害。",
+        "ICP 有 350K 参数；Reflection 报告在 5% 误报率下识别 93.1% 的有害会话，吞吐损失约 0.8%。",
+        "ICG 有 28.7B 总参数、3.2B 激活参数，可运行于单张 80GB H100。",
+        "Reflection 提出请 NIST 制定自愿安全标准，并呼吁国会支持相关工作。"
+      ],
+      "context": "性能数字来自 Reflection 的内部测试；公开材料和公司提出的政策建议不等于独立验证或已采纳标准。",
+      "status": "评测及工具已开放；性能为厂商自测",
+      "published_at": "2026-11-30",
+      "sources": [
+        {
+          "publisher": "Reflection",
+          "title": "Building resilient frontier open intelligence: Releasing our safeguards and evaluations",
+          "url": "https://reflection.ai/project-iris/blog/iris-safety-release",
+          "accessed_at": "2026-12-01T03:23:46.343055+00:00",
+          "published_at": "2026-11-30"
+        },
+        {
+          "publisher": "Reflection",
+          "title": "Iris Cyber Probe: Monitoring activations for real-time detection of cyber misuse",
+          "url": "https://reflection.ai/blog/iris-cyber-probe",
+          "accessed_at": "2026-12-01T03:23:46.343055+00:00",
+          "published_at": "2026-11-30"
+        }
+      ],
+      "graphic": {
+        "layout": "specs",
+        "theme": "amber",
+        "eyebrow": "REFLECTION · PROJECT IRIS",
+        "title": "评测、生成监测与对话审核",
+        "caption": "覆盖范围、参数及性能数字由 Reflection 发布；ICP 成绩是其内部测试结果。",
+        "source_refs": [
+          0,
+          1
+        ],
+        "items": [
+          {
+            "label": "ISE",
+            "value": "15 类危害",
+            "detail": "公开提示集、规则与评分代码"
+          },
+          {
+            "label": "ICP",
+            "value": "350K 参数",
+            "detail": "生成中监测网络滥用；公司报告识别 93.1%"
+          },
+          {
+            "label": "ICP 误报设定",
+            "value": "5%",
+            "detail": "Reflection 内部测试条件"
+          },
+          {
+            "label": "ICG",
+            "value": "28.7B / 3.2B 激活",
+            "detail": "单张 80GB H100 可运行"
+          }
+        ]
+      },
+      "issue_date": "2026-12-01",
+      "discovered_at": "2026-12-01T03:23:46.343055+00:00",
+      "verified_at": "2026-12-01T03:25:24.571152+00:00",
+      "visual": "grid",
+      "tags": [
+        "治理"
+      ],
+      "corrections": [],
+      "publication_precision": "date"
+    },
+    {
+      "id": "anthropic-model-training-delay-2026-11-30",
+      "category": "治理",
+      "title": "Anthropic 延后下一模型预训练并提出监管原则",
+      "summary": "Dario Amodei 称 Anthropic 将把下一模型的预训练至少推迟六周至 1 月，以加强权重安全和对齐；文章同时提出五项 AI 立法原则。",
+      "body": [
+        "Anthropic CEO Dario Amodei 在 11 月 30 日发布的文章中表示，公司把下一模型的预训练从原计划的 11 月延后到 1 月，至少推迟六周，以加强模型权重安全和对齐工作。他称这一决定是主动采取的，并非由某起具体安全事件触发。",
+        "文章还提出风险评估、测试审计、嵌入式评估人员、限制递归自我改进速度和审慎推进前沿模型等立法方向。Amodei 同时称公司会先试行 14 天等待期，让能力显著提升的模型暂不用于增强后续模型；这是 Anthropic 的自愿措施和政策主张，不是已生效的行业规则。"
+      ],
+      "facts": [
+        "Amodei 的文章列出五项立法原则：风险评估、测试审计、嵌入式评估员、自我改进速度限制和前沿节奏管理。",
+        "Amodei 称公司将下一模型预训练从 11 月推迟到 1 月，至少六周，用于加强权重安全和对齐。",
+        "Axios 11 月 30 日报道，公司将试验在前沿模型训练后采用 14 天等待期；该措施为自愿尝试。"
+      ],
+      "context": "模型延期和公司采取的措施来自 CEO 自述；立法建议尚未成为法规，报道未披露模型名称或具体能力。",
+      "status": "公司自述与政策建议；自愿措施试行",
+      "published_at": "2026-11-30",
+      "sources": [
+        {
+          "publisher": "Dario Amodei",
+          "title": "We Must Pace the Frontier, Part 2",
+          "url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2",
+          "accessed_at": "2026-12-01T03:23:46.343055+00:00",
+          "published_at": "2026-11-30"
+        },
+        {
+          "publisher": "Axios",
+          "title": "Anthropic CEO delays model training, urges AI guardrails",
+          "url": "https://www.axios.com/2026/11/30/new-essay-pacing-ai-delay",
+          "accessed_at": "2026-12-01T03:23:46.343055+00:00",
+          "published_at": "2026-11-30"
+        }
+      ],
+      "graphic": {
+        "layout": "timeline",
+        "theme": "violet",
+        "eyebrow": "ANTHROPIC · SAFETY PACE",
+        "title": "预训练延期与安全措施的时间点",
+        "caption": "训练计划及公司自愿措施为 Amodei 自述；立法内容为政策建议。",
+        "source_refs": [
+          0,
+          1
+        ],
+        "items": [
+          {
+            "label": "原计划",
+            "value": "11 月预训练",
+            "detail": "CEO 称为原时间安排"
+          },
+          {
+            "label": "调整后",
+            "value": "推迟至 1 月",
+            "detail": "至少六周，强化权重安全与对齐"
+          },
+          {
+            "label": "自愿措施",
+            "value": "14 天等待期",
+            "detail": "训练后暂缓用于改进后续模型"
+          },
+          {
+            "label": "监管建议",
+            "value": "5 项原则",
+            "detail": "评估、审计、外部监督与速度约束等"
+          }
+        ]
+      },
+      "issue_date": "2026-12-01",
+      "discovered_at": "2026-12-01T03:23:46.343055+00:00",
+      "verified_at": "2026-12-01T03:25:24.571152+00:00",
+      "visual": "grid",
+      "tags": [
+        "治理"
+      ],
+      "corrections": [],
+      "publication_precision": "date"
     }
   ],
   "issues": [
@@ -17485,7 +17849,30 @@
       "updated_at": "2026-11-29T01:06:50.253282+00:00",
       "kind": "每日精选",
       "metric_snapshot": "data/issues/2026-11-29.json"
+    },
+    {
+      "date": "2026-12-01",
+      "title": "开放模型、安全工具与算力建设出现新进展",
+      "dek": "Mistral推出多模态检索模型，Ai2和Reflection开放研究工具；NVIDIA公布以色列算力建设计划，Anthropic宣布延后下一模型预训练并提出安全立法原则。",
+      "coverage": "2026-11-29 09:00 至 2026-12-01 09:00（Asia/Singapore）；本期补齐上次发布截点后的消息，按原始来源日期与可核对时间核实",
+      "lead_ids": [
+        "mistral-clipstral-2026-11-30",
+        "nvidia-israel-ai-factories-2026-11-30",
+        "anthropic-model-training-delay-2026-11-30"
+      ],
+      "event_ids": [
+        "mistral-clipstral-2026-11-30",
+        "nvidia-israel-ai-factories-2026-11-30",
+        "ai2-olmicro-2026-11-30",
+        "reflection-project-iris-safety-2026-11-30",
+        "anthropic-model-training-delay-2026-11-30"
+      ],
+      "number": "029",
+      "published_at": "2026-12-01T03:23:46.343055+00:00",
+      "updated_at": "2026-12-01T03:25:24.571152+00:00",
+      "kind": "每日精选",
+      "metric_snapshot": "data/issues/2026-12-01.json"
     }
   ],
-  "updated_at": "2026-11-29T01:06:50.253282+00:00"
+  "updated_at": "2026-12-01T03:25:24.571152+00:00"
 }
