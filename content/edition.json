@@ -17106,6 +17106,504 @@
       ],
       "corrections": [],
       "publication_precision": "date"
+    },
+    {
+      "id": "stepfun-step-5-release-20261201",
+      "category": "模型",
+      "title": "阶跃星辰发布 Step 5，称推理效率较 Preview 版提升",
+      "summary": "阶跃星辰推出面向智能体与日常工作的 Step 5，并开放 API。公司报告称，多个内部及公开评测较 Preview 版提升，同时减少任务输出 Token。",
+      "body": [
+        "阶跃星辰于 12 月 1 日发布旗舰模型 Step 5，面向软件工程、专业知识工作和智能体任务，并称模型现已通过 StepFun API 提供。公司公布的评测中，Step 5 在 Artificial Analysis Intelligence Index 得分为 40，高于 Preview 版的 29；在 DeepSWE 上得分为 74.8%，Preview 版为 62.0%。",
+        "阶跃星辰还报告称，Step 5 在 DeepSWE 任务中的输出 Token 比 Preview 版少 45%，12 种编程智能体框架的平均通过率由 59.8% 升至 69.2%。这些数字来自公司发布的比较结果，涵盖其公开评测与内部测试；不同测试配置的成绩不宜直接等同于用户实际项目表现。"
+      ],
+      "facts": [
+        "StepFun 官方发布页称 Step 5 于当日发布并可通过 API 使用。",
+        "官方报告 Intelligence Index 得分 40，Step 5 Preview 为 29。",
+        "官方报告 DeepSWE 得分 74.8% 对比 62.0%，输出 Token 减少 45%。",
+        "官方报告 12 种编程智能体框架平均通过率从 59.8% 到 69.2%。"
+      ],
+      "context": "评测数据为模型提供方公布的结果，其中包括内部评测；文章明确归属，不将其视作独立复测。",
+      "status": "已发布；API 可用；评测数据为厂商报告",
+      "published_at": "2026-12-01",
+      "sources": [
+        {
+          "publisher": "阶跃星辰",
+          "url": "https://www.stepfun.com/step-5",
+          "accessed_at": "2026-12-02T01:05:39.787857+00:00",
+          "published_at": "2026-12-01",
+          "title": "阶跃星辰发布 Step 5，称推理效率较 Preview 版提升"
+        }
+      ],
+      "graphic": {
+        "layout": "bars",
+        "theme": "violet",
+        "eyebrow": "STEPFUN · STEP 5",
+        "title": "官方报告的基准提升",
+        "caption": "StepFun 报告的 Intelligence Index；公司评测结果，非独立复测。",
+        "source_refs": [
+          0
+        ],
+        "axis_max": 50,
+        "items": [
+          {
+            "label": "Step 5",
+            "value": "40",
+            "detail": "Intelligence Index",
+            "amount": 40
+          },
+          {
+            "label": "Step 5 Preview",
+            "value": "29",
+            "detail": "同一厂商报告",
+            "amount": 29
+          }
+        ]
+      },
+      "issue_date": "2026-12-02",
+      "discovered_at": "2026-12-02T01:05:39.787857+00:00",
+      "verified_at": "2026-12-02T01:06:24.766402+00:00",
+      "visual": "grid",
+      "tags": [
+        "模型"
+      ],
+      "corrections": [],
+      "publication_precision": "date"
+    },
+    {
+      "id": "amazon-ergo-open-weights-20261201",
+      "category": "模型",
+      "title": "Amazon 推出开放权重模型 Ergo，聚焦编程与智能体工作",
+      "summary": "Amazon 发布可下载权重的 Ergo 模型，并在 Amazon Bedrock 提供调用。其公布的多项编程和智能体测试显示有竞争力，具体成绩来自 Amazon 自测或注明的公开榜单。",
+      "body": [
+        "Amazon 于 12 月 1 日发布 Ergo，一款面向软件工程和智能体工作流的推理模型，并称其权重已开放。开发者可在自有硬件运行或用自有数据定制；Amazon Bedrock 文档也将模型列为可调用服务，支持文本输入和输出，最长输出为 128K Token。",
+        "在 Amazon 公布的 DeepSWE 测试中，Ergo 得分为 74.2%，列于 Kimi K3.1 Pro 之后；Amazon 的 AI SWE 内部测试则报告 65.4 分。部分对照数字来自独立公开榜单，其他结果由 Amazon 执行，测试设置和数据集并不完全相同。"
+      ],
+      "facts": [
+        "Amazon 于 2026-12-01 发布 Ergo 并称其为开放权重模型。",
+        "Bedrock 模型文档标明最长输出 128K Token。",
+        "Amazon 发布页列 DeepSWE 得分 Ergo 74.2，Kimi K3.1 Pro 77.9。",
+        "Amazon 内部 AI SWE FMR-Bench 结果为 Ergo 65.4。"
+      ],
+      "context": "模型发布页的大部分测试由 Amazon 执行；单独标注的 Artificial Analysis 公开榜单结果为外部数据，结果之间的测试条件不同。",
+      "status": "已发布；开放权重及 Bedrock 可用；评测多为厂商报告",
+      "published_at": "2026-12-01",
+      "sources": [
+        {
+          "publisher": "Amazon",
+          "url": "https://www.aboutamazon.com/amazon-ergo",
+          "accessed_at": "2026-12-02T01:05:39.787857+00:00",
+          "published_at": "2026-12-01",
+          "title": "Amazon 推出开放权重模型 Ergo，聚焦编程与智能体工作"
+        },
+        {
+          "publisher": "AWS 文档",
+          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html",
+          "accessed_at": "2026-12-02T01:05:39.787857+00:00",
+          "published_at": "2026-12-01",
+          "title": "Amazon 推出开放权重模型 Ergo，聚焦编程与智能体工作"
+        }
+      ],
+      "graphic": {
+        "layout": "specs",
+        "theme": "blue",
+        "eyebrow": "AMAZON ERGO",
+        "title": "模型定位与发布条件",
+        "caption": "模型性能数字来自 Amazon 发布页；开放权重可自行部署，Bedrock 为托管调用。",
+        "source_refs": [
+          0,
+          1
+        ],
+        "items": [
+          {
+            "label": "任务方向",
+            "value": "编程与智能体",
+            "detail": "企业软件工程工作流"
+          },
+          {
+            "label": "权重",
+            "value": "开放",
+            "detail": "可下载后自行运行或定制"
+          },
+          {
+            "label": "托管服务",
+            "value": "Amazon Bedrock",
+            "detail": "模型服务已列为 Active"
+          },
+          {
+            "label": "最大输出",
+            "value": "128K Token",
+            "detail": "AWS 模型卡参数"
+          }
+        ]
+      },
+      "issue_date": "2026-12-02",
+      "discovered_at": "2026-12-02T01:05:39.787857+00:00",
+      "verified_at": "2026-12-02T01:06:24.766402+00:00",
+      "visual": "grid",
+      "tags": [
+        "模型"
+      ],
+      "corrections": [],
+      "publication_precision": "date"
+    },
+    {
+      "id": "amazon-trainium3sr-trainium4-20261201",
+      "category": "基础设施",
+      "title": "Amazon 更新 Trainium 芯片路线，并公布推理加速方案",
+      "summary": "Amazon 发布 Trainium3SR 推理系统并更新 Trainium4 规格进展，同时推出 Graviton5 实例和 Nitro v7。Trainium3SR 处于有限预览，Trainium4 计划于 2027 年下半年推出。",
+      "body": [
+        "Amazon 于 12 月 1 日公布自研芯片更新：Trainium3SR 将 Trainium3 与一颗 SRAM 芯片组合，由前者处理提示预填充、后者承担逐 Token 解码；公司称该系统已进入有限预览。Amazon 以 Ergo 展示性能，称组合运行时最高可达每秒 2,200 个输出 Token，约为 Ergo 标准速度的五倍。",
+        "Amazon 同时表示 Trainium4 目标已从相对 Trainium3 的 6 倍计算能力提高至 10 倍，内存带宽目标为 5 倍，产品计划在 2027 年下半年推出。公告还包括六款 Graviton5 实例和 Nitro v7；其中 Trainium4 性能、能效与成本数字均为厂商当前估算或测试结果。"
+      ],
+      "facts": [
+        "Trainium3SR 将 Trainium3 与 SRAM 芯片组成双芯片推理系统，现为有限预览。",
+        "Amazon 称 Ergo 在 Trainium3 与 Trainium3SR 上最高输出 2,200 Token/秒。",
+        "Amazon 称 Trainium4 目标为 Trainium3 的 10 倍计算能力、5 倍内存带宽和 2 倍内存容量。",
+        "Trainium4 预计 2027 年下半年推出。"
+      ],
+      "context": "发布信息和性能数字来自 Amazon；Trainium3SR 有限预览，Trainium4 尚未上市。",
+      "status": "Trainium3SR 有限预览；Trainium4 计划 2027 年下半年推出",
+      "published_at": "2026-12-01",
+      "sources": [
+        {
+          "publisher": "Amazon",
+          "url": "https://www.aboutamazon.com/news/aws/aws-trainium3sr-ai-inference-chip",
+          "accessed_at": "2026-12-02T01:05:39.787857+00:00",
+          "published_at": "2026-12-01",
+          "title": "Amazon 更新 Trainium 芯片路线，并公布推理加速方案"
+        }
+      ],
+      "graphic": {
+        "layout": "timeline",
+        "theme": "teal",
+        "eyebrow": "AWS CUSTOM SILICON",
+        "title": "芯片发布与后续计划",
+        "caption": "Amazon 公布的规格和速度；Trainium3SR 为有限预览，Trainium4 尚未推出。",
+        "source_refs": [
+          0
+        ],
+        "items": [
+          {
+            "label": "现在",
+            "value": "Trainium3SR",
+            "detail": "有限预览；系统拆分预填充与解码"
+          },
+          {
+            "label": "预览测试",
+            "value": "2,200 Token/秒",
+            "detail": "Amazon 称 Ergo 的最高输出速度"
+          },
+          {
+            "label": "2027 下半年",
+            "value": "Trainium4",
+            "detail": "计划推出；目标 10 倍计算能力"
+          }
+        ]
+      },
+      "issue_date": "2026-12-02",
+      "discovered_at": "2026-12-02T01:05:39.787857+00:00",
+      "verified_at": "2026-12-02T01:06:24.766402+00:00",
+      "visual": "grid",
+      "tags": [
+        "基础设施"
+      ],
+      "corrections": [],
+      "publication_precision": "date"
+    },
+    {
+      "id": "openai-aws-enterprise-security-20261201",
+      "category": "产业",
+      "title": "OpenAI 与 AWS 扩大合作，推出安全模型接入和联合工程支持",
+      "summary": "双方将 OpenAI 网络安全模型接入 Amazon Bedrock，并向符合条件的客户提供额度和工程协作。公开计划主要面向企业在 AWS 环境部署及测试 AI 安全工作流。",
+      "body": [
+        "OpenAI 与 AWS 于 12 月 1 日宣布扩大合作，将 OpenAI 的网络安全模型接入 Amazon Bedrock，并为符合条件的关键服务行业客户提供最高 2,500 万美元的 AWS 额度。符合条件的客户可获得 5 万美元额度，用于 Bedrock 上的指定 Daybreak 模型，额度有效期至 2027 年 3 月 31 日。",
+        "双方还将派驻工程团队，协助企业在自有 AWS 环境中部署 AI；OpenAI 表示，GPT‑6 Cyber 可经 Daybreak Red 使用，GPT‑6 Sol 和 GPT‑6 Luna 可经 Daybreak Blue 使用。部分能力仅适用于符合条件的 AWS 客户，新闻稿中的企业采用速度和产品效益属于公司陈述。"
+      ],
+      "facts": [
+        "OpenAI 宣布 GPT-6 Cyber 经 Daybreak Red 在 Amazon Bedrock 提供，Sol 和 Luna 经 Daybreak Blue 提供。",
+        "最高 2,500 万美元 OpenAI 资助的 AWS credits，符合条件的单个客户可获 50,000 美元。",
+        "额度截至 2027-03-31 到期。",
+        "AWS、OpenAI 和 OpenAI Deployment Company 将提供驻场工程协作。"
+      ],
+      "context": "额度有行业和客户资格限制，不能视为面向所有 AWS 用户的通用优惠；GPT-6.2 Cyber 仅称未来推出。",
+      "status": "已宣布；额度限符合资格的客户；GPT-6.2 Cyber 尚未推出",
+      "published_at": "2026-12-01",
+      "sources": [
+        {
+          "publisher": "OpenAI",
+          "url": "https://openai.com/index/openai-aws-reinvent-2026/",
+          "accessed_at": "2026-12-02T01:05:39.787857+00:00",
+          "published_at": "2026-12-01",
+          "title": "OpenAI 与 AWS 扩大合作，推出安全模型接入和联合工程支持"
+        }
+      ],
+      "graphic": {
+        "layout": "flow",
+        "theme": "amber",
+        "eyebrow": "OPENAI × AWS",
+        "title": "企业安全合作的三部分",
+        "caption": "OpenAI 与 AWS 公布的计划；credits 有资格限制，GPT-6.2 Cyber 仍属后续安排。",
+        "source_refs": [
+          0
+        ],
+        "items": [
+          {
+            "label": "模型接入",
+            "value": "Daybreak Red / Blue",
+            "detail": "Cyber、Sol 与 Luna 经 Bedrock 提供"
+          },
+          {
+            "label": "客户额度",
+            "value": "最高 $25M",
+            "detail": "单客户最高 $50,000；符合资格者"
+          },
+          {
+            "label": "部署协作",
+            "value": "联合工程团队",
+            "detail": "在客户自己的 AWS 环境工作"
+          }
+        ]
+      },
+      "issue_date": "2026-12-02",
+      "discovered_at": "2026-12-02T01:05:39.787857+00:00",
+      "verified_at": "2026-12-02T01:06:24.766402+00:00",
+      "visual": "grid",
+      "tags": [
+        "产业"
+      ],
+      "corrections": [],
+      "publication_precision": "date"
+    },
+    {
+      "id": "openai-shared-ai-safety-standards-20261130",
+      "category": "治理",
+      "title": "OpenAI 提议按能力门槛建立共享 AI 安全标准",
+      "summary": "OpenAI 提出对超智能能力设动态上限，并要求模型跨越能力门槛前先证明防护到位。该文属于公司立场与标准提案，尚非行业协议或监管规则。",
+      "body": [
+        "OpenAI 于 11 月 30 日发表文章，提出前沿 AI 公司应共同制定安全标准，并以能力门槛约束模型发展。文章提出两项原则：随着安全和对齐技术成熟，逐步调整超智能能力相对人类的上限；模型要跨越后续能力门槛前，先证明相应防护措施已到位。",
+        "OpenAI 还建议将困惑度与其他评估结合，用作衡量模型能力的参考，并称首个门槛可重点检查模型是否仍可监控。文章是 Sam Altman、Greg Brockman 与 OpenAI 的政策主张，不代表其他实验室已采纳；OpenAI 提到今年 9 月曾暂停最强模型的训练和评估以进行安全工作。"
+      ],
+      "facts": [
+        "OpenAI 提出动态能力上限和跨越能力门槛前的防护证明两项原则。",
+        "OpenAI 建议将困惑度与其他评估配合用于共享能力标准。",
+        "文章作者为 Sam Altman、Greg Brockman 与 OpenAI，发布日期为 2026-11-30。"
+      ],
+      "context": "这是 OpenAI 的政策提案，不是已达成的行业共识或政府法规。",
+      "status": "公司政策提案；尚非行业标准",
+      "published_at": "2026-11-30",
+      "sources": [
+        {
+          "publisher": "OpenAI",
+          "url": "https://openai.com/index/people-must-remain-in-control-of-the-future/",
+          "accessed_at": "2026-12-02T01:05:39.787857+00:00",
+          "published_at": "2026-11-30",
+          "title": "OpenAI 提议按能力门槛建立共享 AI 安全标准"
+        },
+        {
+          "publisher": "OpenAI 新闻列表",
+          "url": "https://openai.com/news/?display=list",
+          "accessed_at": "2026-12-02T01:05:39.787857+00:00",
+          "published_at": "2026-11-30",
+          "title": "OpenAI 提议按能力门槛建立共享 AI 安全标准"
+        }
+      ],
+      "graphic": {
+        "layout": "flow",
+        "theme": "violet",
+        "eyebrow": "OPENAI · POLICY PROPOSAL",
+        "title": "提案的两道安全门槛",
+        "caption": "OpenAI 于 11 月 30 日发表的政策主张，尚未成为共同标准。",
+        "source_refs": [
+          0,
+          1
+        ],
+        "items": [
+          {
+            "label": "原则一",
+            "value": "动态能力上限",
+            "detail": "随安全与对齐把握调整"
+          },
+          {
+            "label": "原则二",
+            "value": "先证实防护",
+            "detail": "跨越后续能力门槛之前"
+          },
+          {
+            "label": "评估方向",
+            "value": "困惑度 + 其他测评",
+            "detail": "OpenAI 提议的共享参考指标"
+          }
+        ]
+      },
+      "issue_date": "2026-12-02",
+      "discovered_at": "2026-12-02T01:05:39.787857+00:00",
+      "verified_at": "2026-12-02T01:06:24.766402+00:00",
+      "visual": "grid",
+      "tags": [
+        "治理"
+      ],
+      "corrections": [],
+      "publication_precision": "date"
+    },
+    {
+      "id": "google-search-history-training-control-20261130",
+      "category": "产品",
+      "title": "Google 将允许保留搜索记录，同时退出生成式 AI 训练",
+      "summary": "Google 为 Search Services History 增加独立训练控制开关，用户可继续保存搜索服务历史，同时选择不将未来活动用于生成式 AI 模型训练。该设置将在全球逐步推出。",
+      "body": [
+        "Google 于 11 月 30 日宣布，将为 Search Services History 增加生成式 AI 训练控制项。用户可继续开启搜索服务历史，以保留个性化体验，同时选择不让未来在 Google 搜索、地图和购物等服务中的活动用于训练生成式 AI 模型。",
+        "新设置将在未来数月内全球逐步推出。Google 说明该选项针对未来活动；其公告没有表示关闭设置会撤回已用于训练的数据，也没有说用户必须关闭历史记录才能退出训练。"
+      ],
+      "facts": [
+        "选项允许用户保留 Search Services History，同时退出未来活动用于生成式 AI 训练。",
+        "涉及 Google Search、Maps 和 Shopping 等搜索服务。",
+        "Google 表示该功能将在未来数月全球推出。"
+      ],
+      "context": "目前是逐步推出安排，控制项针对未来活动；不应推断为删除或撤回既有训练数据。",
+      "status": "已宣布；未来数月全球逐步推出",
+      "published_at": "2026-11-30",
+      "sources": [
+        {
+          "publisher": "Google",
+          "url": "https://blog.google/products-and-platforms/products/search/search-services-history-controls/",
+          "accessed_at": "2026-12-02T01:05:39.787857+00:00",
+          "published_at": "2026-11-30",
+          "title": "Google 将允许保留搜索记录，同时退出生成式 AI 训练"
+        },
+        {
+          "publisher": "Google 搜索帮助",
+          "url": "https://support.google.com/websearch/answer/18989250?hl=en",
+          "accessed_at": "2026-12-02T01:05:39.787857+00:00",
+          "published_at": "2026-11-30",
+          "title": "Google 将允许保留搜索记录，同时退出生成式 AI 训练"
+        }
+      ],
+      "graphic": {
+        "layout": "flow",
+        "theme": "teal",
+        "eyebrow": "GOOGLE SEARCH PRIVACY",
+        "title": "搜索记录与训练用途分开控制",
+        "caption": "Google 公布的未来活动设置；全球推出将在未来数月逐步进行。",
+        "source_refs": [
+          0,
+          1
+        ],
+        "items": [
+          {
+            "label": "搜索记录",
+            "value": "可继续开启",
+            "detail": "保留搜索服务历史与个性化"
+          },
+          {
+            "label": "模型训练",
+            "value": "可单独退出",
+            "detail": "适用于未来搜索服务活动"
+          },
+          {
+            "label": "开放时间",
+            "value": "未来数月",
+            "detail": "Google 计划全球逐步推出"
+          }
+        ]
+      },
+      "issue_date": "2026-12-02",
+      "discovered_at": "2026-12-02T01:05:39.787857+00:00",
+      "verified_at": "2026-12-02T01:06:24.766402+00:00",
+      "visual": "grid",
+      "tags": [
+        "产品"
+      ],
+      "corrections": [],
+      "publication_precision": "date"
+    },
+    {
+      "id": "android-december-updates-20261201",
+      "category": "产品",
+      "title": "Google 发布 Android 12 月更新，加入分享、无障碍与防护功能",
+      "summary": "Google 公布 Android 17 月度更新和 December Drop，加入 Auracast 语音广播、设备安全设置、Gemini 车载邮件摘要及家庭管理等功能，开放范围依设备和地区而异。",
+      "body": [
+        "Google 于 12 月 1 日公布 Android 12 月更新和 Android Drop。Android 17 更新增加更细的屏幕色彩控制、Auracast 语音广播预览、USB 防护及关闭不安全 Wi‑Fi 自动重连等选项；Google Photos 视频编辑、Gemini 在 Android Auto 中摘要邮件，以及新的家庭群组管理功能也开始推出。",
+        "功能开放范围并不一致：部分 Android 17 更新将在未来数月覆盖支持的手机和平板，家庭管理面板称为全球推出，Ask Family Link 先在美国以英语推出，部分车载功能要求 Android 11 及受支持地区。Google 还表示，Gboard 的手语转文字仅适用于部分 Motorola、Samsung 和 Pixel 手机。"
+      ],
+      "facts": [
+        "Google 于 2026-12-01 发布 Android 17 December release 和 Android Drop。",
+        "Android 17 公布色彩控制、Auracast 广播预览、USB 与 Wi-Fi 安全设置、助听器控制。",
+        "Android Drop 公布 Gemini 车载邮件摘要、Google Photos 视频制作、Family Link 家长辅助等功能。",
+        "不同功能的设备、地区和上线阶段各异。"
+      ],
+      "context": "新闻稿涵盖不同产品更新；具体功能需满足相应 Android 版本、设备型号和地区条件，部分仍为预览或逐步开放。",
+      "status": "分阶段推出；设备和地区支持范围各异",
+      "published_at": "2026-12-01",
+      "sources": [
+        {
+          "publisher": "Google Android",
+          "url": "https://blog.google/products-and-platforms/platforms/android/android-17-december-2026-release/",
+          "accessed_at": "2026-12-02T01:05:39.787857+00:00",
+          "published_at": "2026-12-01",
+          "title": "Google 发布 Android 12 月更新，加入分享、无障碍与防护功能"
+        },
+        {
+          "publisher": "Google Android",
+          "url": "https://blog.google/products-and-platforms/platforms/android/android-drop-december-2026/",
+          "accessed_at": "2026-12-02T01:05:39.787857+00:00",
+          "published_at": "2026-12-01",
+          "title": "Google 发布 Android 12 月更新，加入分享、无障碍与防护功能"
+        },
+        {
+          "publisher": "Google Android Security",
+          "url": "https://blog.google/security/new-android-security-features-dec-2026/",
+          "accessed_at": "2026-12-02T01:05:39.787857+00:00",
+          "published_at": "2026-12-01",
+          "title": "Google 发布 Android 12 月更新，加入分享、无障碍与防护功能"
+        }
+      ],
+      "graphic": {
+        "layout": "hub",
+        "theme": "blue",
+        "eyebrow": "ANDROID · DECEMBER 2026",
+        "title": "更新内容与开放范围",
+        "caption": "Google 公告；设备、地区及 rollout 阶段依功能而异。",
+        "source_refs": [
+          0,
+          1,
+          2
+        ],
+        "focus": {
+          "value": "Android 12月更新",
+          "label": "多项功能分阶段开放"
+        },
+        "items": [
+          {
+            "label": "系统体验",
+            "value": "色彩与 Auracast",
+            "detail": "语音广播目前为预览"
+          },
+          {
+            "label": "设备防护",
+            "value": "USB / Wi-Fi",
+            "detail": "Android 17 新增可选安全控制"
+          },
+          {
+            "label": "Gemini",
+            "value": "车载邮件摘要",
+            "detail": "Android Auto 支持地区可用"
+          },
+          {
+            "label": "辅助与家庭",
+            "value": "手语、Family Link",
+            "detail": "限部分机型或地区先行推出"
+          }
+        ]
+      },
+      "issue_date": "2026-12-02",
+      "discovered_at": "2026-12-02T01:05:39.787857+00:00",
+      "verified_at": "2026-12-02T01:06:24.766402+00:00",
+      "visual": "grid",
+      "tags": [
+        "产品"
+      ],
+      "corrections": [],
+      "publication_precision": "date"
     }
   ],
   "issues": [
@@ -17872,7 +18370,32 @@
       "updated_at": "2026-12-01T03:25:24.571152+00:00",
       "kind": "每日精选",
       "metric_snapshot": "data/issues/2026-12-01.json"
+    },
+    {
+      "date": "2026-12-02",
+      "title": "AI 模型与基础设施集中更新，平台补充隐私和安全控制",
+      "dek": "本期关注 StepFun 与 Amazon 的模型发布、AWS 芯片进展、OpenAI 与 AWS 合作，以及 Google 的 Android 和数据控制更新。",
+      "coverage": "2026-12-01 09:00 至 2026-12-02 09:00（Asia/Singapore）；按原始来源可核实情况收录",
+      "lead_ids": [
+        "openai-aws-enterprise-security-20261201",
+        "amazon-ergo-open-weights-20261201",
+        "android-december-updates-20261201"
+      ],
+      "event_ids": [
+        "stepfun-step-5-release-20261201",
+        "amazon-ergo-open-weights-20261201",
+        "amazon-trainium3sr-trainium4-20261201",
+        "openai-aws-enterprise-security-20261201",
+        "openai-shared-ai-safety-standards-20261130",
+        "google-search-history-training-control-20261130",
+        "android-december-updates-20261201"
+      ],
+      "number": "030",
+      "published_at": "2026-12-02T01:05:39.787857+00:00",
+      "updated_at": "2026-12-02T01:06:24.766402+00:00",
+      "kind": "每日精选",
+      "metric_snapshot": "data/issues/2026-12-02.json"
     }
   ],
-  "updated_at": "2026-12-01T03:25:24.571152+00:00"
+  "updated_at": "2026-12-02T01:06:24.766402+00:00"
 }
