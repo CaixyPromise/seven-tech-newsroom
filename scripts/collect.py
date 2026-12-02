@@ -6,6 +6,7 @@ import hashlib
 import json
 from pathlib import Path
 import urllib.request
+from usage_freshness import validate_usage_freshness
 
 ROOT = Path(__file__).resolve().parents[1]
 REPOS = ['huggingface/transformers','ggml-org/llama.cpp','ollama/ollama',
@@ -84,8 +85,15 @@ def main():
     temporary=path.with_suffix('.tmp')
     temporary.write_text(json.dumps(snapshot,ensure_ascii=False,indent=2)+'\n')
     temporary.replace(path)
+    usage=json.loads((ROOT/'data'/'usage.json').read_text())
+    try:
+        validate_usage_freshness(usage)
+        usage_status={'status':'fresh_manual_snapshot','source_as_of':usage['source_as_of']}
+    except ValueError as exc:
+        usage_status={'status':'stale_manual_snapshot','source_as_of':usage.get('source_as_of'),'detail':str(exc)}
     print(json.dumps({'github':len(snapshot['github']),'hf_groups':list(snapshot['huggingface']),
         'prices':len(snapshot['prices']),'model_ids':[p['id'] for p in snapshot['prices']],
+        'openrouter_usage':usage_status,
         'sources':[{'id':x['id'],'status':x.get('http_status',x.get('error_type'))} for x in snapshot['sources']]},ensure_ascii=False,indent=2))
     if not snapshot['github'] or not snapshot['prices'] or not snapshot['huggingface']:
         raise SystemExit('Required source group unavailable; inspect snapshot before publishing.')

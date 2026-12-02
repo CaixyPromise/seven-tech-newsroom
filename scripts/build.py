@@ -22,6 +22,10 @@ TZ=dt.timezone(dt.timedelta(hours=8))
 def script_json(obj): return json.dumps(obj,ensure_ascii=False).replace('<','\\u003c')
 def load(p): return json.loads((ROOT/p).read_text())
 def localtime(s): return dt.datetime.fromisoformat(s.replace('Z','+00:00')).astimezone(TZ).strftime('%Y-%m-%d %H:%M')
+def usage_window(u):
+    start=dt.datetime.fromisoformat(u['period_start'].replace('Z','+00:00')).astimezone(dt.timezone.utc)
+    end=dt.datetime.fromisoformat(u['period_end'].replace('Z','+00:00')).astimezone(dt.timezone.utc)
+    return f'{start:%Y-%m-%d %H:%M}—{end:%Y-%m-%d %H:%M} UTC'
 def compact(n):
     return f'{n/1e6:.2f}M' if n>=1e6 else f'{n/1e3:.1f}k' if n>=1e3 else str(n)
 def money(n): return f'{n:.6f}'.rstrip('0').rstrip('.') if n else '0'
@@ -133,9 +137,10 @@ class Publisher:
             bars+=f'<div class="bar-row"{key}><span class="bar-name">{E(r[name])}</span><div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width:{value/maximum*100 if maximum else 0:.3f}%"></div></div><span class="bar-value">{label}</span></div>'
         identity=f' id="{E(id)}"' if id else ''
         return f'<div class="chart-rows"{identity} role="group" aria-label="数据条形图">{bars}</div>'
-    def usage_panel(self,limit=5):
+    def usage_panel(self,limit=5,correction=None):
         rows=self.usage['rows'][:limit]
-        return f'''<h3>大家在用什么模型？</h3><p class="subtext">OpenRouter 单日用量 · {self.usage["source_as_of"]} UTC</p>
+        correction_note=(f'<p class="notice-inline">指标更正：{E(correction["note"])}</p>' if correction else '')
+        return f'''<h3>大家在用什么模型？</h3><p class="subtext">OpenRouter 单日用量 · {usage_window(self.usage)} · 页面数据截至 {self.usage["source_as_of"]} UTC</p>{correction_note}
         {self.bar_chart(rows,'tokens_trillion','name')}
         <p class="chart-source">1T = 1 万亿 Token，数值经来源四舍五入。仅包含 OpenRouter 平台公开流量。</p>
         {self.link('data/index.html#usage','查看完整榜单与数据表 →','panel-link')}'''
@@ -176,7 +181,10 @@ class Publisher:
             continuation=f'''<div class="edition-end"><p>本期 {len(issue['event_ids'])} 条已读完，上一期还有 {len(prior['event_ids'])} 条。</p><button type="button" class="continue-button" id="load-previous" data-edition-label="{prior['date']} · 第 {prior['number']} 期" data-edition-count="{len(prior['event_ids'])}" aria-expanded="false" aria-controls="previous-issue">继续阅读 {prior["date"]} · 第 {prior["number"]} 期 {icon('arrow')}</button><span id="continuation-status" role="status" class="small muted"></span></div><section id="previous-issue" class="previous-edition" hidden><div class="previous-edition-heading"><div class="eyebrow">{prior['date']} / NO.{prior['number']}</div><h2>{E(prior['title'])}</h2><p>{E(prior['dek'])}</p>{self.link(self.issue_url(prior),'打开完整期刊 →','panel-link')}</div><div class="news-list">{previous_rows}</div><p class="all-read">已到当前展开期刊的末尾。{self.link('subscribe/index.html','订阅下一期 →')}</p></section>'''
         else:
             continuation=f'<div class="edition-end"><p>已读到当前最早一期。</p>{self.link(self.issue_url(self.latest),"阅读最新一期 →","continue-button")}</div>'
-        sidebar=f'<aside class="sidebar"><section class="panel">{self.usage_panel()}</section><section class="panel"><h3>往期也值得一读</h3>'
+        correction=None
+        if issue.get('metric_snapshot'):
+            correction=load(issue['metric_snapshot']).get('usage_correction')
+        sidebar=f'<aside class="sidebar"><section class="panel">{self.usage_panel(correction=correction)}</section><section class="panel"><h3>往期也值得一读</h3>'
         for i in self.issues[:7]:
             sidebar+=f'<article class="issue-mini"><time>{i["date"]} / NO.{i["number"]}</time><h4>{self.link(self.issue_url(i),E(i["title"]))}</h4><p>{len(i["event_ids"])} 条精选 · {E(i.get("kind","每日精选"))}</p></article>'
         sidebar+=f'''{self.link('archive/index.html','浏览历史归档 →','panel-link')}</section><section class="panel subscribe-panel"><h3>把每天的重点带走</h3><p>订阅每日摘要，在你习惯的阅读器中查看新一期。</p>{self.link('subscribe/index.html',icon('rss')+'获取 RSS 地址','primary-link')}</section></aside>'''
@@ -205,7 +213,7 @@ class Publisher:
         jsdata=lambda id,obj:f'<script type="application/json" id="{id}">{script_json(obj)}</script>'
         top=self.top('THE NUMBERS','少一点印象，多一点数据。','模型成本、平台用量、开源关注和下载观察，各自保留范围与时间。')
         top+=f'<div class="scope-note"><p>本次观测：{localtime(s["collected_at"])} UTC+8。价格、Stars 和下载量为当前快照；统计范围分别标注。</p>{self.link("methodology/index.html","查看完整口径 →")}</div>'
-        usage=f'<section class="panel" id="usage"><h2>OpenRouter 平台单日用量</h2><p class="subtext">{u["source_as_of"]} 00:00—24:00 UTC · 约数 · 1T = 1 万亿 Token</p>{self.bar_chart(u["rows"],"tokens_trillion","name")}'
+        usage=f'<section class="panel" id="usage"><h2>OpenRouter 平台单日用量</h2><p class="subtext">最近 24 个完整小时：{usage_window(u)} · 页面数据截至 {u["source_as_of"]} UTC · 约数 · 1T = 1 万亿 Token</p>{self.bar_chart(u["rows"],"tokens_trillion","name")}'
         usage+=f'<p class="chart-source">{self.link(u["source_url"],"来源：OpenRouter Rankings ↗")} · 页面日榜，采集于 {localtime(u["observed_at"])} UTC+8。CC BY 4.0。Token 口径，不代表用户数或全行业份额。</p>'
         usage+='<details class="details-table"><summary>查看榜单数据表</summary>'+self.table(['模型','Token 用量','较前日变化'],[[E(r['name']),f'约 {r["tokens_trillion"]:g}T',E(r['change_label'])] for r in u['rows']])+'</details></section>'
         price=f'<section class="panel" id="prices"><h2>同样的 Token，基本费多少？</h2><p class="subtext">{len(s["prices"])} 个模型的 OpenRouter 标示路由价格 · USD</p><div class="chart-tabs" role="group" aria-label="价格指标">'
@@ -263,7 +271,7 @@ class Publisher:
         return self.top('ABOUT SEVEN TECH NEWSROOM','把重要变化，讲清楚。','面向所有关心 AI 与科技的人，提供简洁、可回查的中文新闻和数据观察。')+f'''<div class="prose"><section class="panel"><h2>由谁维护？</h2><p>{E(self.site['name'])} 由 {self.link(self.site['author_url'],E(self.site['author']))} 维护，代码与内容档案保存在 {self.link(self.site['repository_url'],'GitHub 仓库')}。</p><h2>新闻从哪里来？</h2><p>当前归档 {len(self.issues)} 期、{len(self.events)} 个独立条目，涵盖 {len(publishers)} 个发布者。优先使用官方公告、研究文章、原始项目文档与独立评测。内容由 AI 辅助整理，摘要保留原始来源与核实时间。</p><h2>怎样区分事实与主张？</h2><p>厂商提供的成绩注明厂商报告，独立评测保留出处与设置范围。项目发现不等于新品发布，原始发布日期无法确认时直接注明。回溯样刊与每日精选按各自实际时间标记。</p><h2>怎样阅读数据？</h2><p>新闻插图依据文字事实绘制。价格、平台用量、Stars 和下载量来自各自公开来源，分别保留统计窗口与观测时间。数据不足时不填零、不补造增长曲线。</p><h2>纠错与贡献</h2><p>可以通过 {self.link(self.site['repository_url']+'/issues','仓库 Issues')} 提供来源或提出更正。后续更正在原期刊与事件中保留记录。</p><h2>内容使用</h2><p>本站代码、原创摘要与第三方内容分别适用各自说明；第三方新闻、数据和标识保留原有权利。OpenRouter 聚合用量摘录按 CC BY 4.0 署名。</p><p>{self.link('methodology/index.html','阅读指标方法 →')}　{self.link('subscribe/index.html','订阅每日摘要 →')}</p></section></div>'''
 
     def methodology(self):
-        return self.top('METHODOLOGY','数字，要有上下文。','来源、窗口与公式写在这里，也保留在各张图表旁。')+f'''<div class="prose"><section class="panel"><h2>平台用量</h2><p>来源为 {self.link(self.usage['source_url'],'OpenRouter Rankings')} 的公开日榜文字表，统计 {self.usage["source_as_of"]} UTC 日桶内的输入与输出 Token。数值按来源的 T/B 单位换算，保留约数属性。不同模型的分词和输出长度会影响总量，不能推断用户数、质量、收入或全行业市场份额。表中的变化由来源提供，表示较前日变化；本站没有据此构建历史序列。</p><p>本轮使用公开页面核对摘录，尚未接入需要 Key 的 Data API。署名：Source: OpenRouter (openrouter.ai/rankings), usage through {self.usage["source_as_of"]}. Licensed under CC BY 4.0.</p><h2>模型价格</h2><p>从 {self.link('https://openrouter.ai/api/v1/models','OpenRouter 模型目录')} 采集 7 个选定模型的标示路由基本输入和输出价格，单位由每 Token 转换为每百万 Token，币种 USD。价格不保证代表厂商直连，也不完整覆盖长上下文价档、推理 Token、缓存、批处理、工具、请求及其他费用。</p><p>固定用量估算 = 0.01 × 每百万输入单价 + 0.002 × 每百万输出单价，对应 10,000 输入 + 2,000 输出 Token。这是费用估算，不是等能力任务的性价比测试。计算器使用同样的基本费公式。</p><h2>开源关注</h2><p>用 GitHub Repository API 读取预先选定的 6 个项目 Stars 与 Forks。榜单仅限本站跟踪池，既不是 GitHub Trending，也不是全站 AI 排名。首次观测只有总数，日增为空；后续仅在相同项目和可比时间间隔下计算净变化。</p><h2>模型下载</h2><p>用 Hugging Face Hub 模型列表按 text-generation 与 feature-extraction 两类任务、downloads 降序分别取得 6 项。downloads 表示近 30 日滚动计数。下载可能由软件程序触发，不是独立用户；滚动窗口的两日差额不能当作单日新增。</p><p>{self.link('https://huggingface.co/docs/hub/models-download-stats','查看 Hugging Face 官方计数说明 ↗')}</p><h2>日期与历史</h2><p>新闻期号采用 UTC+8；数据保留上游 UTC 统计桶和实际采集时间。回溯样刊没有补造当日指标。缺失使用 null，历史不足时只展示当前横截面。每次重建读取固定内容与快照，不会重新抓取并悄悄修改样刊。</p><h2>本地预览与 RSS</h2><p>RSS 的 pubDate 为期刊实际首次整理时间，标题中的日期是内容期号。GUID 由稳定期号生成，重建不重复生成订阅项。订阅入口使用当前站点地址；本地预览与正式站点的链接分别生成。</p></section></div>'''
+        return self.top('METHODOLOGY','数字，要有上下文。','来源、窗口与公式写在这里，也保留在各张图表旁。')+f'''<div class="prose"><section class="panel"><h2>平台用量</h2><p>来源为 {self.link(self.usage['source_url'],'OpenRouter Rankings')} 的公开日榜文字表。“Top models today, as text”按最近 24 个完整小时的输入与输出 Token 排序；本站记录的窗口为 {usage_window(self.usage)}。页面上的 source_as_of 日期表示排行榜最新数据日期，并非窗口的固定 UTC 日界。数值按来源的 T/B 单位换算，保留约数属性。不同模型的分词和输出长度会影响总量，不能推断用户数、质量、收入或全行业市场份额。表中的变化由来源提供，表示较前一窗口变化；本站没有据此构建历史序列。</p><p>本轮使用公开页面核对摘录，尚未接入需要 Key 的 Data API。署名：Source: OpenRouter (openrouter.ai/rankings), usage through {self.usage["source_as_of"]}. Licensed under CC BY 4.0.</p><h2>模型价格</h2><p>从 {self.link('https://openrouter.ai/api/v1/models','OpenRouter 模型目录')} 采集 7 个选定模型的标示路由基本输入和输出价格，单位由每 Token 转换为每百万 Token，币种 USD。价格不保证代表厂商直连，也不完整覆盖长上下文价档、推理 Token、缓存、批处理、工具、请求及其他费用。</p><p>固定用量估算 = 0.01 × 每百万输入单价 + 0.002 × 每百万输出单价，对应 10,000 输入 + 2,000 输出 Token。这是费用估算，不是等能力任务的性价比测试。计算器使用同样的基本费公式。</p><h2>开源关注</h2><p>用 GitHub Repository API 读取预先选定的 6 个项目 Stars 与 Forks。榜单仅限本站跟踪池，既不是 GitHub Trending，也不是全站 AI 排名。首次观测只有总数，日增为空；后续仅在相同项目和可比时间间隔下计算净变化。</p><h2>模型下载</h2><p>用 Hugging Face Hub 模型列表按 text-generation 与 feature-extraction 两类任务、downloads 降序分别取得 6 项。downloads 表示近 30 日滚动计数。下载可能由软件程序触发，不是独立用户；滚动窗口的两日差额不能当作单日新增。</p><p>{self.link('https://huggingface.co/docs/hub/models-download-stats','查看 Hugging Face 官方计数说明 ↗')}</p><h2>日期与历史</h2><p>新闻期号采用 UTC+8；数据保留上游 UTC 统计桶和实际采集时间。回溯样刊没有补造当日指标。缺失使用 null，历史不足时只展示当前横截面。每次重建读取固定内容与快照，不会重新抓取并悄悄修改样刊。</p><h2>本地预览与 RSS</h2><p>RSS 的 pubDate 为期刊实际首次整理时间，标题中的日期是内容期号。GUID 由稳定期号生成，重建不重复生成订阅项。订阅入口使用当前站点地址；本地预览与正式站点的链接分别生成。</p></section></div>'''
     def subscribe(self):
         addr=self.base+'/feed.xml'
         out=self.top('STAY IN THE LOOP','用你习惯的方式，读新一期。','每日摘要，一期一条。标题、重点与原始资料入口都保留。')+f'''<div class="prose"><section class="panel"><h2>每日摘要 RSS</h2><p>将地址添加到 RSS 阅读器，或先打开 XML 查看已归档内容。</p><label class="small muted" for="feed-address">订阅地址</label><div class="rss-address"><input id="feed-address" readonly value="{E(addr)}"><button type="button" id="copy-feed" class="primary-link">复制地址</button></div><p id="copy-status" class="copy-status" role="status"></p><div class="feed-actions">{self.link('feed.xml','打开 RSS XML ↗','secondary-link')}{self.link('atom.xml','打开 Atom XML ↗','secondary-link')}</div><p class="small muted" style="margin-top:17px">{"当前为本地预览地址，需要在本机访问。" if self.is_local else "这是公开订阅地址，可添加到支持 RSS 或 Atom 的阅读器。"}</p><h2>订阅内容预览</h2><div class="feed-preview">'''
@@ -304,6 +312,9 @@ class Publisher:
         self.write('atom.xml',ET.tostring(feed,encoding='unicode',xml_declaration=True))
     def markdown(self,issue):
         s=f'# Seven Tech Newsroom · {issue["date"]}\n\n**{issue["title"]}**\n\n{issue["dek"]}\n\n{issue.get("kind","每日精选")}，第 {issue["number"]} 期。收录范围：{issue["coverage"]}。\n实际首次整理：{localtime(issue["published_at"])} UTC+8。\n指标按实际保存的批次与采集时间查看。\n\n'
+        if issue.get('metric_snapshot'):
+            correction=load(issue['metric_snapshot']).get('usage_correction')
+            if correction:s+='**指标更正**：'+correction['note']+'（更正时间：'+correction['corrected_at']+'）。\n\n'
         for n,key in enumerate(issue['event_ids'],1):
             e=self.events[key];s+=f'## {n}. {e["title"]}\n\n'
             s+=f'![{self.visual_alt(e)}]({self.site["site_url"]}/{self.visual_path(e)})\n\n'

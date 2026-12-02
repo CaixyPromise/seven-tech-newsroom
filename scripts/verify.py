@@ -2,6 +2,7 @@
 """Focused static content, routing, provenance and feed acceptance checks."""
 from collections import Counter
 from news_graphics import validate_graphic
+from usage_freshness import validate_usage_freshness
 from html.parser import HTMLParser
 import datetime as dt
 from email.utils import parsedate_to_datetime
@@ -84,6 +85,31 @@ check(all(r.get('http_status')==200 for r in snapshot['sources']),'Required sour
 dt.date.fromisoformat(usage['source_as_of'])
 check(bool(usage['collection_method']) and bool(usage['source_url']),'Usage provenance missing')
 check(usage['license']=='CC BY 4.0','Missing usage attribution')
+try:validate_usage_freshness(usage)
+except ValueError as exc:check(False,str(exc))
+latest_issue=max(issues,key=lambda row:row['date']) if issues else None
+latest_saved=None
+if latest_issue and latest_issue.get('metric_snapshot'):
+    latest_path=ROOT/latest_issue['metric_snapshot']
+    if latest_path.is_file():
+        latest_saved=json.loads(latest_path.read_text())
+        latest_usage=latest_saved.get('usage',{})
+        try:validate_usage_freshness(latest_usage)
+        except ValueError as exc:check(False,'Latest issue usage: '+str(exc))
+        check(latest_usage.get('source_as_of')==usage.get('source_as_of'),'Latest issue OpenRouter date differs from current data')
+        check(latest_usage.get('rows')==usage.get('rows'),'Latest issue OpenRouter rows differ from current data')
+        correction=latest_saved.get('usage_correction')
+        if correction:
+            previous_path=correction.get('previous_snapshot_path','')
+            previous_file=(ROOT/previous_path).resolve()
+            try:previous_file.relative_to(ROOT.resolve());within_repo=True
+            except ValueError:within_repo=False
+            check(within_repo and previous_file.is_file(),'OpenRouter correction must preserve its prior snapshot')
+            if within_repo and previous_file.is_file():
+                previous=json.loads(previous_file.read_text())
+                check(previous.get('usage',{}).get('source_as_of')==correction.get('previous_source_as_of'),'OpenRouter correction prior date mismatch')
+            check(correction.get('corrected_source_as_of')==latest_usage.get('source_as_of'),'OpenRouter correction date mismatch')
+            check(bool(correction.get('note') and correction.get('corrected_at')),'OpenRouter correction needs a dated public note')
 check(bool(snapshot['prices']) and bool(snapshot['github']) and bool(snapshot['huggingface']),'Missing metrics group')
 for key in pages:
     text=(OUT/key).read_text();footer=text.split('<footer',1)[-1]

@@ -117,6 +117,8 @@ python3 scripts/public_check.py --dist
 
 收集失败须保留上次有效数据和原时间，并说明缺口。OpenRouter 用量在本版本为已核对的公开页面快照；需要更新时使用其日榜及实际截止时间，不假称调用了带 Key 的 API。GitHub Stars 是本站固定跟踪池的总量；HF 是近 30 日滚动下载量。首次无日增，间隔不足一天也不能伪装为日增。
 
+`collect.py` 不采集 OpenRouter 用量日榜；其成功只表示 GitHub、Hugging Face 和模型价格数据完成。每次需单独核对 OpenRouter 官方日榜的 `Usage data through` 日期和 `Top models today, as text` 榜，并记录来源日期、最近 24 个完整小时的起止 UTC 时间、实际观察时间和数字。`source_as_of` 是页面标出的最新数据日期，不代表榜单窗口从当日 00:00 开始。发布前 `verify.py` 会断言当前榜单及最新一期冻结快照均至少截至前一个 UTC 日、两处榜单一致，并检查 24 小时窗口和排名；任何断言失败都要停止推送，保留旧值及原观察时间。已发布期刊的指标更正须留存更正前快照并添加公开更正记录。
+
 `publish_issue.py` 保留首次发布时间、稳定期号、事件集合及 RSS GUID。同日修正需要追加 corrections 记录；已发布期刊的指标快照保存在 `data/issues/`，不被新指标覆盖。初始两期回溯样刊没有当时快照，明确保留这一事实。
 
 **推送与上线核验**

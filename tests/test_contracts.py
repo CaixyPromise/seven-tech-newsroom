@@ -18,6 +18,7 @@ import check_live
 import collect
 import news_graphics
 import image_candidates
+import usage_freshness
 
 def baseline():return json.loads((ROOT/'content/edition.json').read_text())
 TEST_DATE=(max(dt.date.fromisoformat(i['date']) for i in baseline()['issues'])+dt.timedelta(days=1)).isoformat()
@@ -165,5 +166,45 @@ class LiveCheckTests(unittest.TestCase):
     def test_wrong_commit_is_failure(self):
         with patch.object(check_live,'get',return_value=json.dumps({'latest_issue_date':'2026-10-27','batch_id':'batch','commit_sha':'old'})):
             with self.assertRaisesRegex(ValueError,'commit'):check_live.inspect('https://example.com',expected_commit='new')
+
+class UsageFreshnessTests(unittest.TestCase):
+    def test_stale_openrouter_usage_is_rejected(self):
+        old=copy.deepcopy(json.loads((ROOT/'data/usage.json').read_text()))
+        old['source_as_of']='2026-10-31'
+        with self.assertRaisesRegex(ValueError,'stale'):
+            usage_freshness.validate_usage_freshness(old,now=dt.datetime(2026,12,2,1,tzinfo=dt.timezone.utc))
+
+    def test_previous_utc_day_is_accepted_and_period_is_checked(self):
+        fresh={'source_as_of':'2026-12-01','observed_at':'2026-12-02T14:30:00+00:00',
+          'period_start':'2026-12-01T14:00:00Z','period_end':'2026-12-02T14:00:00Z',
+          'source_url':'https://openrouter.ai/rankings','collection_method':'public page',
+          'rows':[{'rank':1,'name':'Model','tokens_trillion':1.0,'change_label':'0%'}]}
+        usage_freshness.validate_usage_freshness(fresh,now=dt.datetime(2026,12,2,15,tzinfo=dt.timezone.utc))
+        fresh['period_end']='2026-12-02T15:00:00Z'
+        with self.assertRaisesRegex(ValueError,'period'):
+            usage_freshness.validate_usage_freshness(fresh,now=dt.datetime(2026,12,2,15,tzinfo=dt.timezone.utc))
+
+    def test_latest_issue_metric_correction_is_visible(self):
+        publisher=build.Publisher('https://example.com/newsroom')
+        issue=publisher.latest
+        self.assertIn('指标更正',publisher.markdown(issue))
+        self.assertIn('指标更正',publisher.issue_page(issue))
+
+    def test_verify_rejects_stale_current_and_latest_issue_usage(self):
+        with tempfile.TemporaryDirectory() as temp:
+            repo=Path(temp)/'repo'
+            shutil.copytree(ROOT,repo,ignore=shutil.ignore_patterns('.git','dist','output','__pycache__','work','build-manifest.json'))
+            stale=json.loads((repo/'data/usage.json').read_text())
+            stale.update({'source_as_of':'2026-10-31','period_start':'2026-10-31T00:00:00Z','period_end':'2026-11-01T00:00:00Z','observed_at':'2026-11-01T01:05:02+00:00'})
+            (repo/'data/usage.json').write_text(json.dumps(stale,ensure_ascii=False))
+            issue_path=repo/'data/issues/2026-12-02.json'
+            saved=json.loads(issue_path.read_text());saved['usage']=stale
+            issue_path.write_text(json.dumps(saved,ensure_ascii=False))
+            for script in ['build.py']:
+                result=subprocess.run([sys.executable,str(repo/'scripts'/script)],cwd=repo,capture_output=True,text=True)
+                self.assertEqual(result.returncode,0,result.stdout+result.stderr)
+            result=subprocess.run([sys.executable,str(repo/'scripts/verify.py')],cwd=repo,capture_output=True,text=True)
+            self.assertNotEqual(result.returncode,0,result.stdout+result.stderr)
+            self.assertIn('OpenRouter daily usage is stale',result.stdout)
 
 if __name__=='__main__':unittest.main()
