@@ -17902,6 +17902,714 @@
       ],
       "corrections": [],
       "publication_precision": "date"
+    },
+    {
+      "id": "ecri-fda-real-world-ai-devices-20261203",
+      "category": "治理",
+      "title": "ECRI 获 FDA 合同，建立 AI 医疗器械真实世界监测系统",
+      "summary": "ECRI 将与美国医院收集 AI 医疗器械的临床使用表现，建设公开仪表板，并对部分设备开展独立评估。",
+      "body": [
+        "美国医疗安全机构 ECRI 表示，已获得 FDA 器械与放射健康中心的合同，将建立 AI 医疗器械真实世界表现监测系统。ECRI 计划与美国医院合作，收集设备进入临床后的运行数据，并对选定设备进行实验室评估。",
+        "项目安排包括分析 12 个月的医院使用数据，并将结果放入公开网页仪表板。ECRI 称 FDA 目前已授权超过 1,600 款 AI 医疗器械；该系统仍在建设和招募医院阶段，公开评估结果尚待后续发布。"
+      ],
+      "facts": [
+        "ECRI 获 FDA 器械与放射健康中心合同，建设 AI 医疗器械真实世界表现监测系统。",
+        "ECRI 将与美国医院合作，分析 12 个月的临床使用数据，并公布网页仪表板。",
+        "ECRI 称 FDA 已授权超过 1,600 款 AI 医疗器械；项目还计划对部分设备开展实验室评估。"
+      ],
+      "context": "合同和项目安排来自 ECRI 公告；数据收集、监测工具和评估报告尚处规划与建设阶段。",
+      "status": "FDA 合同已授予；监测系统与医院招募正在推进",
+      "published_at": "2026-12-03",
+      "sources": [
+        {
+          "publisher": "ECRI 官方新闻",
+          "title": "FDA awards ECRI contract to monitor real-world performance of AI-enabled medical devices",
+          "url": "https://home.ecri.org/blogs/ecri-news/fda-awards-ecri-contract-to-monitor-real-world-performance-of-ai-enabled-medical-devices",
+          "accessed_at": "2026-12-04T05:20:13.067242+00:00",
+          "published_at": "2026-12-03"
+        },
+        {
+          "publisher": "PR Newswire（ECRI）",
+          "title": "FDA awards ECRI contract to monitor real-world performance of AI-enabled medical devices",
+          "url": "https://www.prnewswire.com/news-releases/fda-awards-ecri-contract-to-monitor-real-world-performance-of-ai-enabled-medical-devices-302957021.html",
+          "published_at": "2026-12-03T15:30:00Z",
+          "accessed_at": "2026-12-04T05:20:13.067242+00:00"
+        }
+      ],
+      "graphic": {
+        "layout": "flow",
+        "theme": "teal",
+        "eyebrow": "ECRI × FDA",
+        "title": "AI器械进入真实世界监测",
+        "caption": "合同与项目安排来自 ECRI 公告；监测系统和公开报告尚在建设阶段。",
+        "source_refs": [
+          0,
+          1
+        ],
+        "items": [
+          {
+            "label": "合同",
+            "value": "FDA 授予 ECRI",
+            "detail": "建设 AI 医疗器械监测系统"
+          },
+          {
+            "label": "现场数据",
+            "value": "医院 12 个月",
+            "detail": "观察临床使用表现"
+          },
+          {
+            "label": "公开工具",
+            "value": "性能仪表板",
+            "detail": "呈现医院使用情况"
+          },
+          {
+            "label": "评估",
+            "value": "独立设备测试",
+            "detail": "计划评估部分器械"
+          }
+        ]
+      },
+      "issue_date": "2026-12-04",
+      "discovered_at": "2026-12-04T05:20:13.067242+00:00",
+      "verified_at": "2026-12-04T05:20:13.067242+00:00",
+      "visual": "grid",
+      "tags": [
+        "治理"
+      ],
+      "corrections": [],
+      "publication_precision": "date"
+    },
+    {
+      "id": "meta-muse-zocdoc-booking-20261203",
+      "category": "产品",
+      "title": "Meta Muse 接入 Zocdoc，可查询医生并预约就诊",
+      "summary": "Muse 用户可通过 Zocdoc 查询已核验、接受其保险的医生和实时号源，并在对话中完成预约及部分保险自付额查询。",
+      "body": [
+        "医疗预约平台 Zocdoc 宣布与 Meta 的 Muse 智能体接通，用户可以描述需要的诊疗服务，让 Muse 查询医生、比较实时号源并提交预约。Zocdoc 表示，系统接入其 MCP 服务，覆盖全美超过 20 万名经过核验的医疗服务提供者、200 多个专科和 1 万种保险计划。",
+        "此次集成还支持部分保险计划的 deductible 查询，帮助用户查看已用和剩余自付额。预约结果由 Zocdoc 连接诊所排班系统进行确认；保险计划、医生可预约情况及自付额功能仍取决于具体机构和承保方。"
+      ],
+      "facts": [
+        "Zocdoc 宣布 Muse 用户可查询医生、实时号源并提交确认预约。",
+        "Zocdoc 称其网络覆盖超过 20 万名服务提供者、200 多个专科和 1 万种保险计划。",
+        "集成还为部分承保方提供保险自付额查询；实际覆盖受医生、诊所和保险计划限制。"
+      ],
+      "context": "功能范围和平台覆盖数据来自 Zocdoc 公告；具体医生、号源与保险权益以用户实际计划为准。",
+      "status": "Zocdoc 宣布 Muse 集成并开放预约功能",
+      "published_at": "2026-12-03",
+      "sources": [
+        {
+          "publisher": "PR Newswire（Zocdoc）",
+          "title": "Zocdoc Brings Seamless, Reliable Appointment Booking to Muse, from Meta",
+          "url": "https://www.prnewswire.com/news-releases/zocdoc-brings-seamless-reliable-appointment-booking-to-muse-from-meta-302957024.html",
+          "published_at": "2026-12-03T15:27:00Z",
+          "accessed_at": "2026-12-04T05:20:13.067242+00:00"
+        }
+      ],
+      "graphic": {
+        "layout": "flow",
+        "theme": "blue",
+        "eyebrow": "Meta Muse × Zocdoc",
+        "title": "AI 助手从找医生到预约",
+        "caption": "功能与平台覆盖范围来自 Zocdoc 公告；实际可约服务依医生与保险计划而异。",
+        "source_refs": [
+          0
+        ],
+        "items": [
+          {
+            "label": "用户描述",
+            "value": "说明就诊需求",
+            "detail": "在 Muse 对话中提出要求"
+          },
+          {
+            "label": "医生查询",
+            "value": "核验保险网络",
+            "detail": "覆盖 200 多个专科"
+          },
+          {
+            "label": "实时号源",
+            "value": "比较并预约",
+            "detail": "连接诊所排班系统"
+          },
+          {
+            "label": "保险信息",
+            "value": "自付额查询",
+            "detail": "支持部分承保计划"
+          }
+        ]
+      },
+      "issue_date": "2026-12-04",
+      "discovered_at": "2026-12-04T05:20:13.067242+00:00",
+      "verified_at": "2026-12-04T05:20:13.067242+00:00",
+      "visual": "grid",
+      "tags": [
+        "产品"
+      ],
+      "corrections": [],
+      "publication_precision": "date"
+    },
+    {
+      "id": "techmahindra-gemini-enterprise-20261203",
+      "category": "产业",
+      "title": "Tech Mahindra 将向 5 万名员工部署 Gemini Enterprise",
+      "summary": "Tech Mahindra 扩大与 Google Cloud 的合作，计划在内部业务、IT 服务台和订单流程中部署 Gemini，并用于后续企业客户项目。",
+      "body": [
+        "Tech Mahindra 与 Google Cloud 宣布扩大合作，Tech Mahindra 计划向 5 万名工程、企业和运营员工部署 Gemini Enterprise，并以自身内部流程作为客户方案的先行部署场景。首批用途包括员工自助服务、服务台、语音协助和订单到收款流程。",
+        "双方还将把相关经验带入客户项目，并通过 Pune 和 Hyderabad 的 Google Cloud Experience Center 展示和验证行业用例。Tech Mahindra 将这项工作定位为内部转型与客户服务能力建设；公告给出的是部署计划，没有披露全员完成时间或独立的效率评估。"
+      ],
+      "facts": [
+        "Tech Mahindra 计划向 50,000 名工程、企业和运营员工部署 Gemini Enterprise。",
+        "优先流程包括 IT 服务台、员工自助服务、语音协助和订单到收款。",
+        "Pune 与 Hyderabad 的体验中心将支持联合客户演示、用例开发和验证。"
+      ],
+      "context": "人数与使用场景来自 Tech Mahindra 和 Google Cloud 的合作公告；50,000 人为计划部署规模，并非已完成部署数据。",
+      "status": "双方公布合作与部署计划；全员完成时间未披露",
+      "published_at": "2026-12-03",
+      "sources": [
+        {
+          "publisher": "PR Newswire（Tech Mahindra）",
+          "title": "Tech Mahindra and Google Cloud Expand Strategic Partnership to Scale Agentic AI Across Global Enterprises",
+          "url": "https://www.prnewswire.com/news-releases/tech-mahindra-and-google-cloud-expand-strategic-partnership-to-scale-agentic-ai-across-global-enterprises-302956727.html",
+          "published_at": "2026-12-03T10:51:00Z",
+          "accessed_at": "2026-12-04T05:20:13.067242+00:00"
+        }
+      ],
+      "graphic": {
+        "layout": "flow",
+        "theme": "violet",
+        "eyebrow": "Tech Mahindra × Google Cloud",
+        "title": "Gemini 企业部署计划覆盖 5 万人",
+        "caption": "5 万人为公告中的计划部署规模，尚无全员完成时间或独立效果评估。",
+        "source_refs": [
+          0
+        ],
+        "items": [
+          {
+            "label": "员工范围",
+            "value": "50,000 人",
+            "detail": "工程、企业与运营团队"
+          },
+          {
+            "label": "工作流程",
+            "value": "服务台与自助服务",
+            "detail": "优先进入企业内部支持"
+          },
+          {
+            "label": "业务流程",
+            "value": "订单到收款",
+            "detail": "探索智能体自动化"
+          },
+          {
+            "label": "客户验证",
+            "value": "Pune 与 Hyderabad",
+            "detail": "体验中心承接联合用例"
+          }
+        ]
+      },
+      "issue_date": "2026-12-04",
+      "discovered_at": "2026-12-04T05:20:13.067242+00:00",
+      "verified_at": "2026-12-04T05:20:13.067242+00:00",
+      "visual": "grid",
+      "tags": [
+        "产业"
+      ],
+      "corrections": [],
+      "publication_precision": "date"
+    },
+    {
+      "id": "ibm-aws-apac-ai-center-20261203",
+      "category": "产业",
+      "title": "IBM 与 AWS 在亚太设立 AI 卓越中心",
+      "summary": "五年合作将组建覆盖东南亚、澳大利亚和印度的咨询团队，结合 IBM 的 AI 资产与 AWS 云服务，帮助企业推进核心系统现代化。",
+      "body": [
+        "IBM 与 AWS 宣布开展为期五年的战略合作，并在亚太设立联合卓越中心，帮助企业更新核心技术系统、将 AI 从试点推进到生产。团队覆盖东南亚、澳大利亚和印度，服务范围还包括香港、韩国和台湾。",
+        "IBM 表示，合作可调用 IBM Consulting Advantage 中超过 6,000 项可部署在 AWS 的 AI 智能体与资产，以及 40 多个专有加速器和框架。初期行业包括金融服务、公共部门、汽车、能源与公用事业；这些是合作能力和计划范围，不代表客户已全面部署。"
+      ],
+      "facts": [
+        "IBM 与 AWS 宣布五年战略合作，在亚太建立联合 AI 卓越中心。",
+        "IBM 称其方案库包含超过 6,000 项可部署在 AWS 的 AI 智能体与资产，以及 40 多个加速器和框架。",
+        "该中心计划服务金融、公共部门、汽车、能源和公用事业等行业。"
+      ],
+      "context": "合作周期、人员能力与资产数量来自 IBM 和 AWS 公告；客户项目、落地结果和实际使用规模尚未披露。",
+      "status": "五年合作及亚太联合中心已宣布",
+      "published_at": "2026-12-03",
+      "sources": [
+        {
+          "publisher": "AWS Press Center",
+          "title": "IBM and AWS Launch APAC Center of Excellence to Help Enterprises Scale AI and Modernize Core Systems",
+          "url": "https://press.aboutamazon.com/aws/2026/12/ibm-and-aws-launch-apac-center-of-excellence-to-help-enterprises-scale-ai-and-modernize-core-systems",
+          "published_at": "2026-12-03T22:32:16.397Z",
+          "accessed_at": "2026-12-04T05:20:13.067242+00:00"
+        }
+      ],
+      "graphic": {
+        "layout": "layers",
+        "theme": "teal",
+        "eyebrow": "IBM × AWS · 亚太",
+        "title": "企业 AI 卓越中心的资源组合",
+        "caption": "资产和加速器数量来自合作公告；中心将支持客户项目，而非已完成部署数。",
+        "source_refs": [
+          0
+        ],
+        "items": [
+          {
+            "label": "合作周期",
+            "value": "5 年",
+            "detail": "设立 IBM 与 AWS 亚太中心"
+          },
+          {
+            "label": "AI 方案库",
+            "value": "6,000+ 项",
+            "detail": "智能体与可部署资产"
+          },
+          {
+            "label": "工程工具",
+            "value": "40+ 项",
+            "detail": "IBM 专有加速器与框架"
+          },
+          {
+            "label": "区域团队",
+            "value": "东南亚、澳洲、印度",
+            "detail": "服务亚太企业项目"
+          }
+        ]
+      },
+      "issue_date": "2026-12-04",
+      "discovered_at": "2026-12-04T05:20:13.067242+00:00",
+      "verified_at": "2026-12-04T05:20:13.067242+00:00",
+      "visual": "grid",
+      "tags": [
+        "产业"
+      ],
+      "corrections": [],
+      "publication_precision": "date"
+    },
+    {
+      "id": "insta360-moments-pro-agentic-editing-20261203",
+      "category": "产品",
+      "title": "Insta360 将自然语言视频剪辑带入 Moments Pro",
+      "summary": "AWS 称数十万用户已使用 Moments Pro；该功能通过自然语言选取素材、生成分镜并剪出短片，通常约一分钟完成。",
+      "body": [
+        "AWS 在 re:Invent 公布 Insta360 的 Moments Pro 使用情况：数十万用户已用自然语言把云端素材剪成完整短片。用户描述想要的视频后，系统会识别素材、筛选片段、生成分镜、选择配乐并完成剪辑，Insta360 称处理通常不到一分钟。",
+        "AWS 介绍，该功能由 Amazon Bedrock 选择合适模型，并结合 S3 Vectors、OpenSearch、Kiro 和 Bedrock AgentCore 处理素材检索与剪辑代理。AWS 称超过 80% 的用户会再次使用，超过 60% 的生成视频被保存或分享；这些采用数据由合作方披露。"
+      ],
+      "facts": [
+        "AWS 称已有数十万用户通过 Insta360 Moments Pro 使用自然语言剪辑视频。",
+        "Moments Pro 可选片段、生成分镜、选配乐并输出视频，公告称通常不到一分钟完成。",
+        "AWS 披露超过 80% 用户重复使用，超过 60% 的生成视频被保存或分享。"
+      ],
+      "context": "功能与采用率来自 AWS 与 Insta360 在 AWS re:Invent 的公告；采用率为合作方披露数据。",
+      "status": "Moments Pro 已上线；AWS 披露数十万用户使用",
+      "published_at": "2026-12-03",
+      "sources": [
+        {
+          "publisher": "AWS Press Center",
+          "title": "Insta360 Users Turn Hours of Footage into Finished Videos in Under a Minute with AWS Agentic AI Technology",
+          "url": "https://press.aboutamazon.com/aws/2026/12/insta360-users-turn-hours-of-footage-into-finished-videos-in-under-a-minute-with-aws-agentic-ai-technology",
+          "published_at": "2026-12-03T17:15:30.833Z",
+          "accessed_at": "2026-12-04T05:20:13.067242+00:00"
+        }
+      ],
+      "graphic": {
+        "layout": "flow",
+        "theme": "amber",
+        "eyebrow": "Insta360 Moments Pro",
+        "title": "自然语言完成云端视频剪辑",
+        "caption": "速度、用户数与复用数据来自 AWS 和 Insta360 的 re:Invent 公告。",
+        "source_refs": [
+          0
+        ],
+        "items": [
+          {
+            "label": "用户输入",
+            "value": "描述想要的视频",
+            "detail": "无需逐段挑选素材"
+          },
+          {
+            "label": "智能体处理",
+            "value": "找片段与配乐",
+            "detail": "构建分镜并自动剪辑"
+          },
+          {
+            "label": "生成时间",
+            "value": "约 1 分钟",
+            "detail": "公告称可处理长素材"
+          },
+          {
+            "label": "采用情况",
+            "value": "数十万用户",
+            "detail": "80% 以上用户会再用"
+          }
+        ]
+      },
+      "issue_date": "2026-12-04",
+      "discovered_at": "2026-12-04T05:20:13.067242+00:00",
+      "verified_at": "2026-12-04T05:20:13.067242+00:00",
+      "visual": "grid",
+      "tags": [
+        "产品"
+      ],
+      "corrections": [],
+      "publication_precision": "date"
+    },
+    {
+      "id": "rox-revenue-bench-ai-agents-20261203",
+      "category": "研究",
+      "title": "Rox 发布销售智能体基准，完整任务成功率不足三成",
+      "summary": "Revenue Bench 测试 49 个模型完成 36 项销售任务；Rox 报告称，模型单步得分较高，但整项任务无误完成率不到三成。",
+      "body": [
+        "销售智能体公司 Rox 与 Snorkel AI 发布 Revenue Bench，测试 49 个模型在 36 项模拟销售任务中的表现，包括会议准备、预测、商机判断和审批。Rox 报告称，表现较好的模型在步骤平均分上约为 85% 至 91%，但最佳模型从头到尾无误完成任务的比例只有约三成。",
+        "基准还发现，收入运营与销售开发任务的完整完成率接近零，模型价格也不一定对应更高的任务完成率。任务使用虚构业务场景，并加入中途变化的信息；结果来自 Rox 的基准设计和测试，不等同于真实企业部署中的普遍成功率。"
+      ],
+      "facts": [
+        "Revenue Bench 测试 49 个模型完成 36 项模拟销售任务。",
+        "Rox 报告称高分模型步骤平均分约 85% 至 91%，但最佳模型的整项任务无误完成率约为 30%。",
+        "收入运营与销售开发任务的完整完成率接近零；测试情景为虚构案例。"
+      ],
+      "context": "基准由 Rox 与 Snorkel AI 开发，数字为发布方报告的测试结果；任务为模拟销售情境，不能直接外推为所有企业部署效果。",
+      "status": "Revenue Bench 已发布；结果来自基准方测试",
+      "published_at": "2026-12-03",
+      "sources": [
+        {
+          "publisher": "PR Newswire（Rox）",
+          "title": "Leading AI agents fully complete fewer than a third of sales tasks, new Rox revenue agent benchmark finds",
+          "url": "https://www.prnewswire.com/news-releases/leading-ai-agents-fully-complete-fewer-than-a-third-of-sales-tasks-new-rox-revenue-agent-benchmark-finds-302957291.html",
+          "published_at": "2026-12-03T20:00:00Z",
+          "accessed_at": "2026-12-04T05:20:13.067242+00:00"
+        }
+      ],
+      "graphic": {
+        "layout": "specs",
+        "theme": "violet",
+        "eyebrow": "Rox Revenue Bench",
+        "title": "步骤得分高不等于任务完成",
+        "caption": "49 个模型与 36 项模拟任务的结果由 Rox 和 Snorkel AI 报告。",
+        "source_refs": [
+          0
+        ],
+        "items": [
+          {
+            "label": "测试范围",
+            "value": "49 个模型 × 36 项任务",
+            "detail": "覆盖销售与收入运营工作"
+          },
+          {
+            "label": "步骤平均分",
+            "value": "约 85%–91%",
+            "detail": "表现较好的模型"
+          },
+          {
+            "label": "全程无误完成",
+            "value": "最佳约三成",
+            "detail": "单步正确未必完成整项任务"
+          },
+          {
+            "label": "困难任务",
+            "value": "接近零完成",
+            "detail": "收入运营与销售开发"
+          }
+        ]
+      },
+      "issue_date": "2026-12-04",
+      "discovered_at": "2026-12-04T05:20:13.067242+00:00",
+      "verified_at": "2026-12-04T05:20:13.067242+00:00",
+      "visual": "grid",
+      "tags": [
+        "研究"
+      ],
+      "corrections": [],
+      "publication_precision": "date"
+    },
+    {
+      "id": "light-origins-lightnav-05-20261203",
+      "category": "模型",
+      "title": "Light Origins 发布 LightNav-0.5 机器人导航模型",
+      "summary": "新模型扩展多视角、速度和机器人形态的训练条件；公司称其在 15 项公开导航基准中取得所测模型最高成功率。",
+      "body": [
+        "新加坡公司 Light Origins 发布通用机器人导航模型 LightNav-0.5，并同时推出面向边缘部署的轻量版本 LightNav-0.5 Flash，以及负责自然语言任务拆解和调度的 Navigation Agent。公司称，新版本扩大了训练中的相机视角、运动速度和机器人形态。",
+        "Light Origins 在 15 项公开具身导航基准上进行自测，并称模型在各测试设置的参测模型中取得最高成功率。公司说明，结果只适用于各自的评测设置，不能跨设置直接比较；公告没有提供独立复现结果。"
+      ],
+      "facts": [
+        "Light Origins 发布 LightNav-0.5、轻量边缘版 LightNav-0.5 Flash 和 Navigation Agent。",
+        "公司在 15 项公开具身导航基准中自测，并报告各设置下的参测模型最高成功率。",
+        "公司称新增训练条件涵盖针孔、鱼眼、全景、多视角摄像头，以及更多速度和机器人形态。"
+      ],
+      "context": "模型和评测结果来自 Light Origins；测试由公司运行，各基准设置结果不可跨场景直接比较，尚无独立复现。",
+      "status": "模型已发布；基准结果为公司自测",
+      "published_at": "2026-12-03",
+      "sources": [
+        {
+          "publisher": "PR Newswire（Light Origins）",
+          "title": "Light Origins Launches LightNav-0.5 with Leading Results Across 15 Navigation Benchmarks",
+          "url": "https://www.prnewswire.com/news-releases/light-origins-launches-lightnav-0-5-with-leading-results-across-15-navigation-benchmarks-302956318.html",
+          "published_at": "2026-12-03T05:30:00Z",
+          "accessed_at": "2026-12-04T05:20:13.067242+00:00"
+        }
+      ],
+      "graphic": {
+        "layout": "specs",
+        "theme": "blue",
+        "eyebrow": "Light Origins · LightNav-0.5",
+        "title": "机器人导航模型扩展到 15 项测试",
+        "caption": "基准由 Light Origins 自行运行；各场景成绩不能相互比较。",
+        "source_refs": [
+          0
+        ],
+        "items": [
+          {
+            "label": "基础模型",
+            "value": "LightNav-0.5",
+            "detail": "面向通用机器人导航"
+          },
+          {
+            "label": "边缘版本",
+            "value": "LightNav-0.5 Flash",
+            "detail": "为边缘部署设计"
+          },
+          {
+            "label": "评测范围",
+            "value": "15 项公开基准",
+            "detail": "公司报告各设置最高成功率"
+          },
+          {
+            "label": "任务调度",
+            "value": "Navigation Agent",
+            "detail": "理解意图并编排导航子任务"
+          }
+        ]
+      },
+      "issue_date": "2026-12-04",
+      "discovered_at": "2026-12-04T05:20:13.067242+00:00",
+      "verified_at": "2026-12-04T05:20:13.067242+00:00",
+      "visual": "grid",
+      "tags": [
+        "模型"
+      ],
+      "corrections": [],
+      "publication_precision": "date"
+    },
+    {
+      "id": "nvidia-dsx-grid-flexibility-20261203",
+      "category": "基础设施",
+      "title": "NVIDIA 展示可随电网负荷调节的数据中心方案",
+      "summary": "NVIDIA DSX 将能源管理系统与计算负载控制连接，在电网紧张时调整可延后的训练和推理工作，并分享与硅谷电力公司的容量案例。",
+      "body": [
+        "NVIDIA 高管在华盛顿 GTC 介绍 DSX AI 工厂平台如何让数据中心根据电网条件调节计算负载：电网吃紧时暂缓部分推理或把训练任务移至低谷，电力更充足时再提高计算活动。平台将能源管理系统与工作负载控制连接，合作方包括电力设备商、数据中心开发商和能源供应商。",
+        "NVIDIA 称，其 Eos 数据中心在展示按需降低负载后，硅谷电力公司提出把该设施容量从约 9 兆瓦提升到 11 兆瓦。公司高管另估算，若数据中心每年仅在 0.5% 的时间削减用电，美国电网可能释放约 100 吉瓦容量；这是一项行业估算，不是已经新增的电网容量。"
+      ],
+      "facts": [
+        "NVIDIA DSX 将能源管理系统与工作负载控制连接，以响应电网信号调节部分计算任务。",
+        "NVIDIA 称，硅谷电力公司在 Eos 展示需求响应后提出将容量从约 9 MW 提高到 11 MW。",
+        "约 100 GW 是 NVIDIA 高管对数据中心削减 0.5% 年用电时间所作的潜在容量估算。"
+      ],
+      "context": "DSX 能力、Eos 案例与潜在电网容量数字均来自 NVIDIA 的 GTC 介绍；100 GW 为情景估算，不代表已实现的供电增量。",
+      "status": "NVIDIA 公布方案与案例；100 GW 为公司估算",
+      "published_at": "2026-12-03",
+      "sources": [
+        {
+          "publisher": "NVIDIA 官方博客",
+          "title": "Light Switch to Dimmer: NVIDIA’s Vladimir Troy and Warren Barkley on Data Centers That Work With the Grid",
+          "url": "https://blogs.nvidia.com/blog/grid-data-centers/",
+          "accessed_at": "2026-12-04T05:20:13.067242+00:00",
+          "published_at": "2026-12-03"
+        },
+        {
+          "publisher": "NVIDIA GTC 新闻汇总",
+          "title": "NVIDIA GTC Washington, D.C.: Building the Future of American Technology",
+          "url": "https://blogs.nvidia.com/gtc-washington-dc-2026-news/",
+          "published_at": "2026-12-03T23:41:00Z",
+          "accessed_at": "2026-12-04T05:20:13.067242+00:00"
+        }
+      ],
+      "graphic": {
+        "layout": "flow",
+        "theme": "amber",
+        "eyebrow": "NVIDIA DSX · 电网协同",
+        "title": "数据中心按电网状态调节负载",
+        "caption": "100 GW 为 NVIDIA 高管给出的情景估算；容量案例由公司在 GTC 介绍。",
+        "source_refs": [
+          0,
+          1
+        ],
+        "items": [
+          {
+            "label": "电网信号",
+            "value": "识别负载紧张",
+            "detail": "能源系统向数据中心提供条件"
+          },
+          {
+            "label": "可延后任务",
+            "value": "训练与推理调度",
+            "detail": "按需暂缓或移到低谷"
+          },
+          {
+            "label": "现场案例",
+            "value": "约 9 → 11 MW",
+            "detail": "硅谷电力公司提出的容量调整"
+          },
+          {
+            "label": "行业估算",
+            "value": "约 100 GW",
+            "detail": "削减用电 0.5% 时间的情景"
+          }
+        ]
+      },
+      "issue_date": "2026-12-04",
+      "discovered_at": "2026-12-04T05:20:13.067242+00:00",
+      "verified_at": "2026-12-04T05:20:13.067242+00:00",
+      "visual": "grid",
+      "tags": [
+        "基础设施"
+      ],
+      "corrections": [],
+      "publication_precision": "date"
+    },
+    {
+      "id": "nvidia-network-one-computer-20261203",
+      "category": "基础设施",
+      "title": "NVIDIA 将 AI 工厂网络拆为五层协同架构",
+      "summary": "NVIDIA 将 GPU 互联、集群网络、跨数据中心连接、推理数据存储与代理流量安全纳入同一网络架构，并披露与 Lambda 的光互联测试结果。",
+      "body": [
+        "NVIDIA 网络业务负责人 Gilad Shainer 在华盛顿 GTC 将 AI 工厂描述为一台由服务器、GPU、LPU、DPU 和交换设备共同组成的计算机，并把网络划分为五层：连接 GPU 的 scale-up、扩展集群的 scale-out、连接远端数据中心的 scale-across、为推理提供数据层的 context scale，以及负责代理、模型和存储流量的 scale-in。",
+        "NVIDIA 还介绍与 Lambda 的机架级光互联对比测试：超过 1 万颗 Blackwell Ultra GPU 的数据中心中，完整 16 机架 pod 的延迟降低 10%，光模块温度比可插拔模块低 15°C，吞吐和错误率保持稳定。这些数字由参与测试的公司在会议上披露；NVIDIA 计划在明年 3 月的光纤通信会议展示新光模块。"
+      ],
+      "facts": [
+        "NVIDIA 将 AI 工厂网络分为 scale-up、scale-out、scale-across、context scale 和 scale-in 五类。",
+        "NVIDIA 称 NVLink 当前可连接 72 个 GPU，并计划扩展到 1,000 个以上。",
+        "NVIDIA 与 Lambda 披露的 16 机架测试中，延迟降低 10%，光模块温度低 15°C；数据为参与方在 GTC 报告。"
+      ],
+      "context": "五层网络架构与 Lambda 测试结果来自 NVIDIA GTC 会议报道；性能数据由参与测试公司披露，并非独立实验室评测。",
+      "status": "架构与测试数据由 NVIDIA、Lambda 在 GTC 披露",
+      "published_at": "2026-12-03",
+      "sources": [
+        {
+          "publisher": "NVIDIA 官方博客",
+          "title": "NVIDIA’s Gilad Shainer: The Network Connects Racks of Servers Into ‘One Computer’",
+          "url": "https://blogs.nvidia.com/blog/gtc-washington-dc-gilad-shainer/",
+          "accessed_at": "2026-12-04T05:20:13.067242+00:00",
+          "published_at": "2026-12-03"
+        },
+        {
+          "publisher": "NVIDIA GTC 新闻汇总",
+          "title": "NVIDIA GTC Washington, D.C.: Building the Future of American Technology",
+          "url": "https://blogs.nvidia.com/gtc-washington-dc-2026-news/",
+          "published_at": "2026-12-03T23:53:00Z",
+          "accessed_at": "2026-12-04T05:20:13.067242+00:00"
+        }
+      ],
+      "graphic": {
+        "layout": "layers",
+        "theme": "blue",
+        "eyebrow": "NVIDIA AI 工厂网络",
+        "title": "五类网络共同组成 AI 工厂",
+        "caption": "架构来自 NVIDIA GTC 介绍；Lambda 光互联数据为参与方披露的测试结果。",
+        "source_refs": [
+          0,
+          1
+        ],
+        "items": [
+          {
+            "label": "Scale-up",
+            "value": "GPU 互联",
+            "detail": "NVLink 当前连接 72 个 GPU"
+          },
+          {
+            "label": "Scale-out",
+            "value": "集群互联",
+            "detail": "把计算单元组成大型集群"
+          },
+          {
+            "label": "Scale-across",
+            "value": "远端数据中心",
+            "detail": "让不同站点协作处理工作负载"
+          },
+          {
+            "label": "Context scale",
+            "value": "推理数据层",
+            "detail": "使用 BlueField DPU 扩展存储"
+          },
+          {
+            "label": "Scale-in",
+            "value": "代理流量",
+            "detail": "连接代理、模型和存储"
+          }
+        ]
+      },
+      "issue_date": "2026-12-04",
+      "discovered_at": "2026-12-04T05:20:13.067242+00:00",
+      "verified_at": "2026-12-04T05:20:13.067242+00:00",
+      "visual": "grid",
+      "tags": [
+        "基础设施"
+      ],
+      "corrections": [],
+      "publication_precision": "date"
+    },
+    {
+      "id": "linux-foundation-camara-google-20261203",
+      "category": "开源",
+      "title": "Google 加入 Linux 基金会 CAMARA 电信 API 项目",
+      "summary": "Google 将派代表加入 CAMARA 治理委员会，参与推动运营商网络能力的开放接口，覆盖身份验证、反欺诈和安全等用途。",
+      "body": [
+        "Linux 基金会表示，Google 已成为 CAMARA 项目的高级成员，Google 身份与安全总监 Christiaan Brand 将加入治理委员会。CAMARA 由 Linux 基金会托管，目标是为运营商网络能力制定可互操作的开放 API，让开发者以一致方式接入不同网络服务。",
+        "公告列出的潜在应用包括身份验证、欺诈防护、安全和企业服务。Google 的加入扩大了云平台和开发者工具厂商在项目中的参与；标准开发与跨运营商部署仍需后续推进，公告没有公布新的 API 上线时间表。"
+      ],
+      "facts": [
+        "Google 成为 Linux 基金会托管的 CAMARA 项目高级成员。",
+        "Google 身份与安全总监 Christiaan Brand 将加入 CAMARA 治理委员会。",
+        "CAMARA 的开放网络 API 面向身份验证、反欺诈、安全和企业服务等用途。"
+      ],
+      "context": "成员身份和项目目标来自 Linux 基金会公告；开放 API 的具体规范、运营商覆盖与商业部署尚需后续推进。",
+      "status": "Google 加入项目；标准和部署继续推进",
+      "published_at": "2026-12-03",
+      "sources": [
+        {
+          "publisher": "PR Newswire（Linux Foundation）",
+          "title": "CAMARA Welcomes Google as a Premier Member to Advance Open, Interoperable Network APIs",
+          "url": "https://www.prnewswire.com/news-releases/camara-welcomes-google-as-a-premier-member-to-advance-open-interoperable-network-apis-302956705.html",
+          "published_at": "2026-12-03T17:00:00Z",
+          "accessed_at": "2026-12-04T05:20:13.067242+00:00"
+        }
+      ],
+      "graphic": {
+        "layout": "hub",
+        "theme": "teal",
+        "eyebrow": "Linux Foundation · CAMARA",
+        "title": "开放电信 API 的生态参与",
+        "caption": "成员身份和预期用途来自 Linux Foundation 公告；标准与运营商部署仍在推进。",
+        "source_refs": [
+          0
+        ],
+        "focus": {
+          "label": "CAMARA",
+          "value": "开放电信 API"
+        },
+        "items": [
+          {
+            "label": "新成员",
+            "value": "Google",
+            "detail": "高级成员并加入治理委员会"
+          },
+          {
+            "label": "网络侧",
+            "value": "运营商能力",
+            "detail": "通过统一接口开放服务"
+          },
+          {
+            "label": "应用方向",
+            "value": "验证与反欺诈",
+            "detail": "也包括安全和企业服务"
+          }
+        ]
+      },
+      "issue_date": "2026-12-04",
+      "discovered_at": "2026-12-04T05:20:13.067242+00:00",
+      "verified_at": "2026-12-04T05:20:13.067242+00:00",
+      "visual": "grid",
+      "tags": [
+        "开源"
+      ],
+      "corrections": [],
+      "publication_precision": "date"
     }
   ],
   "issues": [
@@ -18715,7 +19423,35 @@
       "updated_at": "2026-12-03T01:14:54.939545+00:00",
       "kind": "每日精选",
       "metric_snapshot": "data/issues/2026-12-03.json"
+    },
+    {
+      "date": "2026-12-04",
+      "title": "医疗 AI 加速落地，企业智能体进入真实流程",
+      "dek": "FDA 合同推动医疗 AI 器械真实世界监测，Meta Muse 接入预约挂号；Google Cloud、AWS 与 NVIDIA 的更新覆盖企业部署、影像剪辑和数据中心基础设施。",
+      "coverage": "2026-12-03 09:00 至 2026-12-04 09:00（Asia/Singapore）；按原始来源时间戳筛选",
+      "lead_ids": [
+        "ecri-fda-real-world-ai-devices-20261203",
+        "meta-muse-zocdoc-booking-20261203",
+        "nvidia-dsx-grid-flexibility-20261203"
+      ],
+      "event_ids": [
+        "ecri-fda-real-world-ai-devices-20261203",
+        "meta-muse-zocdoc-booking-20261203",
+        "techmahindra-gemini-enterprise-20261203",
+        "ibm-aws-apac-ai-center-20261203",
+        "insta360-moments-pro-agentic-editing-20261203",
+        "rox-revenue-bench-ai-agents-20261203",
+        "light-origins-lightnav-05-20261203",
+        "nvidia-dsx-grid-flexibility-20261203",
+        "nvidia-network-one-computer-20261203",
+        "linux-foundation-camara-google-20261203"
+      ],
+      "number": "032",
+      "published_at": "2026-12-04T05:20:13.067242+00:00",
+      "updated_at": "2026-12-04T05:20:13.067242+00:00",
+      "kind": "每日精选",
+      "metric_snapshot": "data/issues/2026-12-04.json"
     }
   ],
-  "updated_at": "2026-12-03T01:14:54.939545+00:00"
+  "updated_at": "2026-12-04T05:20:13.067242+00:00"
 }

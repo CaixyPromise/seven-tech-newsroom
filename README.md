@@ -4,7 +4,7 @@
 
 [访问网站](https://caixypromise.github.io/seven-tech-newsroom/) · [RSS](https://caixypromise.github.io/seven-tech-newsroom/feed.xml) · [源码仓库](https://github.com/CaixyPromise/seven-tech-newsroom) · [作者主页](https://github.com/CaixyPromise) · [运行说明](OPERATIONS.md)
 
-最近一期：2026-12-03。共 31 期、253 条独立记录；按实际发布状态与来源标时。
+最近一期：2026-12-04。共 32 期、263 条独立记录；按实际发布状态与来源标时。
 
 **最新数据快照**：2026-12-04 09:02 UTC+8；OpenRouter 日榜另截至 2026-12-03 UTC。
 
@@ -17,77 +17,162 @@
 
 来源：[OpenRouter 模型目录](https://openrouter.ai/api/v1/models)、[OpenRouter 日榜](https://openrouter.ai/rankings)、[GitHub Repository API](https://docs.github.com/en/rest/repos/repos#get-a-repository)、[Hugging Face Hub](https://huggingface.co/docs/hub/en/api)。OpenRouter 日榜数据按 CC BY 4.0 署名。
 
-## 最新一期 · 2026-12-03
+## 最新一期 · 2026-12-04
 
-**开发智能体升级，语音评测覆盖九种语言**
+**医疗 AI 加速落地，企业智能体进入真实流程**
 
-Qoder 更新协作式开发流程，ServiceNow 扩展多语语音基准；OpenAI 扩大 Dots 可用范围，Meta 为 Dating 加入 AI 个性化功能。
+FDA 合同推动医疗 AI 器械真实世界监测，Meta Muse 接入预约挂号；Google Cloud、AWS 与 NVIDIA 的更新覆盖企业部署、影像剪辑和数据中心基础设施。
 
-每日精选，第 031 期。收录范围：2026-12-02 09:00 至 2026-12-03 09:00（Asia/Singapore）；按原始来源时间戳筛选。
-实际首次整理：2026-12-03 09:14 UTC+8。
+每日精选，第 032 期。收录范围：2026-12-03 09:00 至 2026-12-04 09:00（Asia/Singapore）；按原始来源时间戳筛选。
+实际首次整理：2026-12-04 13:20 UTC+8。
 指标按实际保存的批次与采集时间查看。
 
-## 1. Qoder 0.6.1 整合工作模式并推出 QBot、Forge
+## 1. ECRI 获 FDA 合同，建立 AI 医疗器械真实世界监测系统
 
-![AI 团队从云端执行走向交付。任务输入：目标、上下文、验收，先明确交付要求；云端协作：QBot 持续处理，本地设备关闭时仍可运行；工程执行：Forge 拆解子任务，beta 支持并行与顺序协作；最终决策：用户验证与合并，高风险决策需确认](https://caixypromise.github.io/seven-tech-newsroom/assets/visuals/qoder-agent-workbench-20261202.svg)
+![AI器械进入真实世界监测。合同：FDA 授予 ECRI，建设 AI 医疗器械监测系统；现场数据：医院 12 个月，观察临床使用表现；公开工具：性能仪表板，呈现医院使用情况；评估：独立设备测试，计划评估部分器械](https://caixypromise.github.io/seven-tech-newsroom/assets/visuals/ecri-fda-real-world-ai-devices-20261203.svg)
 
-QBot 与 Forge 能力以 Qoder 公告为准；Forge 仍为 beta，风险决策与最终合并由用户处理。
+合同与项目安排来自 ECRI 公告；监测系统和公开报告尚在建设阶段。
 
-Qoder 于 12 月 2 日发布 0.6.1，将 Coding 与 General 两种工作模式合并为统一工作区，并把 Git 和 Worktree 入口放在相关操作旁，新增可自定义侧栏，按父会话归组嵌套任务。官方同期公布 QBot 与 Forge：QBot 可在云端持续处理目标型任务，Forge 则从目标和验收要求出发拆分工作并协调子任务。
+美国医疗安全机构 ECRI 表示，已获得 FDA 器械与放射健康中心的合同，将建立 AI 医疗器械真实世界表现监测系统。ECRI 计划与美国医院合作，收集设备进入临床后的运行数据，并对选定设备进行实验室评估。
 
-Qoder 表示，若任务需要本地工作区，QBot 可转交给已授权且在线的设备；Forge beta 允许为子任务选择模型，并会复核结果、修复部分明确问题。涉及风险的决定仍需用户确认，是否接受、验证和合并也由用户决定。官方还称订阅用户可获 1,000 试用积分；这些能力目前依据产品公告，不能视为独立评测结果。
+项目安排包括分析 12 个月的医院使用数据，并将结果放入公开网页仪表板。ECRI 称 FDA 目前已授权超过 1,600 款 AI 医疗器械；该系统仍在建设和招募医院阶段，公开评估结果尚待后续发布。
 
-分类：产品；状态：Qoder 0.6.1 已发布；Forge 为 beta；原文日期：2026-12-02。
+分类：治理；状态：FDA 合同已授予；监测系统与医院招募正在推进；原文日期：2026-12-03。
 
-来源：[Qoder 官方论坛](https://forum.qoder.com/t/introducing-qbot-your-24-7-ai-team)
-来源：[Qoder 官方论坛](https://forum.qoder.com/t/qoder-0-6-1-only-one-qoder-no-more-mode-picking/14467)
-来源：[Qoder 官方论坛](https://forum.qoder.com/t/introducing-qoder-forge-from-agentic-coding-to-agentic-delivery/14471)
+来源：[ECRI 官方新闻](https://home.ecri.org/blogs/ecri-news/fda-awards-ecri-contract-to-monitor-real-world-performance-of-ai-enabled-medical-devices)
+来源：[PR Newswire（ECRI）](https://www.prnewswire.com/news-releases/fda-awards-ecri-contract-to-monitor-real-world-performance-of-ai-enabled-medical-devices-302957021.html)
 
-## 2. ServiceNow 将 EVA-Bench 语音评测扩展至九种语言
+## 2. Meta Muse 接入 Zocdoc，可查询医生并预约就诊
 
-![语音代理基准扩展到九种语言。场景：213 个，企业语音任务；语言：9 种，英语及八种新增语言；系统：6 套，语音代理系统；领域：3 类，企业业务任务](https://caixypromise.github.io/seven-tech-newsroom/assets/visuals/servicenow-eva-multilingual-20261202.svg)
+![AI 助手从找医生到预约。用户描述：说明就诊需求，在 Muse 对话中提出要求；医生查询：核验保险网络，覆盖 200 多个专科；实时号源：比较并预约，连接诊所排班系统；保险信息：自付额查询，支持部分承保计划](https://caixypromise.github.io/seven-tech-newsroom/assets/visuals/meta-muse-zocdoc-booking-20261203.svg)
 
-ServiceNow AI 对六套语音代理的基准评测；分数变化为厂商报告结果。
+功能与平台覆盖范围来自 Zocdoc 公告；实际可约服务依医生与保险计划而异。
 
-ServiceNow AI 于 12 月 2 日公布多语言版 EVA-Bench，将企业语音代理基准扩展到九种语言、213 个场景和三类业务领域，并评测六套语音代理系统。新增语言包括法语、西班牙语、意大利语、德语、荷兰语、日语、韩语和印地语，与英语一同纳入测试。
+医疗预约平台 Zocdoc 宣布与 Meta 的 Muse 智能体接通，用户可以描述需要的诊疗服务，让 Muse 查询医生、比较实时号源并提交预约。Zocdoc 表示，系统接入其 MCP 服务，覆盖全美超过 20 万名经过核验的医疗服务提供者、200 多个专科和 1 万种保险计划。
 
-按 ServiceNow 的评测结果，六套系统在其余八种语言中的得分都低于英语；平均 pass@1 分数在 EVA-A 上低 17 个百分点，在 EVA-X 上低 11 个百分点。该基准聚焦企业语音任务里的语言切换、数字与字母歧义，以及语法和正式程度差异，结果反映这组基准和模型的表现，不代表所有现实部署。
+此次集成还支持部分保险计划的 deductible 查询，帮助用户查看已用和剩余自付额。预约结果由 Zocdoc 连接诊所排班系统进行确认；保险计划、医生可预约情况及自付额功能仍取决于具体机构和承保方。
 
-分类：研究；状态：基准与评测报告已发布；原文日期：2026-12-02。
+分类：产品；状态：Zocdoc 宣布 Muse 集成并开放预约功能；原文日期：2026-12-03。
 
-来源：[ServiceNow AI](https://huggingface.co/blog/ServiceNow-AI/eva-bench-goes-multilingual)
+来源：[PR Newswire（Zocdoc）](https://www.prnewswire.com/news-releases/zocdoc-brings-seamless-reliable-appointment-booking-to-muse-from-meta-302957024.html)
 
-## 3. OpenAI 将 Dots 扩展至全球 ChatGPT 付费计划
+## 3. Tech Mahindra 将向 5 万名员工部署 Gemini Enterprise
 
-![覆盖计划与功能上线节奏。计划覆盖：Plus / Pro / Business / Enterprise，公告称全球开放；企业工作区：默认启用，Enterprise 工作区；移动端：分阶段推出，Plus、Pro、Business 用户；新增地区：EEA、英国、瑞士，纳入此次全球扩展](https://caixypromise.github.io/seven-tech-newsroom/assets/visuals/openai-dots-global-20261202.svg)
+![Gemini 企业部署计划覆盖 5 万人。员工范围：50,000 人，工程、企业与运营团队；工作流程：服务台与自助服务，优先进入企业内部支持；业务流程：订单到收款，探索智能体自动化；客户验证：Pune 与 Hyderabad，体验中心承接联合用例](https://caixypromise.github.io/seven-tech-newsroom/assets/visuals/techmahindra-gemini-enterprise-20261203.svg)
 
-按 OpenAI 公告整理；具体功能受计划、地区和分阶段推出安排影响。
+5 万人为公告中的计划部署规模，尚无全员完成时间或独立效果评估。
 
-OpenAI 于 12 月 2 日宣布，ChatGPT Dots 面向全球 Plus、Pro、Business 和 Enterprise 用户开放，英国、欧洲经济区及瑞士也纳入此次扩展。Dots 可接续涉及已连接应用的任务；OpenAI 表示，Enterprise 工作区默认启用，移动端体验正逐步向 Plus、Pro 和 Business 用户推出。
+Tech Mahindra 与 Google Cloud 宣布扩大合作，Tech Mahindra 计划向 5 万名工程、企业和运营员工部署 Gemini Enterprise，并以自身内部流程作为客户方案的先行部署场景。首批用途包括员工自助服务、服务台、语音协助和订单到收款流程。
 
-功能可用范围仍随计划和地区而异：OpenAI 说明，涉及购买的任务需要用户批准，Wallet 当时仅向美国的 Plus 与 Pro 用户提供；Enterprise 可免费使用至 2027 年 1 月 13 日，1 月 14 日起开始计费。此次公告扩大了服务覆盖范围，不代表每项 Dots 功能同时向所有用户上线。
+双方还将把相关经验带入客户项目，并通过 Pune 和 Hyderabad 的 Google Cloud Experience Center 展示和验证行业用例。Tech Mahindra 将这项工作定位为内部转型与客户服务能力建设；公告给出的是部署计划，没有披露全员完成时间或独立的效率评估。
 
-分类：产品；状态：已宣布全球扩展；部分功能分阶段推出；原文日期：2026-12-02。
+分类：产业；状态：双方公布合作与部署计划；全员完成时间未披露；原文日期：2026-12-03。
 
-来源：[OpenAI](https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/)
-来源：[OpenAI Community](https://community.openai.com/t/dots-are-going-global-available-in-plus-pro-business-and-enterprise-worldwide/1424021)
+来源：[PR Newswire（Tech Mahindra）](https://www.prnewswire.com/news-releases/tech-mahindra-and-google-cloud-expand-strategic-partnership-to-scale-agentic-ai-across-global-enterprises-302956727.html)
 
-## 4. Meta 为 Facebook Dating 加入 Instagram 照片与 AI 助手
+## 4. IBM 与 AWS 在亚太设立 AI 卓越中心
 
-![资料连接与 AI 助手控制。照片来源：连接 Instagram，用户选择是否分享网格；兴趣建议：参考平台活动，用户可选择加入资料；资料引导：AI 问答，助手帮助整理交友资料；记忆控制：设置中查看或删除，语音对话仍为后续计划](https://caixypromise.github.io/seven-tech-newsroom/assets/visuals/meta-dating-assistant-instagram-20261202.svg)
+![企业 AI 卓越中心的资源组合。合作周期：5 年，设立 IBM 与 AWS 亚太中心；AI 方案库：6,000+ 项，智能体与可部署资产；工程工具：40+ 项，IBM 专有加速器与框架；区域团队：东南亚、澳洲、印度，服务亚太企业项目](https://caixypromise.github.io/seven-tech-newsroom/assets/visuals/ibm-aws-apac-ai-center-20261203.svg)
 
-照片网格由用户选择；问答引导已开始推出，语音对话仍为计划功能。
+资产和加速器数量来自合作公告；中心将支持客户项目，而非已完成部署数。
 
-Meta 于 12 月 2 日为 Facebook Dating 增加 Instagram 照片连接和 AI 助手。用户可将 Instagram 照片加入交友资料，也可以选择分享照片网格；系统还会根据 Facebook 与 Instagram 活动提出兴趣建议，供用户用于资料。
+IBM 与 AWS 宣布开展为期五年的战略合作，并在亚太设立联合卓越中心，帮助企业更新核心技术系统、将 AI 从试点推进到生产。团队覆盖东南亚、澳大利亚和印度，服务范围还包括香港、韩国和台湾。
 
-Meta 表示，Dating 助手已开始提供问答式资料引导，语音对话功能计划稍后推出。助手现有长期记忆可在 Dating 设置中查看和删除；照片网格是否展示由用户另行选择。Facebook Dating 继续作为 Facebook 内的免费功能提供，具体覆盖范围取决于服务已开放的国家和地区。
+IBM 表示，合作可调用 IBM Consulting Advantage 中超过 6,000 项可部署在 AWS 的 AI 智能体与资产，以及 40 多个专有加速器和框架。初期行业包括金融服务、公共部门、汽车、能源与公用事业；这些是合作能力和计划范围，不代表客户已全面部署。
 
-分类：产品；状态：问答助手与照片连接推出；语音功能待上线；原文日期：2026-12-02。
+分类：产业；状态：五年合作及亚太联合中心已宣布；原文日期：2026-12-03。
 
-来源：[Meta](https://about.fb.com/news/2026/12/build-your-facebook-dating-profile-with-instagram/)
+来源：[AWS Press Center](https://press.aboutamazon.com/aws/2026/12/ibm-and-aws-launch-apac-center-of-excellence-to-help-enterprises-scale-ai-and-modernize-core-systems)
+
+## 5. Insta360 将自然语言视频剪辑带入 Moments Pro
+
+![自然语言完成云端视频剪辑。用户输入：描述想要的视频，无需逐段挑选素材；智能体处理：找片段与配乐，构建分镜并自动剪辑；生成时间：约 1 分钟，公告称可处理长素材；采用情况：数十万用户，80% 以上用户会再用](https://caixypromise.github.io/seven-tech-newsroom/assets/visuals/insta360-moments-pro-agentic-editing-20261203.svg)
+
+速度、用户数与复用数据来自 AWS 和 Insta360 的 re:Invent 公告。
+
+AWS 在 re:Invent 公布 Insta360 的 Moments Pro 使用情况：数十万用户已用自然语言把云端素材剪成完整短片。用户描述想要的视频后，系统会识别素材、筛选片段、生成分镜、选择配乐并完成剪辑，Insta360 称处理通常不到一分钟。
+
+AWS 介绍，该功能由 Amazon Bedrock 选择合适模型，并结合 S3 Vectors、OpenSearch、Kiro 和 Bedrock AgentCore 处理素材检索与剪辑代理。AWS 称超过 80% 的用户会再次使用，超过 60% 的生成视频被保存或分享；这些采用数据由合作方披露。
+
+分类：产品；状态：Moments Pro 已上线；AWS 披露数十万用户使用；原文日期：2026-12-03。
+
+来源：[AWS Press Center](https://press.aboutamazon.com/aws/2026/12/insta360-users-turn-hours-of-footage-into-finished-videos-in-under-a-minute-with-aws-agentic-ai-technology)
+
+## 6. Rox 发布销售智能体基准，完整任务成功率不足三成
+
+![步骤得分高不等于任务完成。测试范围：49 个模型 × 36 项任务，覆盖销售与收入运营工作；步骤平均分：约 85%–91%，表现较好的模型；全程无误完成：最佳约三成，单步正确未必完成整项任务；困难任务：接近零完成，收入运营与销售开发](https://caixypromise.github.io/seven-tech-newsroom/assets/visuals/rox-revenue-bench-ai-agents-20261203.svg)
+
+49 个模型与 36 项模拟任务的结果由 Rox 和 Snorkel AI 报告。
+
+销售智能体公司 Rox 与 Snorkel AI 发布 Revenue Bench，测试 49 个模型在 36 项模拟销售任务中的表现，包括会议准备、预测、商机判断和审批。Rox 报告称，表现较好的模型在步骤平均分上约为 85% 至 91%，但最佳模型从头到尾无误完成任务的比例只有约三成。
+
+基准还发现，收入运营与销售开发任务的完整完成率接近零，模型价格也不一定对应更高的任务完成率。任务使用虚构业务场景，并加入中途变化的信息；结果来自 Rox 的基准设计和测试，不等同于真实企业部署中的普遍成功率。
+
+分类：研究；状态：Revenue Bench 已发布；结果来自基准方测试；原文日期：2026-12-03。
+
+来源：[PR Newswire（Rox）](https://www.prnewswire.com/news-releases/leading-ai-agents-fully-complete-fewer-than-a-third-of-sales-tasks-new-rox-revenue-agent-benchmark-finds-302957291.html)
+
+## 7. Light Origins 发布 LightNav-0.5 机器人导航模型
+
+![机器人导航模型扩展到 15 项测试。基础模型：LightNav-0.5，面向通用机器人导航；边缘版本：LightNav-0.5 Flash，为边缘部署设计；评测范围：15 项公开基准，公司报告各设置最高成功率；任务调度：Navigation Agent，理解意图并编排导航子任务](https://caixypromise.github.io/seven-tech-newsroom/assets/visuals/light-origins-lightnav-05-20261203.svg)
+
+基准由 Light Origins 自行运行；各场景成绩不能相互比较。
+
+新加坡公司 Light Origins 发布通用机器人导航模型 LightNav-0.5，并同时推出面向边缘部署的轻量版本 LightNav-0.5 Flash，以及负责自然语言任务拆解和调度的 Navigation Agent。公司称，新版本扩大了训练中的相机视角、运动速度和机器人形态。
+
+Light Origins 在 15 项公开具身导航基准上进行自测，并称模型在各测试设置的参测模型中取得最高成功率。公司说明，结果只适用于各自的评测设置，不能跨设置直接比较；公告没有提供独立复现结果。
+
+分类：模型；状态：模型已发布；基准结果为公司自测；原文日期：2026-12-03。
+
+来源：[PR Newswire（Light Origins）](https://www.prnewswire.com/news-releases/light-origins-launches-lightnav-0-5-with-leading-results-across-15-navigation-benchmarks-302956318.html)
+
+## 8. NVIDIA 展示可随电网负荷调节的数据中心方案
+
+![数据中心按电网状态调节负载。电网信号：识别负载紧张，能源系统向数据中心提供条件；可延后任务：训练与推理调度，按需暂缓或移到低谷；现场案例：约 9 → 11 MW，硅谷电力公司提出的容量调整；行业估算：约 100 GW，削减用电 0.5% 时间的情景](https://caixypromise.github.io/seven-tech-newsroom/assets/visuals/nvidia-dsx-grid-flexibility-20261203.svg)
+
+100 GW 为 NVIDIA 高管给出的情景估算；容量案例由公司在 GTC 介绍。
+
+NVIDIA 高管在华盛顿 GTC 介绍 DSX AI 工厂平台如何让数据中心根据电网条件调节计算负载：电网吃紧时暂缓部分推理或把训练任务移至低谷，电力更充足时再提高计算活动。平台将能源管理系统与工作负载控制连接，合作方包括电力设备商、数据中心开发商和能源供应商。
+
+NVIDIA 称，其 Eos 数据中心在展示按需降低负载后，硅谷电力公司提出把该设施容量从约 9 兆瓦提升到 11 兆瓦。公司高管另估算，若数据中心每年仅在 0.5% 的时间削减用电，美国电网可能释放约 100 吉瓦容量；这是一项行业估算，不是已经新增的电网容量。
+
+分类：基础设施；状态：NVIDIA 公布方案与案例；100 GW 为公司估算；原文日期：2026-12-03。
+
+来源：[NVIDIA 官方博客](https://blogs.nvidia.com/blog/grid-data-centers/)
+来源：[NVIDIA GTC 新闻汇总](https://blogs.nvidia.com/gtc-washington-dc-2026-news/)
+
+## 9. NVIDIA 将 AI 工厂网络拆为五层协同架构
+
+![五类网络共同组成 AI 工厂。Scale-up：GPU 互联，NVLink 当前连接 72 个 GPU；Scale-out：集群互联，把计算单元组成大型集群；Scale-across：远端数据中心，让不同站点协作处理工作负载；Context scale：推理数据层，使用 BlueField DPU 扩展存储；Scale-in：代理流量，连接代理、模型和存储](https://caixypromise.github.io/seven-tech-newsroom/assets/visuals/nvidia-network-one-computer-20261203.svg)
+
+架构来自 NVIDIA GTC 介绍；Lambda 光互联数据为参与方披露的测试结果。
+
+NVIDIA 网络业务负责人 Gilad Shainer 在华盛顿 GTC 将 AI 工厂描述为一台由服务器、GPU、LPU、DPU 和交换设备共同组成的计算机，并把网络划分为五层：连接 GPU 的 scale-up、扩展集群的 scale-out、连接远端数据中心的 scale-across、为推理提供数据层的 context scale，以及负责代理、模型和存储流量的 scale-in。
+
+NVIDIA 还介绍与 Lambda 的机架级光互联对比测试：超过 1 万颗 Blackwell Ultra GPU 的数据中心中，完整 16 机架 pod 的延迟降低 10%，光模块温度比可插拔模块低 15°C，吞吐和错误率保持稳定。这些数字由参与测试的公司在会议上披露；NVIDIA 计划在明年 3 月的光纤通信会议展示新光模块。
+
+分类：基础设施；状态：架构与测试数据由 NVIDIA、Lambda 在 GTC 披露；原文日期：2026-12-03。
+
+来源：[NVIDIA 官方博客](https://blogs.nvidia.com/blog/gtc-washington-dc-gilad-shainer/)
+来源：[NVIDIA GTC 新闻汇总](https://blogs.nvidia.com/gtc-washington-dc-2026-news/)
+
+## 10. Google 加入 Linux 基金会 CAMARA 电信 API 项目
+
+![开放电信 API 的生态参与。新成员：Google，高级成员并加入治理委员会；网络侧：运营商能力，通过统一接口开放服务；应用方向：验证与反欺诈，也包括安全和企业服务](https://caixypromise.github.io/seven-tech-newsroom/assets/visuals/linux-foundation-camara-google-20261203.svg)
+
+成员身份和预期用途来自 Linux Foundation 公告；标准与运营商部署仍在推进。
+
+Linux 基金会表示，Google 已成为 CAMARA 项目的高级成员，Google 身份与安全总监 Christiaan Brand 将加入治理委员会。CAMARA 由 Linux 基金会托管，目标是为运营商网络能力制定可互操作的开放 API，让开发者以一致方式接入不同网络服务。
+
+公告列出的潜在应用包括身份验证、欺诈防护、安全和企业服务。Google 的加入扩大了云平台和开发者工具厂商在项目中的参与；标准开发与跨运营商部署仍需后续推进，公告没有公布新的 API 上线时间表。
+
+分类：开源；状态：Google 加入项目；标准和部署继续推进；原文日期：2026-12-03。
+
+来源：[PR Newswire（Linux Foundation）](https://www.prnewswire.com/news-releases/camara-welcomes-google-as-a-premier-member-to-advance-open-interoperable-network-apis-302956705.html)
 
 **历史归档**
 
+- [2026-12-04 · 医疗 AI 加速落地，企业智能体进入真实流程](archive/2026-12-04.md)
 - [2026-12-03 · 开发智能体升级，语音评测覆盖九种语言](archive/2026-12-03.md)
 - [2026-12-02 · AI 模型与基础设施集中更新，平台补充隐私和安全控制](archive/2026-12-02.md)
 - [2026-12-01 · 开放模型、安全工具与算力建设出现新进展](archive/2026-12-01.md)
