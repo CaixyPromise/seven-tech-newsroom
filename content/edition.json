@@ -17604,6 +17604,304 @@
       ],
       "corrections": [],
       "publication_precision": "date"
+    },
+    {
+      "id": "qoder-agent-workbench-20261202",
+      "category": "产品",
+      "title": "Qoder 0.6.1 整合工作模式并推出 QBot、Forge",
+      "summary": "Qoder 合并 Coding 与 General 模式，并公布可云端持续执行任务的 QBot 与仍处 beta 的 Forge 智能体交付流程。",
+      "body": [
+        "Qoder 于 12 月 2 日发布 0.6.1，将 Coding 与 General 两种工作模式合并为统一工作区，并把 Git 和 Worktree 入口放在相关操作旁，新增可自定义侧栏，按父会话归组嵌套任务。官方同期公布 QBot 与 Forge：QBot 可在云端持续处理目标型任务，Forge 则从目标和验收要求出发拆分工作并协调子任务。",
+        "Qoder 表示，若任务需要本地工作区，QBot 可转交给已授权且在线的设备；Forge beta 允许为子任务选择模型，并会复核结果、修复部分明确问题。涉及风险的决定仍需用户确认，是否接受、验证和合并也由用户决定。官方还称订阅用户可获 1,000 试用积分；这些能力目前依据产品公告，不能视为独立评测结果。"
+      ],
+      "facts": [
+        "Qoder 0.6.1 将 Coding 与 General 模式合并，并更新 Git/Worktree 入口、侧栏和嵌套会话组织。",
+        "QBot 支持在云端持续执行任务；需要本地工作区时，官方称可委派给已授权且在线的设备。",
+        "Forge 被 Qoder 标记为 beta；支持拆解和协调子任务，风险决策及最终接受、验证、合并由用户把关。"
+      ],
+      "context": "QBot、Forge 与 0.6.1 功能均来自 Qoder 官方公告；Forge 尚为 beta，功能描述和试用积分属于产品方信息。",
+      "status": "Qoder 0.6.1 已发布；Forge 为 beta",
+      "published_at": "2026-12-02",
+      "sources": [
+        {
+          "publisher": "Qoder 官方论坛",
+          "title": "Introducing QBot: Your 24/7 AI Team",
+          "url": "https://forum.qoder.com/t/introducing-qbot-your-24-7-ai-team",
+          "published_at": "2026-12-02T03:36:02.150Z",
+          "accessed_at": "2026-12-03T01:14:54.939545+00:00"
+        },
+        {
+          "publisher": "Qoder 官方论坛",
+          "title": "Qoder 0.6.1: Only One Qoder, No More Mode Picking",
+          "url": "https://forum.qoder.com/t/qoder-0-6-1-only-one-qoder-no-more-mode-picking/14467",
+          "published_at": "2026-12-02T08:43:53.271Z",
+          "accessed_at": "2026-12-03T01:14:54.939545+00:00"
+        },
+        {
+          "publisher": "Qoder 官方论坛",
+          "title": "Introducing Qoder Forge: From Agentic Coding to Agentic Delivery",
+          "url": "https://forum.qoder.com/t/introducing-qoder-forge-from-agentic-coding-to-agentic-delivery/14471",
+          "published_at": "2026-12-02T08:49:00.320Z",
+          "accessed_at": "2026-12-03T01:14:54.939545+00:00"
+        }
+      ],
+      "graphic": {
+        "layout": "flow",
+        "theme": "violet",
+        "eyebrow": "Qoder 0.6.1 / QBot + Forge",
+        "title": "AI 团队从云端执行走向交付",
+        "caption": "QBot 与 Forge 能力以 Qoder 公告为准；Forge 仍为 beta，风险决策与最终合并由用户处理。",
+        "source_refs": [
+          0,
+          1,
+          2
+        ],
+        "items": [
+          {
+            "label": "任务输入",
+            "value": "目标、上下文、验收",
+            "detail": "先明确交付要求"
+          },
+          {
+            "label": "云端协作",
+            "value": "QBot 持续处理",
+            "detail": "本地设备关闭时仍可运行"
+          },
+          {
+            "label": "工程执行",
+            "value": "Forge 拆解子任务",
+            "detail": "beta 支持并行与顺序协作"
+          },
+          {
+            "label": "最终决策",
+            "value": "用户验证与合并",
+            "detail": "高风险决策需确认"
+          }
+        ]
+      },
+      "issue_date": "2026-12-03",
+      "discovered_at": "2026-12-03T01:14:54.939545+00:00",
+      "verified_at": "2026-12-03T01:14:54.939545+00:00",
+      "visual": "grid",
+      "tags": [
+        "产品"
+      ],
+      "corrections": [],
+      "publication_precision": "date"
+    },
+    {
+      "id": "servicenow-eva-multilingual-20261202",
+      "category": "研究",
+      "title": "ServiceNow 将 EVA-Bench 语音评测扩展至九种语言",
+      "summary": "ServiceNow AI 发布多语言 EVA-Bench，涵盖 213 个场景、九种语言、三类企业业务和六套语音代理系统。",
+      "body": [
+        "ServiceNow AI 于 12 月 2 日公布多语言版 EVA-Bench，将企业语音代理基准扩展到九种语言、213 个场景和三类业务领域，并评测六套语音代理系统。新增语言包括法语、西班牙语、意大利语、德语、荷兰语、日语、韩语和印地语，与英语一同纳入测试。",
+        "按 ServiceNow 的评测结果，六套系统在其余八种语言中的得分都低于英语；平均 pass@1 分数在 EVA-A 上低 17 个百分点，在 EVA-X 上低 11 个百分点。该基准聚焦企业语音任务里的语言切换、数字与字母歧义，以及语法和正式程度差异，结果反映这组基准和模型的表现，不代表所有现实部署。"
+      ],
+      "facts": [
+        "多语言 EVA-Bench 包含 213 个场景、九种语言、三个企业业务领域和六套语音代理系统。",
+        "评测语言为英语、法语、西班牙语、意大利语、德语、荷兰语、日语、韩语和印地语。",
+        "ServiceNow 报告称，在八种非英语语言上的平均 pass@1 较英语低 17 个百分点（EVA-A）和 11 个百分点（EVA-X）。"
+      ],
+      "context": "这是 ServiceNow AI 对其 EVA-Bench 的扩展和评测；分数差异为该公司报告的基准结果。",
+      "status": "基准与评测报告已发布",
+      "published_at": "2026-12-02",
+      "sources": [
+        {
+          "publisher": "ServiceNow AI",
+          "title": "EVA-Bench Goes Multilingual",
+          "url": "https://huggingface.co/blog/ServiceNow-AI/eva-bench-goes-multilingual",
+          "published_at": "2026-12-02T15:06:47.925Z",
+          "accessed_at": "2026-12-03T01:14:54.939545+00:00"
+        }
+      ],
+      "graphic": {
+        "layout": "specs",
+        "theme": "teal",
+        "eyebrow": "ServiceNow AI / EVA-Bench",
+        "title": "语音代理基准扩展到九种语言",
+        "caption": "ServiceNow AI 对六套语音代理的基准评测；分数变化为厂商报告结果。",
+        "source_refs": [
+          0
+        ],
+        "items": [
+          {
+            "label": "场景",
+            "value": "213 个",
+            "detail": "企业语音任务"
+          },
+          {
+            "label": "语言",
+            "value": "9 种",
+            "detail": "英语及八种新增语言"
+          },
+          {
+            "label": "系统",
+            "value": "6 套",
+            "detail": "语音代理系统"
+          },
+          {
+            "label": "领域",
+            "value": "3 类",
+            "detail": "企业业务任务"
+          }
+        ]
+      },
+      "issue_date": "2026-12-03",
+      "discovered_at": "2026-12-03T01:14:54.939545+00:00",
+      "verified_at": "2026-12-03T01:14:54.939545+00:00",
+      "visual": "grid",
+      "tags": [
+        "研究"
+      ],
+      "corrections": [],
+      "publication_precision": "date"
+    },
+    {
+      "id": "openai-dots-global-20261202",
+      "category": "产品",
+      "title": "OpenAI 将 Dots 扩展至全球 ChatGPT 付费计划",
+      "summary": "OpenAI 宣布 ChatGPT Dots 面向 Plus、Pro、Business 和 Enterprise 全球开放，并将移动端体验分阶段推出。",
+      "body": [
+        "OpenAI 于 12 月 2 日宣布，ChatGPT Dots 面向全球 Plus、Pro、Business 和 Enterprise 用户开放，英国、欧洲经济区及瑞士也纳入此次扩展。Dots 可接续涉及已连接应用的任务；OpenAI 表示，Enterprise 工作区默认启用，移动端体验正逐步向 Plus、Pro 和 Business 用户推出。",
+        "功能可用范围仍随计划和地区而异：OpenAI 说明，涉及购买的任务需要用户批准，Wallet 当时仅向美国的 Plus 与 Pro 用户提供；Enterprise 可免费使用至 2027 年 1 月 13 日，1 月 14 日起开始计费。此次公告扩大了服务覆盖范围，不代表每项 Dots 功能同时向所有用户上线。"
+      ],
+      "facts": [
+        "OpenAI 宣布 ChatGPT Dots 面向 Plus、Pro、Business 与 Enterprise 全球开放，并扩展至 EEA、英国和瑞士。",
+        "Enterprise 工作区默认启用；移动端体验正分阶段向 Plus、Pro 与 Business 推出。",
+        "购买相关任务需要批准；Wallet 的公告可用范围为美国 Plus 和 Pro 用户。",
+        "OpenAI 公布 Enterprise 免费期截至 2027 年 1 月 13 日，次日起开始计费。"
+      ],
+      "context": "Dots 是连接应用并接续任务的 ChatGPT 功能；购买审批、Wallet 地域和移动端推出进度受计划及地区限制。",
+      "status": "已宣布全球扩展；部分功能分阶段推出",
+      "published_at": "2026-12-02",
+      "sources": [
+        {
+          "publisher": "OpenAI",
+          "title": "Bringing Dots to more people in ChatGPT",
+          "url": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/",
+          "published_at": "2026-12-02",
+          "accessed_at": "2026-12-03T01:14:54.939545+00:00"
+        },
+        {
+          "publisher": "OpenAI Community",
+          "title": "Dots are going global — available in Plus, Pro, Business, and Enterprise worldwide",
+          "url": "https://community.openai.com/t/dots-are-going-global-available-in-plus-pro-business-and-enterprise-worldwide/1424021",
+          "published_at": "2026-12-02T15:33:31.178Z",
+          "accessed_at": "2026-12-03T01:14:54.939545+00:00"
+        }
+      ],
+      "graphic": {
+        "layout": "specs",
+        "theme": "blue",
+        "eyebrow": "ChatGPT Dots / 全球扩展",
+        "title": "覆盖计划与功能上线节奏",
+        "caption": "按 OpenAI 公告整理；具体功能受计划、地区和分阶段推出安排影响。",
+        "source_refs": [
+          0,
+          1
+        ],
+        "items": [
+          {
+            "label": "计划覆盖",
+            "value": "Plus / Pro / Business / Enterprise",
+            "detail": "公告称全球开放"
+          },
+          {
+            "label": "企业工作区",
+            "value": "默认启用",
+            "detail": "Enterprise 工作区"
+          },
+          {
+            "label": "移动端",
+            "value": "分阶段推出",
+            "detail": "Plus、Pro、Business 用户"
+          },
+          {
+            "label": "新增地区",
+            "value": "EEA、英国、瑞士",
+            "detail": "纳入此次全球扩展"
+          }
+        ]
+      },
+      "issue_date": "2026-12-03",
+      "discovered_at": "2026-12-03T01:14:54.939545+00:00",
+      "verified_at": "2026-12-03T01:14:54.939545+00:00",
+      "visual": "grid",
+      "tags": [
+        "产品"
+      ],
+      "corrections": [],
+      "publication_precision": "date"
+    },
+    {
+      "id": "meta-dating-assistant-instagram-20261202",
+      "category": "产品",
+      "title": "Meta 为 Facebook Dating 加入 Instagram 照片与 AI 助手",
+      "summary": "Facebook Dating 增加 Instagram 照片连接、兴趣建议和 AI 助手；用户可管理可见内容及助手记忆。",
+      "body": [
+        "Meta 于 12 月 2 日为 Facebook Dating 增加 Instagram 照片连接和 AI 助手。用户可将 Instagram 照片加入交友资料，也可以选择分享照片网格；系统还会根据 Facebook 与 Instagram 活动提出兴趣建议，供用户用于资料。",
+        "Meta 表示，Dating 助手已开始提供问答式资料引导，语音对话功能计划稍后推出。助手现有长期记忆可在 Dating 设置中查看和删除；照片网格是否展示由用户另行选择。Facebook Dating 继续作为 Facebook 内的免费功能提供，具体覆盖范围取决于服务已开放的国家和地区。"
+      ],
+      "facts": [
+        "Facebook Dating 可连接 Instagram 照片；是否展示照片网格由用户选择。",
+        "兴趣建议依据 Facebook 和 Instagram 活动生成，用户可选择用于交友资料。",
+        "AI 助手问答式资料引导已开始推出；语音对话仍是后续计划。",
+        "Meta 称助手长期记忆可在 Dating 设置中查看和删除。"
+      ],
+      "context": "功能状态、数据用途和控制选项按 Meta 公告转述；语音对话是未来计划，不是已上线功能。",
+      "status": "问答助手与照片连接推出；语音功能待上线",
+      "published_at": "2026-12-02",
+      "sources": [
+        {
+          "publisher": "Meta",
+          "title": "Build your Facebook Dating profile with Instagram",
+          "url": "https://about.fb.com/news/2026/12/build-your-facebook-dating-profile-with-instagram/",
+          "published_at": "2026-12-02T18:00:51+00:00",
+          "accessed_at": "2026-12-03T01:14:54.939545+00:00"
+        }
+      ],
+      "graphic": {
+        "layout": "flow",
+        "theme": "amber",
+        "eyebrow": "Facebook Dating / Instagram",
+        "title": "资料连接与 AI 助手控制",
+        "caption": "照片网格由用户选择；问答引导已开始推出，语音对话仍为计划功能。",
+        "source_refs": [
+          0
+        ],
+        "items": [
+          {
+            "label": "照片来源",
+            "value": "连接 Instagram",
+            "detail": "用户选择是否分享网格"
+          },
+          {
+            "label": "兴趣建议",
+            "value": "参考平台活动",
+            "detail": "用户可选择加入资料"
+          },
+          {
+            "label": "资料引导",
+            "value": "AI 问答",
+            "detail": "助手帮助整理交友资料"
+          },
+          {
+            "label": "记忆控制",
+            "value": "设置中查看或删除",
+            "detail": "语音对话仍为后续计划"
+          }
+        ]
+      },
+      "issue_date": "2026-12-03",
+      "discovered_at": "2026-12-03T01:14:54.939545+00:00",
+      "verified_at": "2026-12-03T01:14:54.939545+00:00",
+      "visual": "grid",
+      "tags": [
+        "产品"
+      ],
+      "corrections": [],
+      "publication_precision": "date"
     }
   ],
   "issues": [
@@ -18395,7 +18693,29 @@
       "updated_at": "2026-12-02T01:06:24.766402+00:00",
       "kind": "每日精选",
       "metric_snapshot": "data/issues/2026-12-02.json"
+    },
+    {
+      "date": "2026-12-03",
+      "title": "开发智能体升级，语音评测覆盖九种语言",
+      "dek": "Qoder 更新协作式开发流程，ServiceNow 扩展多语语音基准；OpenAI 扩大 Dots 可用范围，Meta 为 Dating 加入 AI 个性化功能。",
+      "coverage": "2026-12-02 09:00 至 2026-12-03 09:00（Asia/Singapore）；按原始来源时间戳筛选",
+      "lead_ids": [
+        "qoder-agent-workbench-20261202",
+        "servicenow-eva-multilingual-20261202",
+        "openai-dots-global-20261202"
+      ],
+      "event_ids": [
+        "qoder-agent-workbench-20261202",
+        "servicenow-eva-multilingual-20261202",
+        "openai-dots-global-20261202",
+        "meta-dating-assistant-instagram-20261202"
+      ],
+      "number": "031",
+      "published_at": "2026-12-03T01:14:54.939545+00:00",
+      "updated_at": "2026-12-03T01:14:54.939545+00:00",
+      "kind": "每日精选",
+      "metric_snapshot": "data/issues/2026-12-03.json"
     }
   ],
-  "updated_at": "2026-12-02T01:06:24.766402+00:00"
+  "updated_at": "2026-12-03T01:14:54.939545+00:00"
 }

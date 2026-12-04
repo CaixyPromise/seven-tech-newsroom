@@ -4,136 +4,91 @@
 
 [访问网站](https://caixypromise.github.io/seven-tech-newsroom/) · [RSS](https://caixypromise.github.io/seven-tech-newsroom/feed.xml) · [源码仓库](https://github.com/CaixyPromise/seven-tech-newsroom) · [作者主页](https://github.com/CaixyPromise) · [运行说明](OPERATIONS.md)
 
-最近一期：2026-12-02。共 30 期、249 条独立记录；按实际发布状态与来源标时。
+最近一期：2026-12-03。共 31 期、253 条独立记录；按实际发布状态与来源标时。
 
-**最新数据快照**：2026-12-02 09:05 UTC+8；OpenRouter 日榜另截至 2026-12-01 UTC。
+**最新数据快照**：2026-12-04 09:02 UTC+8；OpenRouter 日榜另截至 2026-12-03 UTC。
 
 | 观察项 | 最新观测 | 范围 |
 | --- | --- | --- |
 | 模型基本费估算 | $0.0006 · DeepSeek V4.1 Flash 1017 | 7 个选定模型，10K 输入 + 2K 输出 Token |
-| 平台单日用量 | 约 13.5T Token · DeepSeek V4.1 Flash 1017 | OpenRouter 2026-12-01 UTC 公开日榜 |
-| 开源关注 | 188,770 Stars · ollama/ollama | 本站固定跟踪的 6 个项目 |
-| 文本模型下载 | 30,356,318 · openai-community/gpt2 | HF 文本生成类，近 30 日滚动量 |
+| 平台单日用量 | 约 14.0T Token · DeepSeek V4.1 Flash 1017 | OpenRouter 2026-12-03 UTC 公开日榜 |
+| 开源关注 | 189,023 Stars · ollama/ollama | 本站固定跟踪的 6 个项目 |
+| 文本模型下载 | 30,690,053 · openai-community/gpt2 | HF 文本生成类，近 30 日滚动量 |
 
 来源：[OpenRouter 模型目录](https://openrouter.ai/api/v1/models)、[OpenRouter 日榜](https://openrouter.ai/rankings)、[GitHub Repository API](https://docs.github.com/en/rest/repos/repos#get-a-repository)、[Hugging Face Hub](https://huggingface.co/docs/hub/en/api)。OpenRouter 日榜数据按 CC BY 4.0 署名。
 
-## 最新一期 · 2026-12-02
+## 最新一期 · 2026-12-03
 
-**AI 模型与基础设施集中更新，平台补充隐私和安全控制**
+**开发智能体升级，语音评测覆盖九种语言**
 
-本期关注 StepFun 与 Amazon 的模型发布、AWS 芯片进展、OpenAI 与 AWS 合作，以及 Google 的 Android 和数据控制更新。
+Qoder 更新协作式开发流程，ServiceNow 扩展多语语音基准；OpenAI 扩大 Dots 可用范围，Meta 为 Dating 加入 AI 个性化功能。
 
-每日精选，第 030 期。收录范围：2026-12-01 09:00 至 2026-12-02 09:00（Asia/Singapore）；按原始来源可核实情况收录。
-实际首次整理：2026-12-02 09:05 UTC+8。
+每日精选，第 031 期。收录范围：2026-12-02 09:00 至 2026-12-03 09:00（Asia/Singapore）；按原始来源时间戳筛选。
+实际首次整理：2026-12-03 09:14 UTC+8。
 指标按实际保存的批次与采集时间查看。
 
-**指标更正**：此前本期 OpenRouter 用量榜截至 2026-10-31；现依据 OpenRouter 公开日榜更正至 2026-12-01，并保留更正前快照。（更正时间：2026-12-02T14:29:24+00:00）。
+## 1. Qoder 0.6.1 整合工作模式并推出 QBot、Forge
 
-## 1. 阶跃星辰发布 Step 5，称推理效率较 Preview 版提升
+![AI 团队从云端执行走向交付。任务输入：目标、上下文、验收，先明确交付要求；云端协作：QBot 持续处理，本地设备关闭时仍可运行；工程执行：Forge 拆解子任务，beta 支持并行与顺序协作；最终决策：用户验证与合并，高风险决策需确认](https://caixypromise.github.io/seven-tech-newsroom/assets/visuals/qoder-agent-workbench-20261202.svg)
 
-![官方报告的基准提升。Step 5：40，Intelligence Index；Step 5 Preview：29，同一厂商报告](https://caixypromise.github.io/seven-tech-newsroom/assets/visuals/stepfun-step-5-release-20261201.svg)
+QBot 与 Forge 能力以 Qoder 公告为准；Forge 仍为 beta，风险决策与最终合并由用户处理。
 
-StepFun 报告的 Intelligence Index；公司评测结果，非独立复测。
+Qoder 于 12 月 2 日发布 0.6.1，将 Coding 与 General 两种工作模式合并为统一工作区，并把 Git 和 Worktree 入口放在相关操作旁，新增可自定义侧栏，按父会话归组嵌套任务。官方同期公布 QBot 与 Forge：QBot 可在云端持续处理目标型任务，Forge 则从目标和验收要求出发拆分工作并协调子任务。
 
-阶跃星辰于 12 月 1 日发布旗舰模型 Step 5，面向软件工程、专业知识工作和智能体任务，并称模型现已通过 StepFun API 提供。公司公布的评测中，Step 5 在 Artificial Analysis Intelligence Index 得分为 40，高于 Preview 版的 29；在 DeepSWE 上得分为 74.8%，Preview 版为 62.0%。
+Qoder 表示，若任务需要本地工作区，QBot 可转交给已授权且在线的设备；Forge beta 允许为子任务选择模型，并会复核结果、修复部分明确问题。涉及风险的决定仍需用户确认，是否接受、验证和合并也由用户决定。官方还称订阅用户可获 1,000 试用积分；这些能力目前依据产品公告，不能视为独立评测结果。
 
-阶跃星辰还报告称，Step 5 在 DeepSWE 任务中的输出 Token 比 Preview 版少 45%，12 种编程智能体框架的平均通过率由 59.8% 升至 69.2%。这些数字来自公司发布的比较结果，涵盖其公开评测与内部测试；不同测试配置的成绩不宜直接等同于用户实际项目表现。
+分类：产品；状态：Qoder 0.6.1 已发布；Forge 为 beta；原文日期：2026-12-02。
 
-分类：模型；状态：已发布；API 可用；评测数据为厂商报告；原文日期：2026-12-01。
+来源：[Qoder 官方论坛](https://forum.qoder.com/t/introducing-qbot-your-24-7-ai-team)
+来源：[Qoder 官方论坛](https://forum.qoder.com/t/qoder-0-6-1-only-one-qoder-no-more-mode-picking/14467)
+来源：[Qoder 官方论坛](https://forum.qoder.com/t/introducing-qoder-forge-from-agentic-coding-to-agentic-delivery/14471)
 
-来源：[阶跃星辰](https://www.stepfun.com/step-5)
+## 2. ServiceNow 将 EVA-Bench 语音评测扩展至九种语言
 
-## 2. Amazon 推出开放权重模型 Ergo，聚焦编程与智能体工作
+![语音代理基准扩展到九种语言。场景：213 个，企业语音任务；语言：9 种，英语及八种新增语言；系统：6 套，语音代理系统；领域：3 类，企业业务任务](https://caixypromise.github.io/seven-tech-newsroom/assets/visuals/servicenow-eva-multilingual-20261202.svg)
 
-![模型定位与发布条件。任务方向：编程与智能体，企业软件工程工作流；权重：开放，可下载后自行运行或定制；托管服务：Amazon Bedrock，模型服务已列为 Active；最大输出：128K Token，AWS 模型卡参数](https://caixypromise.github.io/seven-tech-newsroom/assets/visuals/amazon-ergo-open-weights-20261201.svg)
+ServiceNow AI 对六套语音代理的基准评测；分数变化为厂商报告结果。
 
-模型性能数字来自 Amazon 发布页；开放权重可自行部署，Bedrock 为托管调用。
+ServiceNow AI 于 12 月 2 日公布多语言版 EVA-Bench，将企业语音代理基准扩展到九种语言、213 个场景和三类业务领域，并评测六套语音代理系统。新增语言包括法语、西班牙语、意大利语、德语、荷兰语、日语、韩语和印地语，与英语一同纳入测试。
 
-Amazon 于 12 月 1 日发布 Ergo，一款面向软件工程和智能体工作流的推理模型，并称其权重已开放。开发者可在自有硬件运行或用自有数据定制；Amazon Bedrock 文档也将模型列为可调用服务，支持文本输入和输出，最长输出为 128K Token。
+按 ServiceNow 的评测结果，六套系统在其余八种语言中的得分都低于英语；平均 pass@1 分数在 EVA-A 上低 17 个百分点，在 EVA-X 上低 11 个百分点。该基准聚焦企业语音任务里的语言切换、数字与字母歧义，以及语法和正式程度差异，结果反映这组基准和模型的表现，不代表所有现实部署。
 
-在 Amazon 公布的 DeepSWE 测试中，Ergo 得分为 74.2%，列于 Kimi K3.1 Pro 之后；Amazon 的 AI SWE 内部测试则报告 65.4 分。部分对照数字来自独立公开榜单，其他结果由 Amazon 执行，测试设置和数据集并不完全相同。
+分类：研究；状态：基准与评测报告已发布；原文日期：2026-12-02。
 
-分类：模型；状态：已发布；开放权重及 Bedrock 可用；评测多为厂商报告；原文日期：2026-12-01。
+来源：[ServiceNow AI](https://huggingface.co/blog/ServiceNow-AI/eva-bench-goes-multilingual)
 
-来源：[Amazon](https://www.aboutamazon.com/amazon-ergo)
-来源：[AWS 文档](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html)
+## 3. OpenAI 将 Dots 扩展至全球 ChatGPT 付费计划
 
-## 3. Amazon 更新 Trainium 芯片路线，并公布推理加速方案
+![覆盖计划与功能上线节奏。计划覆盖：Plus / Pro / Business / Enterprise，公告称全球开放；企业工作区：默认启用，Enterprise 工作区；移动端：分阶段推出，Plus、Pro、Business 用户；新增地区：EEA、英国、瑞士，纳入此次全球扩展](https://caixypromise.github.io/seven-tech-newsroom/assets/visuals/openai-dots-global-20261202.svg)
 
-![芯片发布与后续计划。现在：Trainium3SR，有限预览；系统拆分预填充与解码；预览测试：2,200 Token/秒，Amazon 称 Ergo 的最高输出速度；2027 下半年：Trainium4，计划推出；目标 10 倍计算能力](https://caixypromise.github.io/seven-tech-newsroom/assets/visuals/amazon-trainium3sr-trainium4-20261201.svg)
+按 OpenAI 公告整理；具体功能受计划、地区和分阶段推出安排影响。
 
-Amazon 公布的规格和速度；Trainium3SR 为有限预览，Trainium4 尚未推出。
+OpenAI 于 12 月 2 日宣布，ChatGPT Dots 面向全球 Plus、Pro、Business 和 Enterprise 用户开放，英国、欧洲经济区及瑞士也纳入此次扩展。Dots 可接续涉及已连接应用的任务；OpenAI 表示，Enterprise 工作区默认启用，移动端体验正逐步向 Plus、Pro 和 Business 用户推出。
 
-Amazon 于 12 月 1 日公布自研芯片更新：Trainium3SR 将 Trainium3 与一颗 SRAM 芯片组合，由前者处理提示预填充、后者承担逐 Token 解码；公司称该系统已进入有限预览。Amazon 以 Ergo 展示性能，称组合运行时最高可达每秒 2,200 个输出 Token，约为 Ergo 标准速度的五倍。
+功能可用范围仍随计划和地区而异：OpenAI 说明，涉及购买的任务需要用户批准，Wallet 当时仅向美国的 Plus 与 Pro 用户提供；Enterprise 可免费使用至 2027 年 1 月 13 日，1 月 14 日起开始计费。此次公告扩大了服务覆盖范围，不代表每项 Dots 功能同时向所有用户上线。
 
-Amazon 同时表示 Trainium4 目标已从相对 Trainium3 的 6 倍计算能力提高至 10 倍，内存带宽目标为 5 倍，产品计划在 2027 年下半年推出。公告还包括六款 Graviton5 实例和 Nitro v7；其中 Trainium4 性能、能效与成本数字均为厂商当前估算或测试结果。
+分类：产品；状态：已宣布全球扩展；部分功能分阶段推出；原文日期：2026-12-02。
 
-分类：基础设施；状态：Trainium3SR 有限预览；Trainium4 计划 2027 年下半年推出；原文日期：2026-12-01。
+来源：[OpenAI](https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/)
+来源：[OpenAI Community](https://community.openai.com/t/dots-are-going-global-available-in-plus-pro-business-and-enterprise-worldwide/1424021)
 
-来源：[Amazon](https://www.aboutamazon.com/news/aws/aws-trainium3sr-ai-inference-chip)
+## 4. Meta 为 Facebook Dating 加入 Instagram 照片与 AI 助手
 
-## 4. OpenAI 与 AWS 扩大合作，推出安全模型接入和联合工程支持
+![资料连接与 AI 助手控制。照片来源：连接 Instagram，用户选择是否分享网格；兴趣建议：参考平台活动，用户可选择加入资料；资料引导：AI 问答，助手帮助整理交友资料；记忆控制：设置中查看或删除，语音对话仍为后续计划](https://caixypromise.github.io/seven-tech-newsroom/assets/visuals/meta-dating-assistant-instagram-20261202.svg)
 
-![企业安全合作的三部分。模型接入：Daybreak Red / Blue，Cyber、Sol 与 Luna 经 Bedrock 提供；客户额度：最高 $25M，单客户最高 $50,000；符合资格者；部署协作：联合工程团队，在客户自己的 AWS 环境工作](https://caixypromise.github.io/seven-tech-newsroom/assets/visuals/openai-aws-enterprise-security-20261201.svg)
+照片网格由用户选择；问答引导已开始推出，语音对话仍为计划功能。
 
-OpenAI 与 AWS 公布的计划；credits 有资格限制，GPT-6.2 Cyber 仍属后续安排。
+Meta 于 12 月 2 日为 Facebook Dating 增加 Instagram 照片连接和 AI 助手。用户可将 Instagram 照片加入交友资料，也可以选择分享照片网格；系统还会根据 Facebook 与 Instagram 活动提出兴趣建议，供用户用于资料。
 
-OpenAI 与 AWS 于 12 月 1 日宣布扩大合作，将 OpenAI 的网络安全模型接入 Amazon Bedrock，并为符合条件的关键服务行业客户提供最高 2,500 万美元的 AWS 额度。符合条件的客户可获得 5 万美元额度，用于 Bedrock 上的指定 Daybreak 模型，额度有效期至 2027 年 3 月 31 日。
+Meta 表示，Dating 助手已开始提供问答式资料引导，语音对话功能计划稍后推出。助手现有长期记忆可在 Dating 设置中查看和删除；照片网格是否展示由用户另行选择。Facebook Dating 继续作为 Facebook 内的免费功能提供，具体覆盖范围取决于服务已开放的国家和地区。
 
-双方还将派驻工程团队，协助企业在自有 AWS 环境中部署 AI；OpenAI 表示，GPT‑6 Cyber 可经 Daybreak Red 使用，GPT‑6 Sol 和 GPT‑6 Luna 可经 Daybreak Blue 使用。部分能力仅适用于符合条件的 AWS 客户，新闻稿中的企业采用速度和产品效益属于公司陈述。
+分类：产品；状态：问答助手与照片连接推出；语音功能待上线；原文日期：2026-12-02。
 
-分类：产业；状态：已宣布；额度限符合资格的客户；GPT-6.2 Cyber 尚未推出；原文日期：2026-12-01。
-
-来源：[OpenAI](https://openai.com/index/openai-aws-reinvent-2026/)
-
-## 5. OpenAI 提议按能力门槛建立共享 AI 安全标准
-
-![提案的两道安全门槛。原则一：动态能力上限，随安全与对齐把握调整；原则二：先证实防护，跨越后续能力门槛之前；评估方向：困惑度 + 其他测评，OpenAI 提议的共享参考指标](https://caixypromise.github.io/seven-tech-newsroom/assets/visuals/openai-shared-ai-safety-standards-20261130.svg)
-
-OpenAI 于 11 月 30 日发表的政策主张，尚未成为共同标准。
-
-OpenAI 于 11 月 30 日发表文章，提出前沿 AI 公司应共同制定安全标准，并以能力门槛约束模型发展。文章提出两项原则：随着安全和对齐技术成熟，逐步调整超智能能力相对人类的上限；模型要跨越后续能力门槛前，先证明相应防护措施已到位。
-
-OpenAI 还建议将困惑度与其他评估结合，用作衡量模型能力的参考，并称首个门槛可重点检查模型是否仍可监控。文章是 Sam Altman、Greg Brockman 与 OpenAI 的政策主张，不代表其他实验室已采纳；OpenAI 提到今年 9 月曾暂停最强模型的训练和评估以进行安全工作。
-
-分类：治理；状态：公司政策提案；尚非行业标准；原文日期：2026-11-30。
-
-来源：[OpenAI](https://openai.com/index/people-must-remain-in-control-of-the-future/)
-来源：[OpenAI 新闻列表](https://openai.com/news/?display=list)
-
-## 6. Google 将允许保留搜索记录，同时退出生成式 AI 训练
-
-![搜索记录与训练用途分开控制。搜索记录：可继续开启，保留搜索服务历史与个性化；模型训练：可单独退出，适用于未来搜索服务活动；开放时间：未来数月，Google 计划全球逐步推出](https://caixypromise.github.io/seven-tech-newsroom/assets/visuals/google-search-history-training-control-20261130.svg)
-
-Google 公布的未来活动设置；全球推出将在未来数月逐步进行。
-
-Google 于 11 月 30 日宣布，将为 Search Services History 增加生成式 AI 训练控制项。用户可继续开启搜索服务历史，以保留个性化体验，同时选择不让未来在 Google 搜索、地图和购物等服务中的活动用于训练生成式 AI 模型。
-
-新设置将在未来数月内全球逐步推出。Google 说明该选项针对未来活动；其公告没有表示关闭设置会撤回已用于训练的数据，也没有说用户必须关闭历史记录才能退出训练。
-
-分类：产品；状态：已宣布；未来数月全球逐步推出；原文日期：2026-11-30。
-
-来源：[Google](https://blog.google/products-and-platforms/products/search/search-services-history-controls/)
-来源：[Google 搜索帮助](https://support.google.com/websearch/answer/18989250?hl=en)
-
-## 7. Google 发布 Android 12 月更新，加入分享、无障碍与防护功能
-
-![更新内容与开放范围。系统体验：色彩与 Auracast，语音广播目前为预览；设备防护：USB / Wi-Fi，Android 17 新增可选安全控制；Gemini：车载邮件摘要，Android Auto 支持地区可用；辅助与家庭：手语、Family Link，限部分机型或地区先行推出](https://caixypromise.github.io/seven-tech-newsroom/assets/visuals/android-december-updates-20261201.svg)
-
-Google 公告；设备、地区及 rollout 阶段依功能而异。
-
-Google 于 12 月 1 日公布 Android 12 月更新和 Android Drop。Android 17 更新增加更细的屏幕色彩控制、Auracast 语音广播预览、USB 防护及关闭不安全 Wi‑Fi 自动重连等选项；Google Photos 视频编辑、Gemini 在 Android Auto 中摘要邮件，以及新的家庭群组管理功能也开始推出。
-
-功能开放范围并不一致：部分 Android 17 更新将在未来数月覆盖支持的手机和平板，家庭管理面板称为全球推出，Ask Family Link 先在美国以英语推出，部分车载功能要求 Android 11 及受支持地区。Google 还表示，Gboard 的手语转文字仅适用于部分 Motorola、Samsung 和 Pixel 手机。
-
-分类：产品；状态：分阶段推出；设备和地区支持范围各异；原文日期：2026-12-01。
-
-来源：[Google Android](https://blog.google/products-and-platforms/platforms/android/android-17-december-2026-release/)
-来源：[Google Android](https://blog.google/products-and-platforms/platforms/android/android-drop-december-2026/)
-来源：[Google Android Security](https://blog.google/security/new-android-security-features-dec-2026/)
+来源：[Meta](https://about.fb.com/news/2026/12/build-your-facebook-dating-profile-with-instagram/)
 
 **历史归档**
 
+- [2026-12-03 · 开发智能体升级，语音评测覆盖九种语言](archive/2026-12-03.md)
 - [2026-12-02 · AI 模型与基础设施集中更新，平台补充隐私和安全控制](archive/2026-12-02.md)
 - [2026-12-01 · 开放模型、安全工具与算力建设出现新进展](archive/2026-12-01.md)
 - [2026-11-29 · 算力租赁意向与政府网络攻击披露](archive/2026-11-29.md)

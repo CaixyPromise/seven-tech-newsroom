@@ -184,9 +184,10 @@ class UsageFreshnessTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'period'):
             usage_freshness.validate_usage_freshness(fresh,now=dt.datetime(2026,12,2,15,tzinfo=dt.timezone.utc))
 
-    def test_latest_issue_metric_correction_is_visible(self):
+    def test_historical_issue_metric_correction_is_visible(self):
         publisher=build.Publisher('https://example.com/newsroom')
-        issue=publisher.latest
+        issue=next(i for i in publisher.issues if i.get('metric_snapshot') and
+                   build.load(i['metric_snapshot']).get('usage_correction'))
         self.assertIn('指标更正',publisher.markdown(issue))
         self.assertIn('指标更正',publisher.issue_page(issue))
 
