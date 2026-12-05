@@ -18610,6 +18610,399 @@
       ],
       "corrections": [],
       "publication_precision": "date"
+    },
+    {
+      "id": "qwen-qwen4-35b-a3b-20261204",
+      "category": "模型",
+      "title": "Qwen 发布 Qwen4 首款开放权重模型，支持百万 Token 上下文",
+      "summary": "阿里 Qwen 团队发布 Qwen4-35B-A3B，采用多模态混合专家架构，支持文本、图像、视频输入和 100 万 Token 上下文，并以 Apache 2.0 发布。",
+      "body": [
+        "阿里 Qwen 团队 12 月 4 日发布 Qwen4 系列首款开放权重模型 Qwen4-35B-A3B。模型可接收文本、图像和视频，原生上下文窗口为 100 万 Token，权重采用 Apache 2.0 许可。",
+        "模型主体约 350 亿参数，每个 Token 激活约 38 亿参数，另含约 205 亿参数的逐层 N-gram 嵌入。Hugging Face 表示，Transformers、llama.cpp、vLLM、SGLang 等推理工具已提供首日支持；这些支持覆盖不同硬件与部署方式，实际运行仍取决于设备资源。"
+      ],
+      "facts": [
+        "Hugging Face 博文日期为 2026-12-04。",
+        "约 35B 主体参数、3.8B 激活参数、20.5B PLE 参数；约 56B 总参数。",
+        "支持文本、图像、视频输入；1M Token 上下文；Apache-2.0。",
+        "页面列出 Transformers、llama.cpp、vLLM、SGLang、MLX 等支持入口。"
+      ],
+      "context": "开放权重与 Apache 2.0 许可不代表无硬件门槛；性能指标需结合具体量化版本、推理后端与显存配置。",
+      "status": "开放权重发布",
+      "published_at": "2026-12-04",
+      "publication_precision": "date",
+      "sources": [
+        {
+          "publisher": "Hugging Face Blog / Qwen Team",
+          "title": "Welcome Qwen 4: Cutting-edge intelligence on-device",
+          "url": "https://huggingface.co/blog/qwen4",
+          "published_at": "2026-12-04",
+          "accessed_at": "2026-12-05T01:05:50.322761+00:00"
+        }
+      ],
+      "graphic": {
+        "layout": "specs",
+        "theme": "blue",
+        "eyebrow": "QWEN4-35B-A3B",
+        "title": "百万上下文多模态开放模型",
+        "caption": "参数与许可来自 Qwen 团队发布材料；推理支持以各工具的实际硬件条件为准。",
+        "source_refs": [
+          0
+        ],
+        "items": [
+          {
+            "label": "模型主体",
+            "value": "约 35B 参数",
+            "detail": "约 3.8B 每 Token 激活"
+          },
+          {
+            "label": "上下文",
+            "value": "1M Token",
+            "detail": "原生长上下文窗口"
+          },
+          {
+            "label": "输入与许可",
+            "value": "文 / 图 / 视频",
+            "detail": "Apache 2.0 权重"
+          }
+        ]
+      },
+      "issue_date": "2026-12-05",
+      "discovered_at": "2026-12-05T01:05:50.322761+00:00",
+      "verified_at": "2026-12-05T01:08:26.257555+00:00",
+      "visual": "grid",
+      "tags": [
+        "模型"
+      ],
+      "corrections": []
+    },
+    {
+      "id": "minimax-m4-20261204",
+      "category": "模型",
+      "title": "MiniMax 发布 M4：2.74 万亿参数，原生支持百万上下文",
+      "summary": "MiniMax 发布原生多模态模型 M4，公布 2.74 万亿总参数、每 Token 激活 660 亿参数和 100 万 Token 上下文，并通过 API、M Plan 与 MiniMax Code 提供入口。",
+      "body": [
+        "MiniMax 于 12 月 4 日公布原生多模态模型 M4，模型总参数为 2.74 万亿，每个 Token 激活 660 亿参数，并支持 100 万 Token 上下文。公司称 M4 是其迄今训练的能力最强模型，并已提供 API、M Plan 与 MiniMax Code 使用入口。",
+        "MiniMax 将 M4 定位为面向编程、金融、设计和电脑操作等任务的模型，并把训练与推理效率、异构芯片协同列为设计重点。当前发布材料以厂商说明和内部评测为主，不能据此直接推断不同用户工作负载下的实际成本或效果。"
+      ],
+      "facts": [
+        "MiniMax 官方研究页日期为 2026-12-04。",
+        "2.74T 总参数，66B 每 Token 激活参数，1M Token 上下文。",
+        "官方页面列出 API、M Plan、MiniMax Code 入口。",
+        "性能表述和任务覆盖来自 MiniMax 自述。"
+      ],
+      "context": "厂商称模型能力为其内部评估结论；发布页未提供独立评测。",
+      "status": "产品与 API 发布",
+      "published_at": "2026-12-04",
+      "publication_precision": "date",
+      "sources": [
+        {
+          "publisher": "MiniMax Research",
+          "title": "MiniMax M4: The Intelligence Frontier Under Compute Constraints",
+          "url": "https://www.minimax.io/blog/m4",
+          "published_at": "2026-12-04",
+          "accessed_at": "2026-12-05T01:05:50.322761+00:00"
+        }
+      ],
+      "graphic": {
+        "layout": "specs",
+        "theme": "violet",
+        "eyebrow": "MINIMAX M4",
+        "title": "面向计算约束的多模态模型",
+        "caption": "模型参数来自 MiniMax；能力定位为厂商陈述，API 与产品入口以官方页面为准。",
+        "source_refs": [
+          0
+        ],
+        "items": [
+          {
+            "label": "总参数",
+            "value": "2.74T",
+            "detail": "原生多模态模型"
+          },
+          {
+            "label": "激活参数",
+            "value": "66B / Token",
+            "detail": "MiniMax 公布"
+          },
+          {
+            "label": "上下文",
+            "value": "1M Token",
+            "detail": "API 与产品入口已列出"
+          }
+        ]
+      },
+      "issue_date": "2026-12-05",
+      "discovered_at": "2026-12-05T01:05:50.322761+00:00",
+      "verified_at": "2026-12-05T01:08:26.257555+00:00",
+      "visual": "grid",
+      "tags": [
+        "模型"
+      ],
+      "corrections": []
+    },
+    {
+      "id": "fujitsu-kozuchi-photon-20261204",
+      "category": "基础设施",
+      "title": "Fujitsu 推出 PHOTON 架构，称长文本推理最高提速 11.4 倍",
+      "summary": "Fujitsu 公布 PHOTON 模型转换架构及 Multi LLM Orchestrator，并启动客户概念验证；所报加速、准确率和成本变化均来自 Fujitsu 自测。",
+      "body": [
+        "Fujitsu 12 月 4 日公布 Kozuchi PHOTON 架构和模型转换技术，并启动客户概念验证。公司称，这项技术可将开放权重 Transformer 模型转换为分层处理结构；在约 100 万 Token 长文本条件下，Laguna S 2.1 推理吞吐量达到转换前的 11.4 倍，Inkling 2 Small 达到 9.3 倍。",
+        "Fujitsu 同时发布 Multi LLM Orchestrator，计划让企业在私有环境中处理机密数据，并仅将获准披露的必要信息交给外部模型。公司报告称，一个编程任务的外部 AI Token 使用量减少约 87%，多模型答案整合后 LiveCodeBench 得分由 90.2% 提升至 92.2%。这些结果来自 Fujitsu 的测试与概念验证，尚非普遍部署成效。"
+      ],
+      "facts": [
+        "Fujitsu 官方新闻稿日期为 2026-12-04；客户概念验证启动。",
+        "约 1M Token 条件下，Laguna S 2.1 推理吞吐量提至 11.4 倍，Inkling 2 Small 为 9.3 倍。",
+        "PHOTON 35B A3B 在 Fujitsu 所测 26 项基准几何平均为 56.5%，Gemma 4 26B A4B 为 37.6%。",
+        "Multi LLM Orchestrator 的单一编程任务外部 Token 用量约减少 87%；LiveCodeBench 多模型整合结果由 90.2% 到 92.2%。"
+      ],
+      "context": "全部性能、准确率与成本数字均为 Fujitsu 的自测；客户 PoC 刚开始，尚未构成广泛商业部署证据。",
+      "status": "技术发布与客户概念验证",
+      "published_at": "2026-12-04",
+      "publication_precision": "date",
+      "sources": [
+        {
+          "publisher": "Fujitsu Global",
+          "title": "Fujitsu accelerates transformer-based LLMs up to 10x with new AI architecture and model conversion technology",
+          "url": "https://global.fujitsu/en-global/pr/news/2026/12/04-02",
+          "published_at": "2026-12-04",
+          "accessed_at": "2026-12-05T01:05:50.322761+00:00"
+        }
+      ],
+      "graphic": {
+        "layout": "specs",
+        "theme": "teal",
+        "eyebrow": "FUJITSU KOZUCHI",
+        "title": "推理架构与私有模型编排",
+        "caption": "加速、基准与 Token 降幅均来自 Fujitsu 自测；客户概念验证刚启动。",
+        "source_refs": [
+          0
+        ],
+        "items": [
+          {
+            "label": "长文本推理",
+            "value": "最高 11.4×",
+            "detail": "Laguna S 2.1，约 1M Token"
+          },
+          {
+            "label": "模型编排",
+            "value": "私有与外部协作",
+            "detail": "按企业披露策略处理数据"
+          },
+          {
+            "label": "验证阶段",
+            "value": "客户 PoC 启动",
+            "detail": "非普遍商业部署结果"
+          }
+        ]
+      },
+      "issue_date": "2026-12-05",
+      "discovered_at": "2026-12-05T01:05:50.322761+00:00",
+      "verified_at": "2026-12-05T01:08:26.257555+00:00",
+      "visual": "grid",
+      "tags": [
+        "基础设施"
+      ],
+      "corrections": []
+    },
+    {
+      "id": "ditchley-dumfries-house-principles-20261204",
+      "category": "治理",
+      "title": "Ditchley 发布 Dumfries House 人工智能原则",
+      "summary": "Ditchley Foundation 发布一套以人为中心的 AI 原则，强调人类责任、前沿审慎、环境责任及公平分享利益与负担，并明确不构成监管制度。",
+      "body": [
+        "Ditchley Foundation 于 12 月 4 日发布 Dumfries House 人工智能原则。文件提出，AI 应服务人类与环境，前沿发展需要审慎，并由人承担责任；同时强调 AI 对就业与教育带来的机会，以及公平分配技术收益和负担。",
+        "这些原则源于英国国王查尔斯三世 9 月在 Dumfries House 召集的讨论，参与者来自科技企业、政府、学界、公民社会和慈善组织。Ditchley 表示，这套框架意在帮助公众与机构判断技术选择，不是监管制度，也没有试图解决所有伦理问题。"
+      ],
+      "facts": [
+        "Ditchley Foundation 官方新闻稿日期为 2026-12-04。",
+        "原则包含服务人类与环境、前沿审慎、人类问责、就业与教育机会、公平分享 AI 收益与负担。",
+        "参与方包括 Google DeepMind、Nvidia、OpenAI、Anthropic、Microsoft、Amazon 等。",
+        "发布方明确说明原则不规定监管制度，也不解决所有哲学与伦理问题。"
+      ],
+      "context": "原则由基金会发布，属于价值框架；页面没有建立具有法律约束力的治理机制。",
+      "status": "原则发布",
+      "published_at": "2026-12-04",
+      "publication_precision": "date",
+      "sources": [
+        {
+          "publisher": "Ditchley Foundation",
+          "title": "Ditchley launches the Dumfries House Principles on AI",
+          "url": "https://www.ditchley.com/news/ditchley-launches-the-dumfries-house-principles-on-ai",
+          "published_at": "2026-12-04",
+          "accessed_at": "2026-12-05T01:05:50.322761+00:00"
+        }
+      ],
+      "graphic": {
+        "layout": "hub",
+        "theme": "amber",
+        "eyebrow": "DUMFRIES HOUSE PRINCIPLES",
+        "title": "以人为中心的 AI 原则",
+        "caption": "Ditchley 发布的价值框架；不构成监管制度。",
+        "source_refs": [
+          0
+        ],
+        "focus": {
+          "label": "核心目标",
+          "value": "AI 服务人类与环境"
+        },
+        "items": [
+          {
+            "label": "发展边界",
+            "value": "前沿审慎",
+            "detail": "谨慎评估新能力"
+          },
+          {
+            "label": "责任",
+            "value": "人类问责",
+            "detail": "人对技术选择负责"
+          },
+          {
+            "label": "社会影响",
+            "value": "公平分享",
+            "detail": "就业、教育与利益负担"
+          }
+        ]
+      },
+      "issue_date": "2026-12-05",
+      "discovered_at": "2026-12-05T01:05:50.322761+00:00",
+      "verified_at": "2026-12-05T01:08:26.257555+00:00",
+      "visual": "grid",
+      "tags": [
+        "治理"
+      ],
+      "corrections": []
+    },
+    {
+      "id": "mistral-crashtral-20261203",
+      "category": "研究",
+      "title": "Mistral 预览 Crashtral，面向车辆正面碰撞的物理基础模型",
+      "summary": "Mistral 公布 Crashtral 物理基础模型预览，目标是在数秒内预测车辆正面碰撞形变；开放权重计划于 2027 年 1 月发布。",
+      "body": [
+        "Mistral 在 12 月 3 日发布 Crashtral 研究预览，这是其 Forged 系列的物理基础模型，面向车辆正面碰撞模拟。公司称，模型可在数秒内预测车身形变，并把从一个车型学到的碰撞规律迁移至其他车辆；完整碰撞仿真与实体原型仍用于工程验证。",
+        "Mistral 称，模型使用 8 款车型的 4 万次碰撞模拟训练，并以三种规模提供预览；为适配新车型，模型所需模拟次数比该公司选取的单车型预训练基线更少。当前预览只覆盖正面碰撞，合作方正在用自有数据评估，开放权重计划于 2027 年 1 月发布。"
+      ],
+      "facts": [
+        "Mistral 新闻页日期为 2026-12-03，作为迟到消息标出原始日期。",
+        "研究覆盖 8 款车型、40,000 次碰撞模拟，模型提供 29M 至 1.5B 参数规模。",
+        "Mistral 报告适配新车型用 44 次模拟，对比其最佳单车型预训练基线的 108 次。",
+        "当前预览仅限正面碰撞，开放权重计划 2027 年 1 月发布。"
+      ],
+      "context": "技术和样本效率数字来自 Mistral 的研究；当前为早期预览，适用范围限正面碰撞，不能取代高保真模拟或实车验证。",
+      "status": "早期研究预览",
+      "published_at": "2026-12-03",
+      "publication_precision": "date",
+      "sources": [
+        {
+          "publisher": "Mistral Research",
+          "title": "Introducing Mistral Crash Dynamics",
+          "url": "https://mistral.ai/news/mistral-crash-dynamics/",
+          "published_at": "2026-12-03",
+          "accessed_at": "2026-12-05T01:05:50.322761+00:00"
+        }
+      ],
+      "graphic": {
+        "layout": "specs",
+        "theme": "amber",
+        "eyebrow": "MISTRAL CRASH DYNAMICS",
+        "title": "车辆碰撞模拟的物理基础模型",
+        "caption": "Mistral 研究预览仅覆盖正面碰撞；数字为厂商评估，开放权重计划于 2027 年 1 月。",
+        "source_refs": [
+          0
+        ],
+        "items": [
+          {
+            "label": "训练模拟",
+            "value": "40,000 次",
+            "detail": "覆盖 8 款车型"
+          },
+          {
+            "label": "适配新车型",
+            "value": "44 次模拟",
+            "detail": "对照厂商基线 108 次"
+          },
+          {
+            "label": "当前范围",
+            "value": "正面碰撞",
+            "detail": "开放权重计划 2027 年 1 月"
+          }
+        ]
+      },
+      "issue_date": "2026-12-05",
+      "discovered_at": "2026-12-05T01:05:50.322761+00:00",
+      "verified_at": "2026-12-05T01:08:26.257555+00:00",
+      "visual": "grid",
+      "tags": [
+        "研究"
+      ],
+      "corrections": []
+    },
+    {
+      "id": "openeurollm-prelude-9b-20261203",
+      "category": "开源",
+      "title": "OpenEuroLLM 发布首款模型 Prelude 9B 及训练材料",
+      "summary": "OpenEuroLLM 发布 9B 参数文本基础模型 Prelude，公开模型检查点、部分训练数据、训练配置、代码和日志，相关材料采用 Apache 2.0 许可。",
+      "body": [
+        "OpenEuroLLM 于 12 月 3 日发布首款官方模型 Prelude 9B。它是稠密文本基础模型，并非已经指令微调的聊天助手；联盟同步公开模型检查点、训练配置、代码、训练日志和评测材料，相关发布采用 Apache 2.0 许可。",
+        "该模型在意大利 Leonardo 超级计算机上使用 1,024 张 GPU 训练约 10 万亿 Token，数据覆盖 35 种语言。上下文从 4,000 Token 扩展至 256,000 Token；训练数据中目前可下载的部分尚不包含完整的退火阶段数据，指令微调版本仍在筹备。"
+      ],
+      "facts": [
+        "OpenEuroLLM 官方博文日期为 2026-12-03，作为迟到消息标出原始日期。",
+        "Prelude 9B 是文本稠密基础模型，非指令微调模型。",
+        "约 10T Token、1,024 GPU、CINECA Leonardo 超级计算机；扩展到 256K 上下文。",
+        "公开检查点、训练配置、代码、日志和评测；部分训练数据尚待整理，许可 Apache 2.0。"
+      ],
+      "context": "基础模型不应直接当作面向最终用户的聊天产品；公开数据暂未覆盖完整退火阶段。",
+      "status": "基础模型与训练材料发布",
+      "published_at": "2026-12-03",
+      "publication_precision": "date",
+      "sources": [
+        {
+          "publisher": "OpenEuroLLM",
+          "title": "Prelude 9B: the first open model from OpenEuroLLM",
+          "url": "https://openeurollm.eu/blog/prelude-announcement",
+          "published_at": "2026-12-03",
+          "accessed_at": "2026-12-05T01:05:50.322761+00:00"
+        }
+      ],
+      "graphic": {
+        "layout": "specs",
+        "theme": "blue",
+        "eyebrow": "OPENEUROLLM / PRELUDE 9B",
+        "title": "公开训练过程的欧洲多语基础模型",
+        "caption": "OpenEuroLLM 发布材料；公开训练数据目前仍有退火阶段待整理。",
+        "source_refs": [
+          0
+        ],
+        "items": [
+          {
+            "label": "模型类型",
+            "value": "9B 文本基础模型",
+            "detail": "不是指令微调聊天助手"
+          },
+          {
+            "label": "训练规模",
+            "value": "约 10T Token",
+            "detail": "1,024 GPU / Leonardo"
+          },
+          {
+            "label": "上下文",
+            "value": "256K Token",
+            "detail": "由 4K 扩展"
+          },
+          {
+            "label": "开放内容",
+            "value": "权重 / 代码 / 日志",
+            "detail": "部分训练数据待整理"
+          }
+        ]
+      },
+      "issue_date": "2026-12-05",
+      "discovered_at": "2026-12-05T01:05:50.322761+00:00",
+      "verified_at": "2026-12-05T01:08:26.257555+00:00",
+      "visual": "grid",
+      "tags": [
+        "开源"
+      ],
+      "corrections": []
     }
   ],
   "issues": [
@@ -19451,7 +19844,31 @@
       "updated_at": "2026-12-04T05:20:13.067242+00:00",
       "kind": "每日精选",
       "metric_snapshot": "data/issues/2026-12-04.json"
+    },
+    {
+      "date": "2026-12-05",
+      "title": "新模型发布与算力效率探索",
+      "dek": "Qwen 与 MiniMax 发布新模型，Fujitsu 展示推理加速与私有部署方案；Mistral 和 OpenEuroLLM 的工程及多语模型进展按原始日期补充。",
+      "coverage": "2026-12-04 09:00 至 2026-12-05 09:00（Asia/Singapore）；少量迟到消息明确保留原始来源日期",
+      "lead_ids": [
+        "qwen-qwen4-35b-a3b-20261204",
+        "fujitsu-kozuchi-photon-20261204",
+        "ditchley-dumfries-house-principles-20261204"
+      ],
+      "event_ids": [
+        "qwen-qwen4-35b-a3b-20261204",
+        "minimax-m4-20261204",
+        "fujitsu-kozuchi-photon-20261204",
+        "ditchley-dumfries-house-principles-20261204",
+        "mistral-crashtral-20261203",
+        "openeurollm-prelude-9b-20261203"
+      ],
+      "number": "033",
+      "published_at": "2026-12-05T01:05:50.322761+00:00",
+      "updated_at": "2026-12-05T01:08:26.257555+00:00",
+      "kind": "每日精选",
+      "metric_snapshot": "data/issues/2026-12-05.json"
     }
   ],
-  "updated_at": "2026-12-04T05:20:13.067242+00:00"
+  "updated_at": "2026-12-05T01:08:26.257555+00:00"
 }

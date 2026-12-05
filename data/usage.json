@@ -2,76 +2,76 @@
   "source_url": "https://openrouter.ai/rankings?view=day",
   "source_title": "OpenRouter — Top models today, as text",
   "collection_method": "OpenRouter public server-rendered daily ranking, manually transcribed and checked against the page",
-  "observed_at": "2026-12-04T01:02:28+00:00",
-  "period_start": "2026-12-03T01:00:00Z",
-  "period_end": "2026-12-04T01:00:00Z",
-  "source_as_of": "2026-12-03",
+  "observed_at": "2026-12-05T01:05:20Z",
+  "period_start": "2026-12-04T01:00:00Z",
+  "period_end": "2026-12-05T01:00:00Z",
+  "source_as_of": "2026-12-04",
   "unit": "trillion_tokens",
   "precision": "Source display is rounded; values are approximate. B values converted to T.",
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
-  "attribution": "Source: OpenRouter (openrouter.ai/rankings), usage through 2026-12-03. Licensed under CC BY 4.0.",
+  "attribution": "Source: OpenRouter (openrouter.ai/rankings), usage through 2026-12-04. Licensed under CC BY 4.0.",
   "scope": "Public traffic routed through OpenRouter over the latest 24 complete hours, ending at the start of the current UTC hour; prompt plus completion tokens. Not users or global market share.",
   "rows": [
     {
       "rank": 1,
       "name": "DeepSeek V4.1 Flash 1017",
-      "tokens_trillion": 14.0,
-      "change_label": "+11%"
+      "tokens_trillion": 11.0,
+      "change_label": "-21%"
     },
     {
       "rank": 2,
-      "name": "GLM 5.3 Flash",
-      "tokens_trillion": 2.52,
-      "change_label": "+38%"
+      "name": "DeepSeek V4.1 Flash",
+      "tokens_trillion": 1.85,
+      "change_label": "-8%"
     },
     {
       "rank": 3,
-      "name": "DeepSeek V4.1 Flash",
-      "tokens_trillion": 2.01,
-      "change_label": "+1%"
+      "name": "GLM 5.3 Flash",
+      "tokens_trillion": 1.76,
+      "change_label": "-30%"
     },
     {
       "rank": 4,
       "name": "Claude Opus 5.5",
-      "tokens_trillion": 1.59,
-      "change_label": "+15%"
+      "tokens_trillion": 1.25,
+      "change_label": "-21%"
     },
     {
       "rank": 5,
-      "name": "Hy4 flash",
-      "tokens_trillion": 1.25,
-      "change_label": "-16%"
+      "name": "GPT-6 Luna",
+      "tokens_trillion": 1.21,
+      "change_label": "+0%"
     },
     {
       "rank": 6,
-      "name": "GPT-6 Luna",
-      "tokens_trillion": 1.21,
-      "change_label": "+5%"
+      "name": "Hy4 flash",
+      "tokens_trillion": 1.14,
+      "change_label": "-8%"
     },
     {
       "rank": 7,
       "name": "Kimi K3.1 Pro",
-      "tokens_trillion": 0.768,
-      "change_label": "-3%"
+      "tokens_trillion": 0.9,
+      "change_label": "+17%"
     },
     {
       "rank": 8,
-      "name": "GPT-5.6 Luna",
-      "tokens_trillion": 0.703,
-      "change_label": "+91%"
+      "name": "Nemotron 3 Ultra (free)",
+      "tokens_trillion": 0.683,
+      "change_label": "+1%"
     },
     {
       "rank": 9,
-      "name": "Nemotron 3 Ultra (free)",
-      "tokens_trillion": 0.675,
-      "change_label": "+10%"
+      "name": "Jev 1.13",
+      "tokens_trillion": 0.62,
+      "change_label": "+46%"
     },
     {
       "rank": 10,
       "name": "MiniMax M3.1 Flash",
-      "tokens_trillion": 0.66,
-      "change_label": "-1%"
+      "tokens_trillion": 0.615,
+      "change_label": "-7%"
     }
   ]
 }
