@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "collected_at": "2026-12-05T01:02:17.172976+00:00",
+  "collected_at": "2026-12-06T03:05:53.090170+00:00",
   "github": [
     {
       "id": "ollama/ollama",
       "name": "ollama",
       "url": "https://github.com/ollama/ollama",
-      "stars": 189131,
-      "forks": 19400,
+      "stars": 189279,
+      "forks": 19422,
       "description": "Get up and running with Inkling, Kimi, GLM, MiniMax, DeepSeek, gpt-oss, Qwen, Gemma and other models.",
-      "observed_at": "2026-12-05T01:02:14.396619+00:00",
+      "observed_at": "2026-12-06T03:05:50.120437+00:00",
       "source_url": "https://api.github.com/repos/ollama/ollama",
       "daily_delta": null
     },
@@ -17,10 +17,10 @@
       "id": "huggingface/transformers",
       "name": "transformers",
       "url": "https://github.com/huggingface/transformers",
-      "stars": 169626,
-      "forks": 35396,
+      "stars": 169664,
+      "forks": 35411,
       "description": "🤗 Transformers: the model-definition framework for state-of-the-art machine learning models in text, vision, audio, and multimodal models, for both inference and training. ",
-      "observed_at": "2026-12-05T01:02:14.396249+00:00",
+      "observed_at": "2026-12-06T03:05:50.119571+00:00",
       "source_url": "https://api.github.com/repos/huggingface/transformers",
       "daily_delta": null
     },
@@ -28,10 +28,10 @@
       "id": "open-webui/open-webui",
       "name": "open-webui",
       "url": "https://github.com/open-webui/open-webui",
-      "stars": 160250,
-      "forks": 23250,
+      "stars": 160327,
+      "forks": 23268,
       "description": "User-friendly AI Interface (Supports Ollama, OpenAI API, ...)",
-      "observed_at": "2026-12-05T01:02:15.611936+00:00",
+      "observed_at": "2026-12-06T03:05:51.061176+00:00",
       "source_url": "https://api.github.com/repos/open-webui/open-webui",
       "daily_delta": null
     },
@@ -39,10 +39,10 @@
       "id": "langchain-ai/langchain",
       "name": "langchain",
       "url": "https://github.com/langchain-ai/langchain",
-      "stars": 150390,
-      "forks": 25237,
+      "stars": 150438,
+      "forks": 25236,
       "description": "The agent engineering platform.",
-      "observed_at": "2026-12-05T01:02:15.585569+00:00",
+      "observed_at": "2026-12-06T03:05:51.061005+00:00",
       "source_url": "https://api.github.com/repos/langchain-ai/langchain",
       "daily_delta": null
     },
@@ -50,10 +50,10 @@
       "id": "ggml-org/llama.cpp",
       "name": "llama.cpp",
       "url": "https://github.com/ggml-org/llama.cpp",
-      "stars": 137305,
-      "forks": 26547,
+      "stars": 137674,
+      "forks": 26683,
       "description": "LLM inference in C/C++",
-      "observed_at": "2026-12-05T01:02:14.396554+00:00",
+      "observed_at": "2026-12-06T03:05:50.120320+00:00",
       "source_url": "https://api.github.com/repos/ggml-org/llama.cpp",
       "daily_delta": null
     },
@@ -61,10 +61,10 @@
       "id": "vllm-project/vllm",
       "name": "vllm",
       "url": "https://github.com/vllm-project/vllm",
-      "stars": 98220,
-      "forks": 25737,
+      "stars": 98276,
+      "forks": 25775,
       "description": "A high-throughput and memory-efficient inference and serving engine for LLMs",
-      "observed_at": "2026-12-05T01:02:14.396664+00:00",
+      "observed_at": "2026-12-06T03:05:50.120521+00:00",
       "source_url": "https://api.github.com/repos/vllm-project/vllm",
       "daily_delta": null
     }
@@ -73,101 +73,101 @@
     "text-generation": [
       {
         "id": "openai-community/gpt2",
-        "downloads_30d": 31472145,
-        "likes": 3780,
+        "downloads_30d": 30917530,
+        "likes": 3783,
         "task": "text-generation",
         "url": "https://huggingface.co/openai-community/gpt2",
-        "observed_at": "2026-12-05T01:02:15.616778+00:00"
+        "observed_at": "2026-12-06T03:05:51.083526+00:00"
       },
       {
         "id": "Qwen/Qwen3-4B-Instruct-2507",
-        "downloads_30d": 17227692,
-        "likes": 1058,
+        "downloads_30d": 17190825,
+        "likes": 1056,
         "task": "text-generation",
         "url": "https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507",
-        "observed_at": "2026-12-05T01:02:15.616778+00:00"
+        "observed_at": "2026-12-06T03:05:51.083526+00:00"
       },
       {
         "id": "deepseek-ai/DeepSeek-V3.2",
-        "downloads_30d": 14059301,
-        "likes": 1521,
+        "downloads_30d": 13959212,
+        "likes": 1522,
         "task": "text-generation",
         "url": "https://huggingface.co/deepseek-ai/DeepSeek-V3.2",
-        "observed_at": "2026-12-05T01:02:15.616778+00:00"
+        "observed_at": "2026-12-06T03:05:51.083526+00:00"
       },
       {
         "id": "Qwen/Qwen3-14B",
-        "downloads_30d": 13214834,
-        "likes": 554,
+        "downloads_30d": 12964143,
+        "likes": 556,
         "task": "text-generation",
         "url": "https://huggingface.co/Qwen/Qwen3-14B",
-        "observed_at": "2026-12-05T01:02:15.616778+00:00"
+        "observed_at": "2026-12-06T03:05:51.083526+00:00"
       },
       {
         "id": "Qwen/Qwen3-0.6B",
-        "downloads_30d": 12642697,
-        "likes": 1844,
+        "downloads_30d": 12322230,
+        "likes": 1848,
         "task": "text-generation",
         "url": "https://huggingface.co/Qwen/Qwen3-0.6B",
-        "observed_at": "2026-12-05T01:02:15.616778+00:00"
+        "observed_at": "2026-12-06T03:05:51.083526+00:00"
       },
       {
         "id": "openai/gpt-oss-20b",
-        "downloads_30d": 5490350,
-        "likes": 5277,
+        "downloads_30d": 5438402,
+        "likes": 5281,
         "task": "text-generation",
         "url": "https://huggingface.co/openai/gpt-oss-20b",
-        "observed_at": "2026-12-05T01:02:15.616778+00:00"
+        "observed_at": "2026-12-06T03:05:51.083526+00:00"
       }
     ],
     "feature-extraction": [
       {
         "id": "BAAI/bge-small-en-v1.5",
-        "downloads_30d": 42020885,
+        "downloads_30d": 41027160,
         "likes": 575,
         "task": "feature-extraction",
         "url": "https://huggingface.co/BAAI/bge-small-en-v1.5",
-        "observed_at": "2026-12-05T01:02:15.646320+00:00"
+        "observed_at": "2026-12-06T03:05:51.150510+00:00"
       },
       {
         "id": "BAAI/bge-large-en-v1.5",
-        "downloads_30d": 15399180,
+        "downloads_30d": 15257360,
         "likes": 698,
         "task": "feature-extraction",
         "url": "https://huggingface.co/BAAI/bge-large-en-v1.5",
-        "observed_at": "2026-12-05T01:02:15.646320+00:00"
+        "observed_at": "2026-12-06T03:05:51.150510+00:00"
       },
       {
         "id": "BAAI/bge-base-en-v1.5",
-        "downloads_30d": 8769880,
-        "likes": 463,
+        "downloads_30d": 8617180,
+        "likes": 464,
         "task": "feature-extraction",
         "url": "https://huggingface.co/BAAI/bge-base-en-v1.5",
-        "observed_at": "2026-12-05T01:02:15.646320+00:00"
+        "observed_at": "2026-12-06T03:05:51.150510+00:00"
       },
       {
         "id": "ibm-granite/granite-embedding-small-english-r2",
-        "downloads_30d": 8115045,
+        "downloads_30d": 8080493,
         "likes": 92,
         "task": "feature-extraction",
         "url": "https://huggingface.co/ibm-granite/granite-embedding-small-english-r2",
-        "observed_at": "2026-12-05T01:02:15.646320+00:00"
+        "observed_at": "2026-12-06T03:05:51.150510+00:00"
       },
       {
         "id": "intfloat/multilingual-e5-large",
-        "downloads_30d": 8010581,
+        "downloads_30d": 7865958,
         "likes": 1266,
         "task": "feature-extraction",
         "url": "https://huggingface.co/intfloat/multilingual-e5-large",
-        "observed_at": "2026-12-05T01:02:15.646320+00:00"
+        "observed_at": "2026-12-06T03:05:51.150510+00:00"
       },
       {
-        "id": "Qwen/Qwen3-Embedding-0.6B",
-        "downloads_30d": 5412843,
-        "likes": 1306,
+        "id": "Xenova/all-MiniLM-L6-v2",
+        "downloads_30d": 5364856,
+        "likes": 168,
         "task": "feature-extraction",
-        "url": "https://huggingface.co/Qwen/Qwen3-Embedding-0.6B",
-        "observed_at": "2026-12-05T01:02:15.646320+00:00"
+        "url": "https://huggingface.co/Xenova/all-MiniLM-L6-v2",
+        "observed_at": "2026-12-06T03:05:51.150510+00:00"
       }
     ]
   },
@@ -177,12 +177,12 @@
       "canonical_slug": "moonshotai/kimi-k3.1-pro-20261023",
       "name": "MoonshotAI: Kimi K3.1 Pro",
       "input_per_million": 0.253,
-      "output_per_million": 8.8,
+      "output_per_million": 8.1,
       "context_tokens": 1048576,
       "currency": "USD",
-      "fixed_text_cost": 0.02013,
+      "fixed_text_cost": 0.01873,
       "url": "https://openrouter.ai/moonshotai/kimi-k3.1-pro",
-      "observed_at": "2026-12-05T01:02:16.101618+00:00",
+      "observed_at": "2026-12-06T03:05:51.589634+00:00",
       "source_url": "https://openrouter.ai/api/v1/models",
       "scope": "OpenRouter listed route base token price"
     },
@@ -190,13 +190,13 @@
       "id": "minimax/minimax-m3.1-flash",
       "canonical_slug": "minimax/minimax-m3.1-flash-20261019",
       "name": "MiniMax: MiniMax M3.1 Flash",
-      "input_per_million": 0.075,
-      "output_per_million": 0.3,
+      "input_per_million": 0.15,
+      "output_per_million": 0.6,
       "context_tokens": 1048576,
       "currency": "USD",
-      "fixed_text_cost": 0.00135,
+      "fixed_text_cost": 0.0027,
       "url": "https://openrouter.ai/minimax/minimax-m3.1-flash",
-      "observed_at": "2026-12-05T01:02:16.101618+00:00",
+      "observed_at": "2026-12-06T03:05:51.589634+00:00",
       "source_url": "https://openrouter.ai/api/v1/models",
       "scope": "OpenRouter listed route base token price"
     },
@@ -210,7 +210,7 @@
       "currency": "USD",
       "fixed_text_cost": 0.0006,
       "url": "https://openrouter.ai/deepseek/deepseek-v4.1-flash-1017",
-      "observed_at": "2026-12-05T01:02:16.101618+00:00",
+      "observed_at": "2026-12-06T03:05:51.589634+00:00",
       "source_url": "https://openrouter.ai/api/v1/models",
       "scope": "OpenRouter listed route base token price"
     },
@@ -224,7 +224,7 @@
       "currency": "USD",
       "fixed_text_cost": 0.04,
       "url": "https://openrouter.ai/anthropic/claude-sonnet-5.5",
-      "observed_at": "2026-12-05T01:02:16.101618+00:00",
+      "observed_at": "2026-12-06T03:05:51.589634+00:00",
       "source_url": "https://openrouter.ai/api/v1/models",
       "scope": "OpenRouter listed route base token price"
     },
@@ -238,7 +238,7 @@
       "currency": "USD",
       "fixed_text_cost": 0.002,
       "url": "https://openrouter.ai/anthropic/claude-haiku-5.5",
-      "observed_at": "2026-12-05T01:02:16.101618+00:00",
+      "observed_at": "2026-12-06T03:05:51.589634+00:00",
       "source_url": "https://openrouter.ai/api/v1/models",
       "scope": "OpenRouter listed route base token price"
     },
@@ -252,7 +252,7 @@
       "currency": "USD",
       "fixed_text_cost": 0.002,
       "url": "https://openrouter.ai/openai/gpt-6-luna",
-      "observed_at": "2026-12-05T01:02:16.101618+00:00",
+      "observed_at": "2026-12-06T03:05:51.589634+00:00",
       "source_url": "https://openrouter.ai/api/v1/models",
       "scope": "OpenRouter listed route base token price"
     },
@@ -266,7 +266,7 @@
       "currency": "USD",
       "fixed_text_cost": 0.08,
       "url": "https://openrouter.ai/google/gemini-4-argon",
-      "observed_at": "2026-12-05T01:02:16.101618+00:00",
+      "observed_at": "2026-12-06T03:05:51.589634+00:00",
       "source_url": "https://openrouter.ai/api/v1/models",
       "scope": "OpenRouter listed route base token price"
     }
@@ -275,68 +275,68 @@
     {
       "id": "github:huggingface/transformers",
       "source_url": "https://api.github.com/repos/huggingface/transformers",
-      "observed_at": "2026-12-05T01:02:14.396249+00:00",
+      "observed_at": "2026-12-06T03:05:50.119571+00:00",
       "http_status": 200,
-      "response_sha256": "82209b5c1f3cf09c74e9dd0043bc440ea47e8782096a251d46ec8666b247bccb"
+      "response_sha256": "42b1e49d485ae9ecd21dc2b467c904e41ae984861d25cd1acc62aa9a2a755781"
     },
     {
       "id": "github:ggml-org/llama.cpp",
       "source_url": "https://api.github.com/repos/ggml-org/llama.cpp",
-      "observed_at": "2026-12-05T01:02:14.396554+00:00",
+      "observed_at": "2026-12-06T03:05:50.120320+00:00",
       "http_status": 200,
-      "response_sha256": "375024713ebc713e4e57836caed3a486b3db7995db5347139d6fc54c00033ec2"
+      "response_sha256": "46ab61766f4ad343471d8f2d2952132010d5d999b1ad015f0811f12102c560df"
     },
     {
       "id": "github:ollama/ollama",
       "source_url": "https://api.github.com/repos/ollama/ollama",
-      "observed_at": "2026-12-05T01:02:14.396619+00:00",
+      "observed_at": "2026-12-06T03:05:50.120437+00:00",
       "http_status": 200,
-      "response_sha256": "cb59cad3b9bff8d04c728a2a207214534488894913aa12bfdb953c6ae0e458bd"
+      "response_sha256": "57f263817a61ed31fa69a5d35595899b60cd0d6502c7f8e101e9727e9f6f8376"
     },
     {
       "id": "github:vllm-project/vllm",
       "source_url": "https://api.github.com/repos/vllm-project/vllm",
-      "observed_at": "2026-12-05T01:02:14.396664+00:00",
+      "observed_at": "2026-12-06T03:05:50.120521+00:00",
       "http_status": 200,
-      "response_sha256": "d9e43947a79c5c3856bb9b4c3a1a65dc2c3dd9f1de7a3187435e2690803b88be"
+      "response_sha256": "98ff0c3f52215a94a38f18e8428d21a1a4c0fe737f1bdfbc5739c0969f3e06f5"
     },
     {
       "id": "github:langchain-ai/langchain",
       "source_url": "https://api.github.com/repos/langchain-ai/langchain",
-      "observed_at": "2026-12-05T01:02:15.585569+00:00",
+      "observed_at": "2026-12-06T03:05:51.061005+00:00",
       "http_status": 200,
-      "response_sha256": "a0a06c0102171d1afda3c063d986f785a01986613002caaca2b832d26a97c6a8"
+      "response_sha256": "7b46f3bac2193bb049a0eec20badf9dc571f04d382742cdcb3a547bad761e631"
     },
     {
       "id": "github:open-webui/open-webui",
       "source_url": "https://api.github.com/repos/open-webui/open-webui",
-      "observed_at": "2026-12-05T01:02:15.611936+00:00",
+      "observed_at": "2026-12-06T03:05:51.061176+00:00",
       "http_status": 200,
-      "response_sha256": "26538a6b7c2d94d1bdeeb56a24b9cf168119d3f706129f6c286562197defe04e"
+      "response_sha256": "bf1d2245f1c73a237a10a6b9679f6644d0b2994aa273ac56fc51a3ca3aa8c08a"
     },
     {
       "id": "hf:text-generation",
       "source_url": "https://huggingface.co/api/models?pipeline_tag=text-generation&sort=downloads&direction=-1&limit=6",
-      "observed_at": "2026-12-05T01:02:15.616778+00:00",
+      "observed_at": "2026-12-06T03:05:51.083526+00:00",
       "http_status": 200,
-      "response_sha256": "d19ade377882cfe84d6b69804b33134b6365affa7c9602a1917c7041b4cf1c68"
+      "response_sha256": "75a75e9d5d99860ea4855781ed425e43e0b49b7ee59c42f095ef4c37ded30a92"
     },
     {
       "id": "hf:feature-extraction",
       "source_url": "https://huggingface.co/api/models?pipeline_tag=feature-extraction&sort=downloads&direction=-1&limit=6",
-      "observed_at": "2026-12-05T01:02:15.646320+00:00",
+      "observed_at": "2026-12-06T03:05:51.150510+00:00",
       "http_status": 200,
-      "response_sha256": "475d7ba523920c8875690c4e688b2c960fac091de25a8e3a6e714003c441d2a9"
+      "response_sha256": "296936e8fd6b7fa10084020e9d3c6f40c941a89b8fe189348b0c07ba2ae5dc35"
     },
     {
       "id": "openrouter:models",
       "source_url": "https://openrouter.ai/api/v1/models",
-      "observed_at": "2026-12-05T01:02:16.101618+00:00",
+      "observed_at": "2026-12-06T03:05:51.589634+00:00",
       "http_status": 200,
-      "response_sha256": "ac9610d44f08054883322484d8c19fa0b3e1cd5aa084085341cc5704a4875137"
+      "response_sha256": "53cb60d3b0a131cf321d327c5f22dd5a4936044e95de247aeda41dbef530bab9"
     }
   ],
   "history_available": false,
   "scope": "First public metadata observation; not historical daily snapshots.",
-  "price_catalog_model_count": 471
+  "price_catalog_model_count": 464
 }
