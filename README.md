@@ -4,74 +4,75 @@
 
 [访问网站](https://caixypromise.github.io/seven-tech-newsroom/) · [RSS](https://caixypromise.github.io/seven-tech-newsroom/feed.xml) · [源码仓库](https://github.com/CaixyPromise/seven-tech-newsroom) · [作者主页](https://github.com/CaixyPromise) · [运行说明](OPERATIONS.md)
 
-最近一期：2026-12-07。共 35 期、281 条独立记录；按实际发布状态与来源标时。
+最近一期：2026-12-08。共 36 期、284 条独立记录；按实际发布状态与来源标时。
 
-**最新数据快照**：2026-12-07 09:08 UTC+8；OpenRouter 日榜另截至 2026-12-06 UTC。
+**最新数据快照**：2026-12-08 09:04 UTC+8；OpenRouter 日榜另截至 2026-12-07 UTC。
 
 | 观察项 | 最新观测 | 范围 |
 | --- | --- | --- |
 | 模型基本费估算 | $0.0006 · DeepSeek V4.1 Flash 1017 | 7 个选定模型，10K 输入 + 2K 输出 Token |
-| 平台单日用量 | 约 6.83T Token · DeepSeek V4.1 Flash 1017 | OpenRouter 2026-12-06 UTC 公开日榜 |
-| 开源关注 | 189,390 Stars · ollama/ollama | 本站固定跟踪的 6 个项目 |
-| 文本模型下载 | 31,243,198 · openai-community/gpt2 | HF 文本生成类，近 30 日滚动量 |
+| 平台单日用量 | 约 10.0T Token · DeepSeek V4.1 Flash 1017 | OpenRouter 2026-12-07 UTC 公开日榜 |
+| 开源关注 | 189,516 Stars · ollama/ollama | 本站固定跟踪的 6 个项目 |
+| 文本模型下载 | 31,514,914 · openai-community/gpt2 | HF 文本生成类，近 30 日滚动量 |
 
 来源：[OpenRouter 模型目录](https://openrouter.ai/api/v1/models)、[OpenRouter 日榜](https://openrouter.ai/rankings)、[GitHub Repository API](https://docs.github.com/en/rest/repos/repos#get-a-repository)、[Hugging Face Hub](https://huggingface.co/docs/hub/en/api)。OpenRouter 日榜数据按 CC BY 4.0 署名。
 
-## 最新一期 · 2026-12-07
+## 最新一期 · 2026-12-08
 
-**AI加密研究治理升温，代理产品披露使用进展**
+**美国提出 AI 暂停建议，企业软件供应链调查发布**
 
-美国正讨论限制 AI 辅助密码研究；Perplexity披露工作代理首月数据，MiniMax公布H3生态规模。
+本期收录美国参议员提出的 AI 与芯片监管建议、印度本地 AI 平台发布，以及企业开源软件供应链调查；提案与厂商自述均按其当前状态呈现。
 
-每日精选，第 035 期。收录范围：2026-12-06 09:00 至 2026-12-07 09:00（Asia/Singapore）；收录 3 条已核实进展，未达日常目标数量但达到发布下限。
-实际首次整理：2026-12-07 09:12 UTC+8。
+每日精选，第 036 期。收录范围：2026-12-07 09:00 至 2026-12-08 09:00（Asia/Singapore）；按原始发布时间筛选，不纳入无法确认窗口位置的日期型消息。
+实际首次整理：2026-12-08 09:09 UTC+8。
 指标按实际保存的批次与采集时间查看。
 
-## 1. 美国讨论限制 AI 密码研究，NSA或先审阅重大进展
+## 1. 美国参议员 Slotkin 提议暂停前沿 AI 扩建并设立监管机制
 
-![NSA讨论中的研究限制方案。研究人员：安全许可，报道所述的可能要求；研究发现：NSA先行审阅，重大 AI 密码研究进展；商业使用：限制探查能力，提案可能限制用 AI 找算法弱点；政策状态：讨论中，正式形式与执行范围未定](https://caixypromise.github.io/seven-tech-newsroom/assets/visuals/us-ai-cryptography-research-restrictions-20261206.svg)
+![Slotkin 提议的三项暂缓措施。模型研发：暂缓前沿模型，含递归自我改进系统；数据中心：州级护栏前暂停，针对新建与扩建；芯片出口：暂停对华销售，最高性能 AI 芯片](https://caixypromise.github.io/seven-tech-newsroom/assets/visuals/slotkin-ai-pause-proposal-20261207.svg)
 
-Reuters与Axios援引匿名人士报道；提案尚未确定为正式规则。
+参议员个人方案，尚未立法；依据其事实说明与 TIME 报道。
 
-路透社 12 月 6 日报道，美国国家安全局正讨论进一步限制 AI 辅助密码研究的方案。两名知情人士称，提案可能要求业内研究人员取得政府安全许可、由 NSA 优先审阅重要发现，并限制商业用户借助 AI 探查密码算法弱点；路透指出，这些方案是否会成为正式要求、由谁执行仍未确定。
+美国参议员 Elissa Slotkin 于 12 月 7 日提出一套人工智能监管建议，主张暂缓开发前沿模型及递归自我改进系统，并在各州建立防护措施前暂停新建数据中心，同时停止向中国出售美国最高算力等级的芯片。她还建议国会成立由两院、两党议员组成的 AI 安全监督委员会。
 
-报道还称，Google、OpenAI 与 Anthropic 已应 NSA 请求暂停相关研究。Axios 同日另称，政府曾要求实验室暂停这方面的工作。两家媒体的消息均来自匿名人士，目前没有公开的正式规则文本；报道所述方案仍处讨论阶段。
+Slotkin 的事实说明还列出 AI 权利法案及企业和政府责任等后续方向。TIME 报道称，这些内容目前是她提出的政策路线图，尚未成为国会立法；民主党内部对监管力度也未形成共识。方案将模型研发、数据中心建设和芯片出口放在同一国家安全议题下，后续能否进入正式立法仍待观察。
 
-分类：治理；状态：媒体报道讨论中的政策方案；原文日期：2026-12-06T19:54:00Z。
+分类：治理；状态：政策提议；尚未立法；原文日期：2026-12-07T11:00:00Z。
 
-来源：[Reuters](https://www.reuters.com/world/us-nsa-weighing-restrictions-ai-powered-cryptography-work-2026-12-06/)
-来源：[Axios](https://www.axios.com/2026/12/06/ai-encryption-nsa-slow-down-models)
+来源：[美国参议员 Elissa Slotkin 办公室](https://www.slotkin.senate.gov/wp-content/uploads/2026/12/2026.12.7-AI-Plan-Fact-Sheet-1.pdf)
+来源：[TIME](https://time.com/article/2026/12/07/slotkin-calls-for-pause-on-advanced-ai-development-chip-sales-to-china/)
 
-## 2. Perplexity称Teammates首月完成逾百万次自动化
+## 2. ActiveState 调查：缺少依赖准入控制的企业更常报告供应链事件
 
-![工作代理首月披露数据。覆盖：13万名 Teammates，CEO 所述首月累计规模；企业组织：近7,000家，每周增长45%，公司披露；额度计费收入：贡献20%，相关收入每周增长64%](https://caixypromise.github.io/seven-tech-newsroom/assets/visuals/perplexity-teammates-first-month-milestone-20261206.svg)
+![无法追溯的疑似依赖事件报告率。缺少准入控制：28%，报告过无法追溯事件；设有准入控制：14%，报告过无法追溯事件](https://caixypromise.github.io/seven-tech-newsroom/assets/visuals/activestate-verification-gap-survey-20261207.svg)
 
-采用与收入指标来自 CEO 的 X 帖子，尚无独立审计。
+企业自述调查中的组间比例；相关性不代表准入控制造成差异。
 
-Perplexity 首席执行官 Aravind Srinivas 12 月 6 日在 X 发文称，工作代理 Teammates 上线约一个月后，已完成超过 100 万次自动化任务，涉及 13 万名 Teammates，近 7,000 家企业组织正在使用。Srinivas 还称，企业组织数每周增长 45%。
+软件供应链公司 ActiveState 于 12 月 7 日发布《The Verification Gap》调查，称缺少软件准入控制、无法在使用前拦截未经批准开源组件的企业中，28% 曾报告无法追溯来源的疑似依赖安全事件；有这类控制的企业为 14%。调查还显示，两组企业过去两年报告的已确认依赖事件分别为 41% 和 24%。
 
-他表示，Teammates 已贡献 Perplexity 额度计费收入的 20%，该项收入每周增长 64%。这些数字来自公司首席执行官的自述，帖子没有披露相应的绝对收入、用户留存或需人工修改的任务比例。
+调查对象为北美和西欧 307 名企业技术负责人，均来自员工不少于 1,000 人的公司，问卷在 2026 年 7 至 8 月进行。ActiveState 同时指出，受访数据是自我报告，只显示控制措施与事件报告之间的关联，不能证明控制措施本身预防了事故。报告也发现，半数企业称新依赖仍可能未经事前审查或批准进入生产环境。
 
-分类：产品；状态：公司管理层披露首月数据；原文日期：2026-12-06T02:33:00Z。
+分类：研究；状态：企业调查；自述关联，不证明因果；原文日期：2026-12-07T09:00:00Z。
 
-来源：[Aravind Srinivas on X](https://x.com/AravSrinivas/status/2129403924558049744)
+来源：[ActiveState / PR Newswire](https://www.prnewswire.com/news-releases/activestate-research-finds-enterprises-without-software-entry-controls-are-twice-as-likely-to-report-untraceable-security-incidents-302957515.html)
 
-## 3. MiniMax称H3开源四个月下载量达2.05亿次
+## 3. Blue Cloud 在印度披露本地运行 AI 平台 BharathEdgeAI
 
-![H3开放权重四个月生态数据。累计下载：2.05亿次，开放权重约四个月；近30日速度：约26次/秒，公司公布的平均值；衍生仓库：1,893个，活动公布的生态统计；高校及实验室：超过100家，采用情况来自公司披露](https://caixypromise.github.io/seven-tech-newsroom/assets/visuals/minimax-h3-partnerday-downloads-20261206.svg)
+![公司所述部署方式与提供形态。数据位置：组织自有基础设施，面向政府及受监管机构；软件部署：本地／边缘／私有云，公司称支持离线优先运行；可选硬件：集成式服务器，公司称为硬件中立方案](https://caixypromise.github.io/seven-tech-newsroom/assets/visuals/bluecloud-bharathedgeai-launch-20261207.svg)
 
-下载、仓库及采用数量均为 MiniMax 在活动中的披露。
+依据 Blue Cloud 向交易所提交的产品公告，性能及客户采用尚未独立验证。
 
-MiniMax 创始人兼 CEO 闫俊杰在 12 月 6 日的伙伴日公布，开源视频模型 H3 开放权重约四个月后累计下载量达到 2.05 亿次。新浪科技报道，闫俊杰还称，H3 近 30 天平均每秒约有 26 次下载，已衍生出 1,893 个仓库，并被全球超过 100 所高校和实验室采用。
+印度上市公司 Blue Cloud Softech Solutions 于 12 月 7 日向交易所披露，推出 BharathEdgeAI Sovereign AI Stack。公司称，这套软件面向政府、公共机构及受监管企业，可部署在客户现有的本地服务器、边缘设备或私有云，并按其设计支持离线运行。
 
-这些数字是公司在活动中公布的生态统计；报道没有说明下载量按模型家族、仓库镜像还是其他口径去重，也没有提供活跃用户或生产部署比例，因此不能把下载次数直接视为实际使用人数。
+公告将产品描述为硬件中立，并提供可选的集成式服务器；公司表示，目标是让敏感数据留在组织自有基础设施内。披露文件没有列出具体模型、基准测试结果、售价或已签约客户，因此现阶段可确认的是产品发布及厂商所述部署方式，实际性能和商业采用情况仍未得到独立验证。
 
-分类：产业；状态：公司在伙伴日披露生态统计；原文日期：2026-12-06T14:16:00+08:00。
+分类：产品；状态：已发布；功能描述来自公司披露；原文日期：2026-12-07T03:00:10Z。
 
-来源：[新浪科技](https://finance.sina.com.cn/tech/shenji/2026-12-06/doc-inkcemrr4074665.shtml)
+来源：[印度国家证券交易所（NSE）公司披露](https://nsearchives.nseindia.in/corporate/BLUECLOUD_07122026084021_Final_Press_Release.pdf)
 
 **历史归档**
 
+- [2026-12-08 · 美国提出 AI 暂停建议，企业软件供应链调查发布](archive/2026-12-08.md)
 - [2026-12-07 · AI加密研究治理升温，代理产品披露使用进展](archive/2026-12-07.md)
 - [2026-12-06 · 后量子迁移提速，量子产业投入加码](archive/2026-12-06.md)
 - [2026-12-05 · 新模型发布与算力效率探索](archive/2026-12-05.md)

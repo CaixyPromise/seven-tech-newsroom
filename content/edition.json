@@ -19819,6 +19819,201 @@
         "产业"
       ],
       "corrections": []
+    },
+    {
+      "id": "slotkin-ai-pause-proposal-20261207",
+      "category": "治理",
+      "title": "美国参议员 Slotkin 提议暂停前沿 AI 扩建并设立监管机制",
+      "summary": "美国参议员 Elissa Slotkin 提议暂缓开发前沿 AI、扩建数据中心及向中国出售高端芯片，并呼吁国会建立跨党派监管架构；目前属于个人政策建议。",
+      "body": [
+        "美国参议员 Elissa Slotkin 于 12 月 7 日提出一套人工智能监管建议，主张暂缓开发前沿模型及递归自我改进系统，并在各州建立防护措施前暂停新建数据中心，同时停止向中国出售美国最高算力等级的芯片。她还建议国会成立由两院、两党议员组成的 AI 安全监督委员会。",
+        "Slotkin 的事实说明还列出 AI 权利法案及企业和政府责任等后续方向。TIME 报道称，这些内容目前是她提出的政策路线图，尚未成为国会立法；民主党内部对监管力度也未形成共识。方案将模型研发、数据中心建设和芯片出口放在同一国家安全议题下，后续能否进入正式立法仍待观察。"
+      ],
+      "facts": [
+        "Slotkin 的建议涵盖前沿模型与递归自我改进、数据中心建设和向中国出售最高性能芯片三项暂缓措施。",
+        "她呼吁成立跨党派、两院制 AI 安全委员会，并提出 AI 权利法案和明确企业及政府责任。",
+        "该方案是参议员个人政策提议，尚未成为法律。"
+      ],
+      "context": "该方案针对前沿模型研发、数据中心审批与高性能芯片出口，属于政策提议而非已生效限制；国会党派及行政部门是否支持尚未确定。",
+      "status": "政策提议；尚未立法",
+      "published_at": "2026-12-07T11:00:00Z",
+      "publication_precision": "minute",
+      "sources": [
+        {
+          "publisher": "美国参议员 Elissa Slotkin 办公室",
+          "url": "https://www.slotkin.senate.gov/wp-content/uploads/2026/12/2026.12.7-AI-Plan-Fact-Sheet-1.pdf",
+          "title": "Senator Elissa Slotkin AI Plan Fact Sheet",
+          "published_at": "2026-12-07",
+          "accessed_at": "2026-12-08T01:09:53.663001+00:00"
+        },
+        {
+          "publisher": "TIME",
+          "url": "https://time.com/article/2026/12/07/slotkin-calls-for-pause-on-advanced-ai-development-chip-sales-to-china/",
+          "title": "Senate Rising Star Calls for Pause on Advanced AI Development, Chip Sales to China",
+          "published_at": "2026-12-07T11:00:00Z",
+          "accessed_at": "2026-12-08T01:09:53.663001+00:00"
+        }
+      ],
+      "graphic": {
+        "layout": "flow",
+        "theme": "blue",
+        "eyebrow": "美国 AI 政策提议",
+        "title": "Slotkin 提议的三项暂缓措施",
+        "caption": "参议员个人方案，尚未立法；依据其事实说明与 TIME 报道。",
+        "source_refs": [
+          0,
+          1
+        ],
+        "items": [
+          {
+            "label": "模型研发",
+            "value": "暂缓前沿模型",
+            "detail": "含递归自我改进系统"
+          },
+          {
+            "label": "数据中心",
+            "value": "州级护栏前暂停",
+            "detail": "针对新建与扩建"
+          },
+          {
+            "label": "芯片出口",
+            "value": "暂停对华销售",
+            "detail": "最高性能 AI 芯片"
+          }
+        ]
+      },
+      "issue_date": "2026-12-08",
+      "discovered_at": "2026-12-08T01:09:53.663001+00:00",
+      "verified_at": "2026-12-08T01:09:53.663001+00:00",
+      "visual": "grid",
+      "tags": [
+        "治理"
+      ],
+      "corrections": []
+    },
+    {
+      "id": "activestate-verification-gap-survey-20261207",
+      "category": "研究",
+      "title": "ActiveState 调查：缺少依赖准入控制的企业更常报告供应链事件",
+      "summary": "ActiveState 发布的企业调查显示，缺少开源软件准入控制的受访企业更常报告无法追溯的依赖安全事件；数据为自述关联，不能证明控制措施造成差异。",
+      "body": [
+        "软件供应链公司 ActiveState 于 12 月 7 日发布《The Verification Gap》调查，称缺少软件准入控制、无法在使用前拦截未经批准开源组件的企业中，28% 曾报告无法追溯来源的疑似依赖安全事件；有这类控制的企业为 14%。调查还显示，两组企业过去两年报告的已确认依赖事件分别为 41% 和 24%。",
+        "调查对象为北美和西欧 307 名企业技术负责人，均来自员工不少于 1,000 人的公司，问卷在 2026 年 7 至 8 月进行。ActiveState 同时指出，受访数据是自我报告，只显示控制措施与事件报告之间的关联，不能证明控制措施本身预防了事故。报告也发现，半数企业称新依赖仍可能未经事前审查或批准进入生产环境。"
+      ],
+      "facts": [
+        "无软件准入控制的企业中，28% 报告过无法追溯的疑似依赖安全事件；有控制的为 14%。",
+        "过去两年已确认依赖安全事件的自述比例分别为 41% 和 24%。",
+        "调查于 2026 年 7 至 8 月进行，样本为北美与西欧 307 名来自千人以上企业的技术负责人；结果为自述关联，不证明因果。"
+      ],
+      "context": "研究由 ActiveState 发布，数据为企业技术负责人的自我报告；观察到的组间差异不能单独证明准入控制导致安全事件减少。",
+      "status": "企业调查；自述关联，不证明因果",
+      "published_at": "2026-12-07T09:00:00Z",
+      "publication_precision": "hour",
+      "sources": [
+        {
+          "publisher": "ActiveState / PR Newswire",
+          "url": "https://www.prnewswire.com/news-releases/activestate-research-finds-enterprises-without-software-entry-controls-are-twice-as-likely-to-report-untraceable-security-incidents-302957515.html",
+          "title": "ActiveState research finds enterprises without software entry controls are twice as likely to report untraceable security incidents",
+          "published_at": "2026-12-07T09:00:00Z",
+          "accessed_at": "2026-12-08T01:09:53.663001+00:00"
+        }
+      ],
+      "graphic": {
+        "layout": "bars",
+        "theme": "teal",
+        "eyebrow": "ActiveState 企业调查",
+        "title": "无法追溯的疑似依赖事件报告率",
+        "caption": "企业自述调查中的组间比例；相关性不代表准入控制造成差异。",
+        "source_refs": [
+          0
+        ],
+        "axis_max": 30,
+        "items": [
+          {
+            "label": "缺少准入控制",
+            "value": "28%",
+            "detail": "报告过无法追溯事件",
+            "amount": 28
+          },
+          {
+            "label": "设有准入控制",
+            "value": "14%",
+            "detail": "报告过无法追溯事件",
+            "amount": 14
+          }
+        ]
+      },
+      "issue_date": "2026-12-08",
+      "discovered_at": "2026-12-08T01:09:53.663001+00:00",
+      "verified_at": "2026-12-08T01:09:53.663001+00:00",
+      "visual": "grid",
+      "tags": [
+        "研究"
+      ],
+      "corrections": []
+    },
+    {
+      "id": "bluecloud-bharathedgeai-launch-20261207",
+      "category": "产品",
+      "title": "Blue Cloud 在印度披露本地运行 AI 平台 BharathEdgeAI",
+      "summary": "Blue Cloud Softech Solutions 向印度证券交易所披露已推出 BharathEdgeAI，称该平台可部署在客户自有的本地、边缘或私有云基础设施；功能与定位目前来自公司说明。",
+      "body": [
+        "印度上市公司 Blue Cloud Softech Solutions 于 12 月 7 日向交易所披露，推出 BharathEdgeAI Sovereign AI Stack。公司称，这套软件面向政府、公共机构及受监管企业，可部署在客户现有的本地服务器、边缘设备或私有云，并按其设计支持离线运行。",
+        "公告将产品描述为硬件中立，并提供可选的集成式服务器；公司表示，目标是让敏感数据留在组织自有基础设施内。披露文件没有列出具体模型、基准测试结果、售价或已签约客户，因此现阶段可确认的是产品发布及厂商所述部署方式，实际性能和商业采用情况仍未得到独立验证。"
+      ],
+      "facts": [
+        "Blue Cloud 于 2026 年 12 月 7 日向印度证券交易所披露 BharathEdgeAI 产品发布。",
+        "公司称软件可部署在本地、边缘或私有云基础设施，并支持离线优先运行；另提供可选集成服务器。",
+        "披露未提供具体模型、独立性能测试、售价或客户部署数据。"
+      ],
+      "context": "部署范围、硬件中立及离线能力均为公司公告中的产品描述；文件未提供可用于独立评估性能或客户采用度的数据。",
+      "status": "已发布；功能描述来自公司披露",
+      "published_at": "2026-12-07T03:00:10Z",
+      "publication_precision": "second",
+      "sources": [
+        {
+          "publisher": "印度国家证券交易所（NSE）公司披露",
+          "url": "https://nsearchives.nseindia.in/corporate/BLUECLOUD_07122026084021_Final_Press_Release.pdf",
+          "title": "Blue Cloud Softech Solutions — BharathEdgeAI launch disclosure",
+          "published_at": "2026-12-07T03:00:10Z",
+          "accessed_at": "2026-12-08T01:09:53.663001+00:00"
+        }
+      ],
+      "graphic": {
+        "layout": "layers",
+        "theme": "violet",
+        "eyebrow": "BharathEdgeAI 产品披露",
+        "title": "公司所述部署方式与提供形态",
+        "caption": "依据 Blue Cloud 向交易所提交的产品公告，性能及客户采用尚未独立验证。",
+        "source_refs": [
+          0
+        ],
+        "items": [
+          {
+            "label": "数据位置",
+            "value": "组织自有基础设施",
+            "detail": "面向政府及受监管机构"
+          },
+          {
+            "label": "软件部署",
+            "value": "本地／边缘／私有云",
+            "detail": "公司称支持离线优先运行"
+          },
+          {
+            "label": "可选硬件",
+            "value": "集成式服务器",
+            "detail": "公司称为硬件中立方案"
+          }
+        ]
+      },
+      "issue_date": "2026-12-08",
+      "discovered_at": "2026-12-08T01:09:53.663001+00:00",
+      "verified_at": "2026-12-08T01:09:53.663001+00:00",
+      "visual": "grid",
+      "tags": [
+        "产品"
+      ],
+      "corrections": []
     }
   ],
   "issues": [
@@ -20732,7 +20927,28 @@
       "updated_at": "2026-12-07T03:16:23.389935+00:00",
       "kind": "每日精选",
       "metric_snapshot": "data/issues/2026-12-07.json"
+    },
+    {
+      "date": "2026-12-08",
+      "title": "美国提出 AI 暂停建议，企业软件供应链调查发布",
+      "dek": "本期收录美国参议员提出的 AI 与芯片监管建议、印度本地 AI 平台发布，以及企业开源软件供应链调查；提案与厂商自述均按其当前状态呈现。",
+      "coverage": "2026-12-07 09:00 至 2026-12-08 09:00（Asia/Singapore）；按原始发布时间筛选，不纳入无法确认窗口位置的日期型消息",
+      "lead_ids": [
+        "slotkin-ai-pause-proposal-20261207",
+        "activestate-verification-gap-survey-20261207",
+        "bluecloud-bharathedgeai-launch-20261207"
+      ],
+      "event_ids": [
+        "slotkin-ai-pause-proposal-20261207",
+        "activestate-verification-gap-survey-20261207",
+        "bluecloud-bharathedgeai-launch-20261207"
+      ],
+      "number": "036",
+      "published_at": "2026-12-08T01:09:53.663001+00:00",
+      "updated_at": "2026-12-08T01:09:53.663001+00:00",
+      "kind": "每日精选",
+      "metric_snapshot": "data/issues/2026-12-08.json"
     }
   ],
-  "updated_at": "2026-12-07T03:16:23.389935+00:00"
+  "updated_at": "2026-12-08T01:09:53.663001+00:00"
 }
