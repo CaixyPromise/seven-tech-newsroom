@@ -4,74 +4,75 @@
 
 [访问网站](https://caixypromise.github.io/seven-tech-newsroom/) · [RSS](https://caixypromise.github.io/seven-tech-newsroom/feed.xml) · [源码仓库](https://github.com/CaixyPromise/seven-tech-newsroom) · [作者主页](https://github.com/CaixyPromise) · [运行说明](OPERATIONS.md)
 
-最近一期：2026-12-08。共 36 期、284 条独立记录；按实际发布状态与来源标时。
+最近一期：2026-12-09。共 37 期、287 条独立记录；按实际发布状态与来源标时。
 
-**最新数据快照**：2026-12-08 09:04 UTC+8；OpenRouter 日榜另截至 2026-12-07 UTC。
+**最新数据快照**：2026-12-09 09:24 UTC+8；OpenRouter 日榜另截至 2026-12-08 UTC。
 
 | 观察项 | 最新观测 | 范围 |
 | --- | --- | --- |
 | 模型基本费估算 | $0.0006 · DeepSeek V4.1 Flash 1017 | 7 个选定模型，10K 输入 + 2K 输出 Token |
-| 平台单日用量 | 约 10.0T Token · DeepSeek V4.1 Flash 1017 | OpenRouter 2026-12-07 UTC 公开日榜 |
-| 开源关注 | 189,516 Stars · ollama/ollama | 本站固定跟踪的 6 个项目 |
-| 文本模型下载 | 31,514,914 · openai-community/gpt2 | HF 文本生成类，近 30 日滚动量 |
+| 平台单日用量 | 约 10.7T Token · DeepSeek V4.1 Flash 1017 | OpenRouter 2026-12-08 UTC 公开日榜 |
+| 开源关注 | 189,648 Stars · ollama/ollama | 本站固定跟踪的 6 个项目 |
+| 文本模型下载 | 31,503,964 · openai-community/gpt2 | HF 文本生成类，近 30 日滚动量 |
 
 来源：[OpenRouter 模型目录](https://openrouter.ai/api/v1/models)、[OpenRouter 日榜](https://openrouter.ai/rankings)、[GitHub Repository API](https://docs.github.com/en/rest/repos/repos#get-a-repository)、[Hugging Face Hub](https://huggingface.co/docs/hub/en/api)。OpenRouter 日榜数据按 CC BY 4.0 署名。
 
-## 最新一期 · 2026-12-08
+## 最新一期 · 2026-12-09
 
-**美国提出 AI 暂停建议，企业软件供应链调查发布**
+**创作工具更新与企业 AI 治理提案**
 
-本期收录美国参议员提出的 AI 与芯片监管建议、印度本地 AI 平台发布，以及企业开源软件供应链调查；提案与厂商自述均按其当前状态呈现。
+本期关注 Canva 创意助手 Cora、Microsoft 对美国联邦 AI 安全立法的政策建议，以及 NVIDIA 与 Perplexity 在云端和本地运行代理的进展。
 
-每日精选，第 036 期。收录范围：2026-12-07 09:00 至 2026-12-08 09:00（Asia/Singapore）；按原始发布时间筛选，不纳入无法确认窗口位置的日期型消息。
-实际首次整理：2026-12-08 09:09 UTC+8。
+每日精选，第 037 期。收录范围：2026-12-08 09:00 至 2026-12-09 09:00（Asia/Singapore）；收录来源时间已核实落在该窗口内的消息。
+实际首次整理：2026-12-09 09:25 UTC+8。
 指标按实际保存的批次与采集时间查看。
 
-## 1. 美国参议员 Slotkin 提议暂停前沿 AI 扩建并设立监管机制
+## 1. Canva 推出 Cora，尝试让 AI 一次完成整套设计项目
 
-![Slotkin 提议的三项暂缓措施。模型研发：暂缓前沿模型，含递归自我改进系统；数据中心：州级护栏前暂停，针对新建与扩建；芯片出口：暂停对华销售，最高性能 AI 芯片](https://caixypromise.github.io/seven-tech-newsroom/assets/visuals/slotkin-ai-pause-proposal-20261207.svg)
+![从简短需求到可编辑项目。输入：创意简报，可结合品牌资料与连接应用；执行：整项工作，一个 Agent 处理多个设计环节；输出：Canva Design，网页、演示、白板等格式；后续：继续编辑协作，元素可改，团队可共同完善](https://caixypromise.github.io/seven-tech-newsroom/assets/visuals/canva-cora-creative-assistant.svg)
 
-参议员个人方案，尚未立法；依据其事实说明与 TIME 报道。
+Canva 对 Cora 功能与上线节奏的介绍；成本数据为厂商披露。
 
-美国参议员 Elissa Slotkin 于 12 月 7 日提出一套人工智能监管建议，主张暂缓开发前沿模型及递归自我改进系统，并在各州建立防护措施前暂停新建数据中心，同时停止向中国出售美国最高算力等级的芯片。她还建议国会成立由两院、两党议员组成的 AI 安全监督委员会。
+Canva 于 12 月 8 日发布创意助手 Cora，称它可从单个需求着手，在编辑器内完成网站、演示文稿、白板、视频和社交内容等项目。Canva 表示，Cora 以一个能处理完整项目的 Agent 为核心，生成内容采用 Canva Design Format，后续可逐项编辑并与团队协作。
 
-Slotkin 的事实说明还列出 AI 权利法案及企业和政府责任等后续方向。TIME 报道称，这些内容目前是她提出的政策路线图，尚未成为国会立法；民主党内部对监管力度也未形成共识。方案将模型研发、数据中心建设和芯片出口放在同一国家安全议题下，后续能否进入正式立法仍待观察。
+Cora 可调用 Canva 自有的 Craft、Brush 模型及前沿推理模型，并能结合 Brand Kit 和 Slack、Gmail、Zoom 等连接应用的信息。Canva 称重建 AI 技术后，交付 AI 功能的成本最高降低 95%；这是公司披露的内部成本变化。产品从当天开始分批面向全球用户推出，Canva 的产品说明列出 Free 与 Pro 可用，其他套餐后续开放。
 
-分类：治理；状态：政策提议；尚未立法；原文日期：2026-12-07T11:00:00Z。
+分类：产品；状态：产品发布与分批推出；原文日期：2026-12-08。
 
-来源：[美国参议员 Elissa Slotkin 办公室](https://www.slotkin.senate.gov/wp-content/uploads/2026/12/2026.12.7-AI-Plan-Fact-Sheet-1.pdf)
-来源：[TIME](https://time.com/article/2026/12/07/slotkin-calls-for-pause-on-advanced-ai-development-chip-sales-to-china/)
+来源：[Canva Newsroom](https://www.canva.com/newsroom/news/cora-ai-creative-partner/)
+来源：[Canva](https://www.canva.com/canva-cora/)
 
-## 2. ActiveState 调查：缺少依赖准入控制的企业更常报告供应链事件
+## 2. Microsoft 呼吁美国国会在 2027 年上半年推动 AI 安全立法
 
-![无法追溯的疑似依赖事件报告率。缺少准入控制：28%，报告过无法追溯事件；设有准入控制：14%，报告过无法追溯事件](https://caixypromise.github.io/seven-tech-newsroom/assets/visuals/activestate-verification-gap-survey-20261207.svg)
+![公司提出的五项立法方向。能力边界：限制高风险能力，提出法律层面的约束；政府评估：前沿模型安全评估，监管建议之一；云端核验：了解高风险客户，由云服务商执行；准备协作：事件响应与国际合作，其余两项建议](https://caixypromise.github.io/seven-tech-newsroom/assets/visuals/microsoft-ai-safety-legislation.svg)
 
-企业自述调查中的组间比例；相关性不代表准入控制造成差异。
+Brad Smith 白皮书所列提案，尚待国会讨论。
 
-软件供应链公司 ActiveState 于 12 月 7 日发布《The Verification Gap》调查，称缺少软件准入控制、无法在使用前拦截未经批准开源组件的企业中，28% 曾报告无法追溯来源的疑似依赖安全事件；有这类控制的企业为 14%。调查还显示，两组企业过去两年报告的已确认依赖事件分别为 41% 和 24%。
+Microsoft 总裁 Brad Smith 于 12 月 8 日公布 AI 安全白皮书，呼吁美国国会在 2027 年上半年通过两党支持的综合性 AI 安全立法。白皮书提出五项方向：为最危险的 AI 能力设定法律限制、加强前沿模型安全监管与政府评估、要求云服务商了解高风险模型客户、建设事件响应能力，以及加强国际合作。
 
-调查对象为北美和西欧 307 名企业技术负责人，均来自员工不少于 1,000 人的公司，问卷在 2026 年 7 至 8 月进行。ActiveState 同时指出，受访数据是自我报告，只显示控制措施与事件报告之间的关联，不能证明控制措施本身预防了事故。报告也发现，半数企业称新依赖仍可能未经事前审查或批准进入生产环境。
+这是一份企业政策提案，并非已经生效的法规。Microsoft 主张由大型云平台承担高风险客户核验要求，并称其 Foundry 已对高风险能力采用更严格的账户控制；后续立法内容仍取决于国会讨论。
 
-分类：研究；状态：企业调查；自述关联，不证明因果；原文日期：2026-12-07T09:00:00Z。
+分类：治理；状态：公司政策提案；原文日期：2026-12-08。
 
-来源：[ActiveState / PR Newswire](https://www.prnewswire.com/news-releases/activestate-research-finds-enterprises-without-software-entry-controls-are-twice-as-likely-to-report-untraceable-security-incidents-302957515.html)
+来源：[Microsoft](https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/)
 
-## 3. Blue Cloud 在印度披露本地运行 AI 平台 BharathEdgeAI
+## 3. Perplexity 扩展 Computer 的本地代理部署，NVIDIA 披露企业试点数据
 
-![公司所述部署方式与提供形态。数据位置：组织自有基础设施，面向政府及受监管机构；软件部署：本地／边缘／私有云，公司称支持离线优先运行；可选硬件：集成式服务器，公司称为硬件中立方案](https://caixypromise.github.io/seven-tech-newsroom/assets/visuals/bluecloud-bharathedgeai-launch-20261207.svg)
+![企业代理的云端与本地运行。云端：NVIDIA GPU，多模型企业查询与推理；本地：DGX / RTX，支持本地执行并可混合调用云端；内部试点：200 万+ 会话，NVIDIA 报告，平均 15 个动作/会话；商品匹配：95% → 99%，NVIDIA 内部案例所报准确率](https://caixypromise.github.io/seven-tech-newsroom/assets/visuals/nvidia-perplexity-computer-enterprise.svg)
 
-依据 Blue Cloud 向交易所提交的产品公告，性能及客户采用尚未独立验证。
+200 万会话和匹配率变化均为 NVIDIA 披露的内部案例。
 
-印度上市公司 Blue Cloud Softech Solutions 于 12 月 7 日向交易所披露，推出 BharathEdgeAI Sovereign AI Stack。公司称，这套软件面向政府、公共机构及受监管企业，可部署在客户现有的本地服务器、边缘设备或私有云，并按其设计支持离线运行。
+NVIDIA 于 12 月 8 日披露，Perplexity 正把 Computer 从云端扩展到本地设备，使用 NVIDIA GPU 和 Nemotron 开源模型。该公司称，本地版本可运行于 DGX Spark、RTX Spark PC 及 RTX GPU；企业也可在本地处理敏感工作，再按需切换到云端模型。
 
-公告将产品描述为硬件中立，并提供可选的集成式服务器；公司表示，目标是让敏感数据留在组织自有基础设施内。披露文件没有列出具体模型、基准测试结果、售价或已签约客户，因此现阶段可确认的是产品发布及厂商所述部署方式，实际性能和商业采用情况仍未得到独立验证。
+NVIDIA 表示，Perplexity 的平台已在公司内部试点中运行超过 200 万个会话，平均每次会话包含 15 个 Agent 动作；全球团队随后开始用于现场运营、战略规划和 IT 等工作。NVIDIA 还称，零售商品匹配准确率从 95% 提高到 99%，这是其内部案例数据，尚不能代表其他客户的独立评估结果。
 
-分类：产品；状态：已发布；功能描述来自公司披露；原文日期：2026-12-07T03:00:10Z。
+分类：基础设施；状态：企业部署进展；原文日期：2026-12-08。
 
-来源：[印度国家证券交易所（NSE）公司披露](https://nsearchives.nseindia.in/corporate/BLUECLOUD_07122026084021_Final_Press_Release.pdf)
+来源：[NVIDIA](https://blogs.nvidia.com/blog/perplexity-computer-accelerated-computing-productivity/)
 
 **历史归档**
 
+- [2026-12-09 · 创作工具更新与企业 AI 治理提案](archive/2026-12-09.md)
 - [2026-12-08 · 美国提出 AI 暂停建议，企业软件供应链调查发布](archive/2026-12-08.md)
 - [2026-12-07 · AI加密研究治理升温，代理产品披露使用进展](archive/2026-12-07.md)
 - [2026-12-06 · 后量子迁移提速，量子产业投入加码](archive/2026-12-06.md)

@@ -20014,6 +20014,224 @@
         "产品"
       ],
       "corrections": []
+    },
+    {
+      "id": "canva-cora-creative-assistant",
+      "category": "产品",
+      "title": "Canva 推出 Cora，尝试让 AI 一次完成整套设计项目",
+      "summary": "Canva 发布创意助手 Cora，称其可在编辑器中围绕一个任务生成多种设计格式，并提供可编辑、可协作的成品。",
+      "body": [
+        "Canva 于 12 月 8 日发布创意助手 Cora，称它可从单个需求着手，在编辑器内完成网站、演示文稿、白板、视频和社交内容等项目。Canva 表示，Cora 以一个能处理完整项目的 Agent 为核心，生成内容采用 Canva Design Format，后续可逐项编辑并与团队协作。",
+        "Cora 可调用 Canva 自有的 Craft、Brush 模型及前沿推理模型，并能结合 Brand Kit 和 Slack、Gmail、Zoom 等连接应用的信息。Canva 称重建 AI 技术后，交付 AI 功能的成本最高降低 95%；这是公司披露的内部成本变化。产品从当天开始分批面向全球用户推出，Canva 的产品说明列出 Free 与 Pro 可用，其他套餐后续开放。"
+      ],
+      "facts": [
+        "Canva 的新闻稿将 Cora 描述为可从单项编辑扩展到整套营销活动的创意助手。",
+        "Canva 称 Cora 采用单 Agent 项目流程，输出使用 Canva Design Format，可编辑、协作并连接 Brand Kit 与 Slack、Gmail、Zoom。",
+        "Canva 报告 AI 交付成本最高降低 95%；该数字为公司自述。",
+        "Canva 的产品页称 Cora 开始全球推出，Free 与 Pro 可用，Ultra 属于付费等级。"
+      ],
+      "context": "成本降幅是 Canva 对其自身技术重建的披露；产品新闻稿和产品页对套餐范围描述略有差异，因此只明确列出产品页确认的 Free 与 Pro。",
+      "status": "产品发布与分批推出",
+      "published_at": "2026-12-08",
+      "sources": [
+        {
+          "publisher": "Canva Newsroom",
+          "title": "Meet Cora: your imagination has a new assistant",
+          "url": "https://www.canva.com/newsroom/news/cora-ai-creative-partner/",
+          "published_at": "2026-12-08T18:00:00Z",
+          "accessed_at": "2026-12-09T01:25:18.281522+00:00"
+        },
+        {
+          "publisher": "Canva",
+          "title": "Cora: Canva's AI creative assistant",
+          "url": "https://www.canva.com/canva-cora/",
+          "published_at": "2026-12-08T18:00:00Z",
+          "accessed_at": "2026-12-09T01:25:18.281522+00:00"
+        }
+      ],
+      "graphic": {
+        "layout": "flow",
+        "theme": "teal",
+        "eyebrow": "CANVA / CORA",
+        "title": "从简短需求到可编辑项目",
+        "caption": "Canva 对 Cora 功能与上线节奏的介绍；成本数据为厂商披露。",
+        "source_refs": [
+          0
+        ],
+        "items": [
+          {
+            "label": "输入",
+            "value": "创意简报",
+            "detail": "可结合品牌资料与连接应用"
+          },
+          {
+            "label": "执行",
+            "value": "整项工作",
+            "detail": "一个 Agent 处理多个设计环节"
+          },
+          {
+            "label": "输出",
+            "value": "Canva Design",
+            "detail": "网页、演示、白板等格式"
+          },
+          {
+            "label": "后续",
+            "value": "继续编辑协作",
+            "detail": "元素可改，团队可共同完善"
+          }
+        ]
+      },
+      "issue_date": "2026-12-09",
+      "discovered_at": "2026-12-09T01:25:18.281522+00:00",
+      "verified_at": "2026-12-09T01:25:18.281522+00:00",
+      "visual": "grid",
+      "tags": [
+        "产品"
+      ],
+      "corrections": [],
+      "publication_precision": "date"
+    },
+    {
+      "id": "microsoft-ai-safety-legislation",
+      "category": "治理",
+      "title": "Microsoft 呼吁美国国会在 2027 年上半年推动 AI 安全立法",
+      "summary": "Microsoft 总裁 Brad Smith 公布白皮书并提出五项政策方向，包括对高风险 AI 能力设限、前沿模型评估和云端客户核验。",
+      "body": [
+        "Microsoft 总裁 Brad Smith 于 12 月 8 日公布 AI 安全白皮书，呼吁美国国会在 2027 年上半年通过两党支持的综合性 AI 安全立法。白皮书提出五项方向：为最危险的 AI 能力设定法律限制、加强前沿模型安全监管与政府评估、要求云服务商了解高风险模型客户、建设事件响应能力，以及加强国际合作。",
+        "这是一份企业政策提案，并非已经生效的法规。Microsoft 主张由大型云平台承担高风险客户核验要求，并称其 Foundry 已对高风险能力采用更严格的账户控制；后续立法内容仍取决于国会讨论。"
+      ],
+      "facts": [
+        "白皮书发布于 2026 年 12 月 8 日，作者为 Microsoft 总裁兼副董事长 Brad Smith。",
+        "Microsoft 提议国会在 2027 年上半年推动两党 AI 安全立法。",
+        "建议包括高风险 AI 法律限制、前沿模型政府评估、云服务客户核验、事件响应和国际合作五方面。",
+        "Microsoft 称其 Foundry 对高风险能力已有加强账户控制；白皮书属于公司建议。"
+      ],
+      "context": "白皮书表达 Microsoft 的政策立场；提案不代表法律已通过，也未给出具体立法文本。",
+      "status": "公司政策提案",
+      "published_at": "2026-12-08",
+      "sources": [
+        {
+          "publisher": "Microsoft",
+          "title": "AI safety can't wait — We need bold action now to protect the public",
+          "url": "https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/",
+          "published_at": "2026-12-08T12:00:02Z",
+          "accessed_at": "2026-12-09T01:25:18.281522+00:00"
+        }
+      ],
+      "graphic": {
+        "layout": "hub",
+        "theme": "amber",
+        "eyebrow": "MICROSOFT / WHITE PAPER",
+        "title": "公司提出的五项立法方向",
+        "caption": "Brad Smith 白皮书所列提案，尚待国会讨论。",
+        "source_refs": [
+          0
+        ],
+        "focus": {
+          "label": "建议立法时程",
+          "value": "2027 上半年"
+        },
+        "items": [
+          {
+            "label": "能力边界",
+            "value": "限制高风险能力",
+            "detail": "提出法律层面的约束"
+          },
+          {
+            "label": "政府评估",
+            "value": "前沿模型安全评估",
+            "detail": "监管建议之一"
+          },
+          {
+            "label": "云端核验",
+            "value": "了解高风险客户",
+            "detail": "由云服务商执行"
+          },
+          {
+            "label": "准备协作",
+            "value": "事件响应与国际合作",
+            "detail": "其余两项建议"
+          }
+        ]
+      },
+      "issue_date": "2026-12-09",
+      "discovered_at": "2026-12-09T01:25:18.281522+00:00",
+      "verified_at": "2026-12-09T01:25:18.281522+00:00",
+      "visual": "grid",
+      "tags": [
+        "治理"
+      ],
+      "corrections": [],
+      "publication_precision": "date"
+    },
+    {
+      "id": "nvidia-perplexity-computer-enterprise",
+      "category": "基础设施",
+      "title": "Perplexity 扩展 Computer 的本地代理部署，NVIDIA 披露企业试点数据",
+      "summary": "NVIDIA 介绍其内部采用 Perplexity Computer 的进展，该代理由云端 GPU 与本地 NVIDIA 设备运行，并集成 Nemotron 模型。",
+      "body": [
+        "NVIDIA 于 12 月 8 日披露，Perplexity 正把 Computer 从云端扩展到本地设备，使用 NVIDIA GPU 和 Nemotron 开源模型。该公司称，本地版本可运行于 DGX Spark、RTX Spark PC 及 RTX GPU；企业也可在本地处理敏感工作，再按需切换到云端模型。",
+        "NVIDIA 表示，Perplexity 的平台已在公司内部试点中运行超过 200 万个会话，平均每次会话包含 15 个 Agent 动作；全球团队随后开始用于现场运营、战略规划和 IT 等工作。NVIDIA 还称，零售商品匹配准确率从 95% 提高到 99%，这是其内部案例数据，尚不能代表其他客户的独立评估结果。"
+      ],
+      "facts": [
+        "NVIDIA 原文发布时间为 2026-12-08 16:12 UTC。",
+        "Perplexity Computer 使用 NVIDIA 云端 GPU 和 Nemotron；本地设备包括 DGX Spark、RTX Spark PC 与 RTX GPU。",
+        "NVIDIA 称内部试点超过 200 万会话，平均每次 15 个 Agent 动作。",
+        "NVIDIA 称其零售商品匹配准确率由 95% 提高至 99%；数字来自厂商内部案例。"
+      ],
+      "context": "试点数量、准确率及生产力提升均为 NVIDIA 公布的内部案例数据；不能直接视为对其他部署场景的独立验证。",
+      "status": "企业部署进展",
+      "published_at": "2026-12-08",
+      "sources": [
+        {
+          "publisher": "NVIDIA",
+          "title": "Perplexity Computer Runs on NVIDIA Accelerated Computing, Speeding Productivity at NVIDIA",
+          "url": "https://blogs.nvidia.com/blog/perplexity-computer-accelerated-computing-productivity/",
+          "published_at": "2026-12-08T16:12:03+00:00",
+          "accessed_at": "2026-12-09T01:25:18.281522+00:00"
+        }
+      ],
+      "graphic": {
+        "layout": "specs",
+        "theme": "blue",
+        "eyebrow": "PERPLEXITY COMPUTER × NVIDIA",
+        "title": "企业代理的云端与本地运行",
+        "caption": "200 万会话和匹配率变化均为 NVIDIA 披露的内部案例。",
+        "source_refs": [
+          0
+        ],
+        "items": [
+          {
+            "label": "云端",
+            "value": "NVIDIA GPU",
+            "detail": "多模型企业查询与推理"
+          },
+          {
+            "label": "本地",
+            "value": "DGX / RTX",
+            "detail": "支持本地执行并可混合调用云端"
+          },
+          {
+            "label": "内部试点",
+            "value": "200 万+ 会话",
+            "detail": "NVIDIA 报告，平均 15 个动作/会话"
+          },
+          {
+            "label": "商品匹配",
+            "value": "95% → 99%",
+            "detail": "NVIDIA 内部案例所报准确率"
+          }
+        ]
+      },
+      "issue_date": "2026-12-09",
+      "discovered_at": "2026-12-09T01:25:18.281522+00:00",
+      "verified_at": "2026-12-09T01:25:18.281522+00:00",
+      "visual": "grid",
+      "tags": [
+        "基础设施"
+      ],
+      "corrections": [],
+      "publication_precision": "date"
     }
   ],
   "issues": [
@@ -20948,7 +21166,28 @@
       "updated_at": "2026-12-08T01:09:53.663001+00:00",
       "kind": "每日精选",
       "metric_snapshot": "data/issues/2026-12-08.json"
+    },
+    {
+      "date": "2026-12-09",
+      "title": "创作工具更新与企业 AI 治理提案",
+      "dek": "本期关注 Canva 创意助手 Cora、Microsoft 对美国联邦 AI 安全立法的政策建议，以及 NVIDIA 与 Perplexity 在云端和本地运行代理的进展。",
+      "coverage": "2026-12-08 09:00 至 2026-12-09 09:00（Asia/Singapore）；收录来源时间已核实落在该窗口内的消息",
+      "lead_ids": [
+        "canva-cora-creative-assistant",
+        "microsoft-ai-safety-legislation",
+        "nvidia-perplexity-computer-enterprise"
+      ],
+      "event_ids": [
+        "canva-cora-creative-assistant",
+        "microsoft-ai-safety-legislation",
+        "nvidia-perplexity-computer-enterprise"
+      ],
+      "number": "037",
+      "published_at": "2026-12-09T01:25:18.281522+00:00",
+      "updated_at": "2026-12-09T01:26:00+00:00",
+      "kind": "每日精选",
+      "metric_snapshot": "data/issues/2026-12-09.json"
     }
   ],
-  "updated_at": "2026-12-08T01:09:53.663001+00:00"
+  "updated_at": "2026-12-09T01:26:00+00:00"
 }
