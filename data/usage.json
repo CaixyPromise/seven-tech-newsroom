@@ -2,76 +2,76 @@
   "source_url": "https://openrouter.ai/rankings?view=day",
   "source_title": "OpenRouter — Top models today, as text",
   "collection_method": "OpenRouter public server-rendered daily ranking, manually transcribed and checked against the page",
-  "observed_at": "2026-12-09T01:24:48Z",
-  "period_start": "2026-12-08T01:00:00Z",
-  "period_end": "2026-12-09T01:00:00Z",
-  "source_as_of": "2026-12-08",
+  "observed_at": "2026-12-10T01:09:35Z",
+  "period_start": "2026-12-09T01:00:00Z",
+  "period_end": "2026-12-10T01:00:00Z",
+  "source_as_of": "2026-12-09",
   "unit": "trillion_tokens",
   "precision": "Source display is rounded; values are approximate. B values converted to T.",
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
-  "attribution": "Source: OpenRouter, https://openrouter.ai/rankings?view=day, usage data through 2026-12-08. Values are transcribed from the rounded display; B values converted to T. Licensed under CC BY 4.0: https://creativecommons.org/licenses/by/4.0/.",
-  "scope": "Public traffic routed through OpenRouter over the latest 24 complete hours, 2026-12-08 01:00–2026-12-09 01:00 UTC; prompt plus completion tokens. The source_as_of label is the page date and does not define this interval. Not users or global market share.",
+  "attribution": "Source: OpenRouter, https://openrouter.ai/rankings?view=day, usage data through 2026-12-09. Values are transcribed from the rounded display; B values converted to T. Licensed under CC BY 4.0: https://creativecommons.org/licenses/by/4.0/.",
+  "scope": "Public traffic routed through OpenRouter over the latest 24 complete hours, 2026-12-09 01:00–2026-12-10 01:00 UTC; prompt plus completion tokens. The source_as_of label is the page date and does not define this interval. Not users or global market share.",
   "rows": [
     {
       "rank": 1,
       "name": "DeepSeek V4.1 Flash 1017",
-      "tokens_trillion": 10.7,
-      "change_label": "+6%"
+      "tokens_trillion": 12.1,
+      "change_label": "+13%"
     },
     {
       "rank": 2,
       "name": "GLM 5.3 Flash",
-      "tokens_trillion": 2.62,
-      "change_label": "+16%"
+      "tokens_trillion": 2.73,
+      "change_label": "+5%"
     },
     {
       "rank": 3,
-      "name": "DeepSeek V4.1 Flash",
-      "tokens_trillion": 1.86,
-      "change_label": "+0%"
+      "name": "Claude Opus 5.5",
+      "tokens_trillion": 1.98,
+      "change_label": "+7%"
     },
     {
       "rank": 4,
-      "name": "Claude Opus 5.5",
-      "tokens_trillion": 1.85,
+      "name": "DeepSeek V4.1 Flash",
+      "tokens_trillion": 1.88,
       "change_label": "+1%"
     },
     {
       "rank": 5,
       "name": "Kimi K3.1 Pro",
-      "tokens_trillion": 1.62,
-      "change_label": "+138%"
-    },
-    {
-      "rank": 6,
-      "name": "GPT-6 Luna",
-      "tokens_trillion": 1.4,
-      "change_label": "+19%"
-    },
-    {
-      "rank": 7,
-      "name": "Hy4 flash",
-      "tokens_trillion": 1.21,
+      "tokens_trillion": 1.6,
       "change_label": "+2%"
     },
     {
+      "rank": 6,
+      "name": "Muse Ember 1.1 (free)",
+      "tokens_trillion": 1.55,
+      "change_label": ">999%"
+    },
+    {
+      "rank": 7,
+      "name": "GPT-6 Luna",
+      "tokens_trillion": 1.29,
+      "change_label": "-8%"
+    },
+    {
       "rank": 8,
-      "name": "Amazon Ergo",
-      "tokens_trillion": 0.675,
-      "change_label": "+67%"
+      "name": "Hy4 flash",
+      "tokens_trillion": 1.11,
+      "change_label": "-9%"
     },
     {
       "rank": 9,
-      "name": "MiniMax M3.1 Flash",
-      "tokens_trillion": 0.604,
-      "change_label": "+1%"
+      "name": "Amazon Ergo",
+      "tokens_trillion": 0.679,
+      "change_label": "0%"
     },
     {
       "rank": 10,
-      "name": "Nemotron 3 Ultra (free)",
-      "tokens_trillion": 0.58,
-      "change_label": "-8%"
+      "name": "Gemini 4 Neon",
+      "tokens_trillion": 0.644,
+      "change_label": "+24%"
     }
   ]
 }

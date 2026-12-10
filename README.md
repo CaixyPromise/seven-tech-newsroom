@@ -4,74 +4,76 @@
 
 [访问网站](https://caixypromise.github.io/seven-tech-newsroom/) · [RSS](https://caixypromise.github.io/seven-tech-newsroom/feed.xml) · [源码仓库](https://github.com/CaixyPromise/seven-tech-newsroom) · [作者主页](https://github.com/CaixyPromise) · [运行说明](OPERATIONS.md)
 
-最近一期：2026-12-09。共 37 期、287 条独立记录；按实际发布状态与来源标时。
+最近一期：2026-12-10。共 38 期、290 条独立记录；按实际发布状态与来源标时。
 
-**最新数据快照**：2026-12-09 09:24 UTC+8；OpenRouter 日榜另截至 2026-12-08 UTC。
+**最新数据快照**：2026-12-10 09:09 UTC+8；OpenRouter 日榜另截至 2026-12-09 UTC。
 
 | 观察项 | 最新观测 | 范围 |
 | --- | --- | --- |
-| 模型基本费估算 | $0.0006 · DeepSeek V4.1 Flash 1017 | 7 个选定模型，10K 输入 + 2K 输出 Token |
-| 平台单日用量 | 约 10.7T Token · DeepSeek V4.1 Flash 1017 | OpenRouter 2026-12-08 UTC 公开日榜 |
-| 开源关注 | 189,648 Stars · ollama/ollama | 本站固定跟踪的 6 个项目 |
-| 文本模型下载 | 31,503,964 · openai-community/gpt2 | HF 文本生成类，近 30 日滚动量 |
+| 模型基本费估算 | $0.00095 · DeepSeek V4.1 Flash 1017 | 7 个选定模型，10K 输入 + 2K 输出 Token |
+| 平台单日用量 | 约 12.1T Token · DeepSeek V4.1 Flash 1017 | OpenRouter 2026-12-09 UTC 公开日榜 |
+| 开源关注 | 189,763 Stars · ollama/ollama | 本站固定跟踪的 6 个项目 |
+| 文本模型下载 | 31,619,609 · openai-community/gpt2 | HF 文本生成类，近 30 日滚动量 |
 
 来源：[OpenRouter 模型目录](https://openrouter.ai/api/v1/models)、[OpenRouter 日榜](https://openrouter.ai/rankings)、[GitHub Repository API](https://docs.github.com/en/rest/repos/repos#get-a-repository)、[Hugging Face Hub](https://huggingface.co/docs/hub/en/api)。OpenRouter 日榜数据按 CC BY 4.0 署名。
 
-## 最新一期 · 2026-12-09
+## 最新一期 · 2026-12-10
 
-**创作工具更新与企业 AI 治理提案**
+**企业代理进入办公套件，荷兰游说芯片出口提案**
 
-本期关注 Canva 创意助手 Cora、Microsoft 对美国联邦 AI 安全立法的政策建议，以及 NVIDIA 与 Perplexity 在云端和本地运行代理的进展。
+本期关注 Google 将企业代理接入 Workspace、初创 punctua 以 Claude 落地服务亮相，以及荷兰就芯片设备出口限制赴美游说。
 
-每日精选，第 037 期。收录范围：2026-12-08 09:00 至 2026-12-09 09:00（Asia/Singapore）；收录来源时间已核实落在该窗口内的消息。
-实际首次整理：2026-12-09 09:25 UTC+8。
+每日精选，第 038 期。收录范围：2026-12-09 09:00 至 2026-12-10 09:00（Asia/Singapore）；按原始发布时间筛选。
+实际首次整理：2026-12-10 09:13 UTC+8。
 指标按实际保存的批次与采集时间查看。
 
-## 1. Canva 推出 Cora，尝试让 AI 一次完成整套设计项目
+## 1. Google 将 Gemini 企业代理接入 Workspace
 
-![从简短需求到可编辑项目。输入：创意简报，可结合品牌资料与连接应用；执行：整项工作，一个 Agent 处理多个设计环节；输出：Canva Design，网页、演示、白板等格式；后续：继续编辑协作，元素可改，团队可共同完善](https://caixypromise.github.io/seven-tech-newsroom/assets/visuals/canva-cora-creative-assistant.svg)
+![企业代理进入日常协作工具。12 月 9 日：分阶段全球推出，Gemini 企业代理进入 Workspace 等产品；团队 minis：独立身份，按管理员授权接入邮件、文件与协作空间；第三方模型：逐步接入，Claude 可选；OpenAI 计划先推出预览；管理员控制：统一控制台，管理代理、连接器、使用与访问权限](https://caixypromise.github.io/seven-tech-newsroom/assets/visuals/google-gemini-agent-minis-20261209.svg)
 
-Canva 对 Cora 功能与上线节奏的介绍；成本数据为厂商披露。
+Google 公告：全球分阶段开放；团队 minis 与部分功能仍在预览。
 
-Canva 于 12 月 8 日发布创意助手 Cora，称它可从单个需求着手，在编辑器内完成网站、演示文稿、白板、视频和社交内容等项目。Canva 表示，Cora 以一个能处理完整项目的 Agent 为核心，生成内容采用 Canva Design Format，后续可逐项编辑并与团队协作。
+Google Cloud 与 Google Workspace 于 12 月 9 日宣布，Gemini 企业代理开始向全球客户分阶段开放，并进入 Gmail、Chat、Docs 等工作场景。用户可将跨应用任务交给代理处理，管理员则能在统一控制台管理代理、连接器和使用情况；Google 表示，Claude Opus 5.5 与 Sonnet 5.5 可由管理员选择接入，OpenAI 模型计划下周先以预览方式推出。
 
-Cora 可调用 Canva 自有的 Craft、Brush 模型及前沿推理模型，并能结合 Brand Kit 和 Slack、Gmail、Zoom 等连接应用的信息。Canva 称重建 AI 技术后，交付 AI 功能的成本最高降低 95%；这是公司披露的内部成本变化。产品从当天开始分批面向全球用户推出，Canva 的产品说明列出 Free 与 Pro 可用，其他套餐后续开放。
+Google 同时推出名为 minis 的专用代理。个人和团队 minis 采用不同的数据边界，团队代理拥有独立 Workspace 身份，并按授权逐步取得所需文件和邮件上下文。企业客户将分批获得新功能，部分多用户协作与管理能力仍在预览或后续推出阶段；实际可用性取决于产品计划和管理员配置。
 
-分类：产品；状态：产品发布与分批推出；原文日期：2026-12-08。
+分类：产品；状态：分阶段推出；部分能力预览中；原文日期：2026-12-09。
 
-来源：[Canva Newsroom](https://www.canva.com/newsroom/news/cora-ai-creative-partner/)
-来源：[Canva](https://www.canva.com/canva-cora/)
+来源：[Google Cloud](https://cloud.google.com/blog/products/ai-machine-learning/whats-new-gemini-agent)
+来源：[Google Workspace](https://workspace.google.com/blog/product-announcements/introducing-the-gemini-agent-and-minis-in-google-workspace)
 
-## 2. Microsoft 呼吁美国国会在 2027 年上半年推动 AI 安全立法
+## 2. 荷兰贸易部长赴美游说反对 MATCH Act
 
-![公司提出的五项立法方向。能力边界：限制高风险能力，提出法律层面的约束；政府评估：前沿模型安全评估，监管建议之一；云端核验：了解高风险客户，由云服务商执行；准备协作：事件响应与国际合作，其余两项建议](https://caixypromise.github.io/seven-tech-newsroom/assets/visuals/microsoft-ai-safety-legislation.svg)
+![荷兰赴美反对芯片设备限制。2026 年 4 月：议员提出法案，拟协调美国与盟友的芯片设备出口限制；2026 年 12 月 9 日：荷兰部长赴美游说，游说美国国会议员反对法案；当周：国会或表决，美联社报道；当时仍属提案阶段](https://caixypromise.github.io/seven-tech-newsroom/assets/visuals/dutch-match-act-visit-20261209.svg)
 
-Brad Smith 白皮书所列提案，尚待国会讨论。
+法案仍在审议；出口限制范围以最终立法和实施规则为准。
 
-Microsoft 总裁 Brad Smith 于 12 月 8 日公布 AI 安全白皮书，呼吁美国国会在 2027 年上半年通过两党支持的综合性 AI 安全立法。白皮书提出五项方向：为最危险的 AI 能力设定法律限制、加强前沿模型安全监管与政府评估、要求云服务商了解高风险模型客户、建设事件响应能力，以及加强国际合作。
+美联社 12 月 9 日 11:11 UTC 报道，荷兰贸易部长 Sjoerd Sjoerdsma 正前往华盛顿，游说美国国会不要通过 MATCH Act。该跨党派提案将推动美国盟友协调对华芯片制造设备出口限制，提案文本涉及深紫外浸没式光刻等设备，也可能影响对相关设施的服务和技术支持。
 
-这是一份企业政策提案，并非已经生效的法规。Microsoft 主张由大型云平台承担高风险客户核验要求，并称其 Foundry 已对高风险能力采用更严格的账户控制；后续立法内容仍取决于国会讨论。
+荷兰此前已公开反对这项法案，并在外交层面寻求说服美国议员。美联社称，国会可能在当周表决；截至报道时 MATCH Act 仍是提案，尚未成为生效规则。对 ASML 及其客户的影响仍取决于最终文本、国会表决和后续执行。
 
-分类：治理；状态：公司政策提案；原文日期：2026-12-08。
+分类：产业；状态：提案审议中；外交游说持续；原文日期：2026-12-09。
 
-来源：[Microsoft](https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/)
+来源：[Associated Press](https://apnews.com/article/asml-match-act-netherlands-washington-china-nvidia-d0054b543e6cc7ce79021e20a7278af8)
+来源：[U.S. Senator Andy Kim](https://www.kim.senate.gov/press_release/senators-kim-and-ricketts-introduce-match-act-to-level-the-global-playing-field-for-u-s-tech/)
 
-## 3. Perplexity 扩展 Computer 的本地代理部署，NVIDIA 披露企业试点数据
+## 3. punctua 获投资，提供 Claude 企业落地服务
 
-![企业代理的云端与本地运行。云端：NVIDIA GPU，多模型企业查询与推理；本地：DGX / RTX，支持本地执行并可混合调用云端；内部试点：200 万+ 会话，NVIDIA 报告，平均 15 个动作/会话；商品匹配：95% → 99%，NVIDIA 内部案例所报准确率](https://caixypromise.github.io/seven-tech-newsroom/assets/visuals/nvidia-perplexity-computer-enterprise.svg)
+![为企业导入 Claude 的工程服务。融资：金额未披露，Lightspeed 领投，Anthropic 参与投资；服务方式：工程小队，与客户团队并肩接入真实数据和流程；项目目标：生产部署，公司称将提供治理和控制措施；交付之后：客户培训，协助客户工程师继续维护和扩展](https://caixypromise.github.io/seven-tech-newsroom/assets/visuals/punctua-enterprise-claude-launch-20261209.svg)
 
-200 万会话和匹配率变化均为 NVIDIA 披露的内部案例。
+投资金额未披露；部署方式与交付规划来自公司新闻稿。
 
-NVIDIA 于 12 月 8 日披露，Perplexity 正把 Computer 从云端扩展到本地设备，使用 NVIDIA GPU 和 Nemotron 开源模型。该公司称，本地版本可运行于 DGX Spark、RTX Spark PC 及 RTX GPU；企业也可在本地处理敏感工作，再按需切换到云端模型。
+企业 AI 服务公司 punctua 于 12 月 9 日宣布启动运营并披露融资，由 Lightspeed 领投、Anthropic 参与投资，公告没有披露融资金额。公司计划派小型工程团队与大型企业内部人员并肩工作，把 Claude 接入真实业务数据和生产流程，并在项目开始时设置治理与控制措施。
 
-NVIDIA 表示，Perplexity 的平台已在公司内部试点中运行超过 200 万个会话，平均每次会话包含 15 个 Agent 动作；全球团队随后开始用于现场运营、战略规划和 IT 等工作。NVIDIA 还称，零售商品匹配准确率从 95% 提高到 99%，这是其内部案例数据，尚不能代表其他客户的独立评估结果。
+punctua 表示，每支工程小队背后还有产品与平台团队，客户工程师也会接受培训，以便在项目交付后继续维护和扩展系统。公司称将加入 Claude Partner Network 并计划培训认证其工程师；目前公告描述的是其服务方式和预期安排，尚未提供独立评估的交付成果。
 
-分类：基础设施；状态：企业部署进展；原文日期：2026-12-08。
+分类：产业；状态：公司启动；融资金额未披露；原文日期：2026-12-09。
 
-来源：[NVIDIA](https://blogs.nvidia.com/blog/perplexity-computer-accelerated-computing-productivity/)
+来源：[Business Wire via VentureBeat](https://venturebeat.com/business/punctua-launches-to-put-claude-to-work-inside-the-worlds-largest-enterprises)
 
 **历史归档**
 
+- [2026-12-10 · 企业代理进入办公套件，荷兰游说芯片出口提案](archive/2026-12-10.md)
 - [2026-12-09 · 创作工具更新与企业 AI 治理提案](archive/2026-12-09.md)
 - [2026-12-08 · 美国提出 AI 暂停建议，企业软件供应链调查发布](archive/2026-12-08.md)
 - [2026-12-07 · AI加密研究治理升温，代理产品披露使用进展](archive/2026-12-07.md)

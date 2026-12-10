@@ -20232,6 +20232,221 @@
       ],
       "corrections": [],
       "publication_precision": "date"
+    },
+    {
+      "id": "google-gemini-agent-minis-20261209",
+      "category": "产品",
+      "title": "Google 将 Gemini 企业代理接入 Workspace",
+      "summary": "Google 开始向企业分阶段推出 Gemini 代理，并在 Workspace 引入专用 minis、第三方模型选择和统一管理控制；部分能力仍处预览阶段。",
+      "body": [
+        "Google Cloud 与 Google Workspace 于 12 月 9 日宣布，Gemini 企业代理开始向全球客户分阶段开放，并进入 Gmail、Chat、Docs 等工作场景。用户可将跨应用任务交给代理处理，管理员则能在统一控制台管理代理、连接器和使用情况；Google 表示，Claude Opus 5.5 与 Sonnet 5.5 可由管理员选择接入，OpenAI 模型计划下周先以预览方式推出。",
+        "Google 同时推出名为 minis 的专用代理。个人和团队 minis 采用不同的数据边界，团队代理拥有独立 Workspace 身份，并按授权逐步取得所需文件和邮件上下文。企业客户将分批获得新功能，部分多用户协作与管理能力仍在预览或后续推出阶段；实际可用性取决于产品计划和管理员配置。"
+      ],
+      "facts": [
+        "Google Cloud 于 2026 年 12 月 9 日宣布 Gemini 企业代理全球分阶段推出。",
+        "Claude Opus 5.5 和 Sonnet 5.5 可由管理员选择；OpenAI 模型计划下周以预览方式接入。",
+        "团队 minis 拥有独立 Workspace 身份，管理员可配置访问边界。"
+      ],
+      "context": "这是 Google 的产品与上线说明。整体发布采用分阶段方式，团队 minis 和部分模型接入仍是预览或逐步开放状态。",
+      "status": "分阶段推出；部分能力预览中",
+      "published_at": "2026-12-09",
+      "sources": [
+        {
+          "publisher": "Google Cloud",
+          "title": "Scaling the Gemini agent for every business",
+          "url": "https://cloud.google.com/blog/products/ai-machine-learning/whats-new-gemini-agent",
+          "published_at": "2026-12-09",
+          "accessed_at": "2026-12-10T01:13:44.780303+00:00"
+        },
+        {
+          "publisher": "Google Workspace",
+          "title": "Welcome to the agentic workspace: introducing the Gemini agent and minis in Google Workspace",
+          "url": "https://workspace.google.com/blog/product-announcements/introducing-the-gemini-agent-and-minis-in-google-workspace",
+          "published_at": "2026-12-09T22:30:21Z",
+          "accessed_at": "2026-12-10T01:13:44.780303+00:00"
+        }
+      ],
+      "graphic": {
+        "layout": "flow",
+        "theme": "blue",
+        "eyebrow": "GOOGLE WORKSPACE",
+        "title": "企业代理进入日常协作工具",
+        "caption": "Google 公告：全球分阶段开放；团队 minis 与部分功能仍在预览。",
+        "source_refs": [
+          0,
+          1
+        ],
+        "items": [
+          {
+            "label": "12 月 9 日",
+            "value": "分阶段全球推出",
+            "detail": "Gemini 企业代理进入 Workspace 等产品"
+          },
+          {
+            "label": "团队 minis",
+            "value": "独立身份",
+            "detail": "按管理员授权接入邮件、文件与协作空间"
+          },
+          {
+            "label": "第三方模型",
+            "value": "逐步接入",
+            "detail": "Claude 可选；OpenAI 计划先推出预览"
+          },
+          {
+            "label": "管理员控制",
+            "value": "统一控制台",
+            "detail": "管理代理、连接器、使用与访问权限"
+          }
+        ]
+      },
+      "issue_date": "2026-12-10",
+      "discovered_at": "2026-12-10T01:13:44.780303+00:00",
+      "verified_at": "2026-12-10T01:13:44.780303+00:00",
+      "visual": "grid",
+      "tags": [
+        "产品"
+      ],
+      "corrections": [],
+      "publication_precision": "date"
+    },
+    {
+      "id": "dutch-match-act-visit-20261209",
+      "category": "产业",
+      "title": "荷兰贸易部长赴美游说反对 MATCH Act",
+      "summary": "荷兰贸易部长 Sjoerd Sjoerdsma 于 12 月 9 日赴华盛顿，游说国会反对 MATCH Act；该提案可能要求盟友协调限制对华芯片制造设备出口。",
+      "body": [
+        "美联社 12 月 9 日 11:11 UTC 报道，荷兰贸易部长 Sjoerd Sjoerdsma 正前往华盛顿，游说美国国会不要通过 MATCH Act。该跨党派提案将推动美国盟友协调对华芯片制造设备出口限制，提案文本涉及深紫外浸没式光刻等设备，也可能影响对相关设施的服务和技术支持。",
+        "荷兰此前已公开反对这项法案，并在外交层面寻求说服美国议员。美联社称，国会可能在当周表决；截至报道时 MATCH Act 仍是提案，尚未成为生效规则。对 ASML 及其客户的影响仍取决于最终文本、国会表决和后续执行。"
+      ],
+      "facts": [
+        "美联社于 2026 年 12 月 9 日 11:11 UTC 报道 Sjoerd Sjoerdsma 前往华盛顿。",
+        "MATCH Act 由两党参议员于 2026 年 4 月提出，涉及盟友芯片制造设备出口管制协调。",
+        "该法案截至报道时仍属提案，国会表决时间尚未确定。"
+      ],
+      "context": "美国参议员公布的法案摘要列出深紫外浸没式光刻设备等范围；具体影响须以国会最终通过的条文和实施规则为准。",
+      "status": "提案审议中；外交游说持续",
+      "published_at": "2026-12-09",
+      "sources": [
+        {
+          "publisher": "Associated Press",
+          "title": "Dutch minister heads to Washington in last-ditch bid to halt ban on selling chip machines to China",
+          "url": "https://apnews.com/article/asml-match-act-netherlands-washington-china-nvidia-d0054b543e6cc7ce79021e20a7278af8",
+          "published_at": "2026-12-09T11:11:13Z",
+          "accessed_at": "2026-12-10T01:13:44.780303+00:00"
+        },
+        {
+          "publisher": "U.S. Senator Andy Kim",
+          "title": "Senators Kim and Ricketts Introduce MATCH Act to Level the Global Playing Field for U.S. Tech",
+          "url": "https://www.kim.senate.gov/press_release/senators-kim-and-ricketts-introduce-match-act-to-level-the-global-playing-field-for-u-s-tech/",
+          "published_at": "2026-04-02",
+          "accessed_at": "2026-12-10T01:13:44.780303+00:00"
+        }
+      ],
+      "graphic": {
+        "layout": "timeline",
+        "theme": "amber",
+        "eyebrow": "MATCH ACT",
+        "title": "荷兰赴美反对芯片设备限制",
+        "caption": "法案仍在审议；出口限制范围以最终立法和实施规则为准。",
+        "source_refs": [
+          0,
+          1
+        ],
+        "items": [
+          {
+            "label": "2026 年 4 月",
+            "value": "议员提出法案",
+            "detail": "拟协调美国与盟友的芯片设备出口限制"
+          },
+          {
+            "label": "2026 年 12 月 9 日",
+            "value": "荷兰部长赴美游说",
+            "detail": "游说美国国会议员反对法案"
+          },
+          {
+            "label": "当周",
+            "value": "国会或表决",
+            "detail": "美联社报道；当时仍属提案阶段"
+          }
+        ]
+      },
+      "issue_date": "2026-12-10",
+      "discovered_at": "2026-12-10T01:13:44.780303+00:00",
+      "verified_at": "2026-12-10T01:13:44.780303+00:00",
+      "visual": "grid",
+      "tags": [
+        "产业"
+      ],
+      "corrections": [],
+      "publication_precision": "date"
+    },
+    {
+      "id": "punctua-enterprise-claude-launch-20261209",
+      "category": "产业",
+      "title": "punctua 获投资，提供 Claude 企业落地服务",
+      "summary": "初创公司 punctua 宣布启动并获 Lightspeed 领投、Anthropic 参与的融资，但未公开金额；其团队计划协助大型企业把 Claude 接入生产流程。",
+      "body": [
+        "企业 AI 服务公司 punctua 于 12 月 9 日宣布启动运营并披露融资，由 Lightspeed 领投、Anthropic 参与投资，公告没有披露融资金额。公司计划派小型工程团队与大型企业内部人员并肩工作，把 Claude 接入真实业务数据和生产流程，并在项目开始时设置治理与控制措施。",
+        "punctua 表示，每支工程小队背后还有产品与平台团队，客户工程师也会接受培训，以便在项目交付后继续维护和扩展系统。公司称将加入 Claude Partner Network 并计划培训认证其工程师；目前公告描述的是其服务方式和预期安排，尚未提供独立评估的交付成果。"
+      ],
+      "facts": [
+        "Business Wire 于 2026 年 12 月 9 日 06:20 PT 发布 punctua 启动与融资公告。",
+        "融资由 Lightspeed 领投，Anthropic 参与投资；金额未披露。",
+        "punctua 计划以工程小队协助企业将 Claude 部署到真实数据和生产流程。"
+      ],
+      "context": "本条依据公司新闻稿及其转载文本；投资金额和独立验证的客户成果未在公告中披露。",
+      "status": "公司启动；融资金额未披露",
+      "published_at": "2026-12-09",
+      "sources": [
+        {
+          "publisher": "Business Wire via VentureBeat",
+          "title": "punctua launches to put Claude to work inside the world’s largest enterprises",
+          "url": "https://venturebeat.com/business/punctua-launches-to-put-claude-to-work-inside-the-worlds-largest-enterprises",
+          "published_at": "2026-12-09T14:20:00Z",
+          "accessed_at": "2026-12-10T01:13:44.780303+00:00"
+        }
+      ],
+      "graphic": {
+        "layout": "specs",
+        "theme": "violet",
+        "eyebrow": "PUNCTUA",
+        "title": "为企业导入 Claude 的工程服务",
+        "caption": "投资金额未披露；部署方式与交付规划来自公司新闻稿。",
+        "source_refs": [
+          0
+        ],
+        "items": [
+          {
+            "label": "融资",
+            "value": "金额未披露",
+            "detail": "Lightspeed 领投，Anthropic 参与投资"
+          },
+          {
+            "label": "服务方式",
+            "value": "工程小队",
+            "detail": "与客户团队并肩接入真实数据和流程"
+          },
+          {
+            "label": "项目目标",
+            "value": "生产部署",
+            "detail": "公司称将提供治理和控制措施"
+          },
+          {
+            "label": "交付之后",
+            "value": "客户培训",
+            "detail": "协助客户工程师继续维护和扩展"
+          }
+        ]
+      },
+      "issue_date": "2026-12-10",
+      "discovered_at": "2026-12-10T01:13:44.780303+00:00",
+      "verified_at": "2026-12-10T01:13:44.780303+00:00",
+      "visual": "grid",
+      "tags": [
+        "产业"
+      ],
+      "corrections": [],
+      "publication_precision": "date"
     }
   ],
   "issues": [
@@ -21187,7 +21402,28 @@
       "updated_at": "2026-12-09T01:26:00+00:00",
       "kind": "每日精选",
       "metric_snapshot": "data/issues/2026-12-09.json"
+    },
+    {
+      "date": "2026-12-10",
+      "title": "企业代理进入办公套件，荷兰游说芯片出口提案",
+      "dek": "本期关注 Google 将企业代理接入 Workspace、初创 punctua 以 Claude 落地服务亮相，以及荷兰就芯片设备出口限制赴美游说。",
+      "coverage": "2026-12-09 09:00 至 2026-12-10 09:00（Asia/Singapore）；按原始发布时间筛选",
+      "lead_ids": [
+        "google-gemini-agent-minis-20261209",
+        "dutch-match-act-visit-20261209",
+        "punctua-enterprise-claude-launch-20261209"
+      ],
+      "event_ids": [
+        "google-gemini-agent-minis-20261209",
+        "dutch-match-act-visit-20261209",
+        "punctua-enterprise-claude-launch-20261209"
+      ],
+      "number": "038",
+      "published_at": "2026-12-10T01:13:44.780303+00:00",
+      "updated_at": "2026-12-10T01:13:44.780303+00:00",
+      "kind": "每日精选",
+      "metric_snapshot": "data/issues/2026-12-10.json"
     }
   ],
-  "updated_at": "2026-12-09T01:26:00+00:00"
+  "updated_at": "2026-12-10T01:13:44.780303+00:00"
 }
