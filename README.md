@@ -4,75 +4,90 @@
 
 [访问网站](https://caixypromise.github.io/seven-tech-newsroom/) · [RSS](https://caixypromise.github.io/seven-tech-newsroom/feed.xml) · [源码仓库](https://github.com/CaixyPromise/seven-tech-newsroom) · [作者主页](https://github.com/CaixyPromise) · [运行说明](OPERATIONS.md)
 
-最近一期：2026-12-10。共 38 期、290 条独立记录；按实际发布状态与来源标时。
+最近一期：2026-12-11。共 39 期、294 条独立记录；按实际发布状态与来源标时。
 
-**最新数据快照**：2026-12-10 09:09 UTC+8；OpenRouter 日榜另截至 2026-12-09 UTC。
+**最新数据快照**：2026-12-11 09:02 UTC+8；OpenRouter 日榜另截至 2026-12-10 UTC。
 
 | 观察项 | 最新观测 | 范围 |
 | --- | --- | --- |
 | 模型基本费估算 | $0.00095 · DeepSeek V4.1 Flash 1017 | 7 个选定模型，10K 输入 + 2K 输出 Token |
-| 平台单日用量 | 约 12.1T Token · DeepSeek V4.1 Flash 1017 | OpenRouter 2026-12-09 UTC 公开日榜 |
-| 开源关注 | 189,763 Stars · ollama/ollama | 本站固定跟踪的 6 个项目 |
-| 文本模型下载 | 31,619,609 · openai-community/gpt2 | HF 文本生成类，近 30 日滚动量 |
+| 平台单日用量 | 约 12.0T Token · DeepSeek V4.1 Flash 1017 | OpenRouter 2026-12-10 UTC 公开日榜 |
+| 开源关注 | 189,867 Stars · ollama/ollama | 本站固定跟踪的 6 个项目 |
+| 文本模型下载 | 31,759,213 · openai-community/gpt2 | HF 文本生成类，近 30 日滚动量 |
 
 来源：[OpenRouter 模型目录](https://openrouter.ai/api/v1/models)、[OpenRouter 日榜](https://openrouter.ai/rankings)、[GitHub Repository API](https://docs.github.com/en/rest/repos/repos#get-a-repository)、[Hugging Face Hub](https://huggingface.co/docs/hub/en/api)。OpenRouter 日榜数据按 CC BY 4.0 署名。
 
-## 最新一期 · 2026-12-10
+## 最新一期 · 2026-12-11
 
-**企业代理进入办公套件，荷兰游说芯片出口提案**
+**智能眼镜开售，企业 AI 助手扩展连接器**
 
-本期关注 Google 将企业代理接入 Workspace、初创 punctua 以 Claude 落地服务亮相，以及荷兰就芯片设备出口限制赴美游说。
+本期报道 Google 智能眼镜开售、Meta Muse 扩展商业软件连接、IBM 发布量子业务预测，以及希腊加强政府系统网络安全。
 
-每日精选，第 038 期。收录范围：2026-12-09 09:00 至 2026-12-10 09:00（Asia/Singapore）；按原始发布时间筛选。
-实际首次整理：2026-12-10 09:13 UTC+8。
+每日精选，第 039 期。收录范围：2026-12-10 09:00 至 2026-12-11 09:00（Asia/Singapore）；按原始发布时间筛选。
+实际首次整理：2026-12-11 09:03 UTC+8。
 指标按实际保存的批次与采集时间查看。
 
-## 1. Google 将 Gemini 企业代理接入 Workspace
+## 1. Google 智能眼镜开售，Gemini 可实时翻译 70 多种语言
 
-![企业代理进入日常协作工具。12 月 9 日：分阶段全球推出，Gemini 企业代理进入 Workspace 等产品；团队 minis：独立身份，按管理员授权接入邮件、文件与协作空间；第三方模型：逐步接入，Claude 可选；OpenAI 计划先推出预览；管理员控制：统一控制台，管理代理、连接器、使用与访问权限](https://caixypromise.github.io/seven-tech-newsroom/assets/visuals/google-gemini-agent-minis-20261209.svg)
+![眼镜端 Gemini 功能与销售范围。翻译：70+ 种语言，实时翻译到耳中；影像：12MP 摄像头，可用 Gemini 询问眼前事物；销售渠道：两家品牌，Gentle Monster 与 Warby Parker；适用地区：美国、韩国，需兼容的成年 Google 账号](https://caixypromise.github.io/seven-tech-newsroom/assets/visuals/google-intelligent-eyewear-on-shelf-20261210.svg)
 
-Google 公告：全球分阶段开放；团队 minis 与部分功能仍在预览。
+Google 官方说明：12 月 10 日开售；首发账号及地区受限。
 
-Google Cloud 与 Google Workspace 于 12 月 9 日宣布，Gemini 企业代理开始向全球客户分阶段开放，并进入 Gmail、Chat、Docs 等工作场景。用户可将跨应用任务交给代理处理，管理员则能在统一控制台管理代理、连接器和使用情况；Google 表示，Claude Opus 5.5 与 Sonnet 5.5 可由管理员选择接入，OpenAI 模型计划下周先以预览方式推出。
+Google 于 12 月 10 日宣布，和 Samsung、Gentle Monster、Warby Parker 合作推出的智能眼镜开始在 Gentle Monster 与 Warby Parker 的线上商店及门店销售。眼镜内置 Gemini，可通过摄像头和语音提供免提问答，并支持将 70 多种语言的对话实时翻译到佩戴者耳中。
 
-Google 同时推出名为 minis 的专用代理。个人和团队 minis 采用不同的数据边界，团队代理拥有独立 Workspace 身份，并按授权逐步取得所需文件和邮件上下文。企业客户将分批获得新功能，部分多用户协作与管理能力仍在预览或后续推出阶段；实际可用性取决于产品计划和管理员配置。
+设备还配有 12 百万像素摄像头、开放式扬声器，并可用触控、语音或配对的 Wear OS 手表操作。Google 先前公布的销售与账号条件限定美国和韩国的兼容成年 Google 账号；因此，这次开售并非全球开放。
 
-分类：产品；状态：分阶段推出；部分能力预览中；原文日期：2026-12-09。
+分类：产品；状态：开始销售；地区与账号条件有限；原文日期：2026-12-10。
 
-来源：[Google Cloud](https://cloud.google.com/blog/products/ai-machine-learning/whats-new-gemini-agent)
-来源：[Google Workspace](https://workspace.google.com/blog/product-announcements/introducing-the-gemini-agent-and-minis-in-google-workspace)
+来源：[Google](https://blog.google/innovation-and-ai/technology/xr-ar/google-intelligent-eyewear-on-shelf/)
+来源：[Google](https://blog.google/innovation-and-ai/technology/xr-ar/google-intelligent-eyewear-collections-pre-order/)
 
-## 2. 荷兰贸易部长赴美游说反对 MATCH Act
+## 2. Meta 将 Muse 商业连接器扩至 Adobe、HubSpot 等工具
 
-![荷兰赴美反对芯片设备限制。2026 年 4 月：议员提出法案，拟协调美国与盟友的芯片设备出口限制；2026 年 12 月 9 日：荷兰部长赴美游说，游说美国国会议员反对法案；当周：国会或表决，美联社报道；当时仍属提案阶段](https://caixypromise.github.io/seven-tech-newsroom/assets/visuals/dutch-match-act-visit-20261209.svg)
+![Muse 接入小企业常用业务工具。营销与社交：Instagram、Facebook，专业账号、专页与广告账户；客户与账务：HubSpot、Xero，新增业务连接器；内容创作：Adobe，Adobe for Muse 连接器；其他运营：Hootsuite、Gusto、Zendesk，与既有工具共同提供业务上下文](https://caixypromise.github.io/seven-tech-newsroom/assets/visuals/meta-muse-small-business-connectors-australia-20261210.svg)
 
-法案仍在审议；出口限制范围以最终立法和实施规则为准。
+Meta 公告：澳大利亚上线；Meta One 专业计划功能仍在测试。
 
-美联社 12 月 9 日 11:11 UTC 报道，荷兰贸易部长 Sjoerd Sjoerdsma 正前往华盛顿，游说美国国会不要通过 MATCH Act。该跨党派提案将推动美国盟友协调对华芯片制造设备出口限制，提案文本涉及深紫外浸没式光刻等设备，也可能影响对相关设施的服务和技术支持。
+Meta 于 12 月 10 日宣布在澳大利亚推出 Muse for Small Business，并为 Muse 增加 Xero、Hootsuite、HubSpot、Adobe、Gusto 和 Zendesk 等连接器。企业主还可将 Instagram 专业账号、Facebook 专页和 Meta 广告账户接入 Muse，让助手在已有业务工具中获取经营、客户和营销信息。
 
-荷兰此前已公开反对这项法案，并在外交层面寻求说服美国议员。美联社称，国会可能在当周表决；截至报道时 MATCH Act 仍是提案，尚未成为生效规则。对 ASML 及其客户的影响仍取决于最终文本、国会表决和后续执行。
+Meta 表示，Muse 也将开始在符合条件的 Meta One 专业订阅计划中测试，以提供更高使用额度和额外功能。连接器扩大了助手可调用的业务上下文，但公告所述澳大利亚上线和订阅测试范围有限，不能视为所有地区或用户均已开放。
 
-分类：产业；状态：提案审议中；外交游说持续；原文日期：2026-12-09。
+分类：产品；状态：澳大利亚推出；Meta One 功能测试中；原文日期：2026-12-10。
 
-来源：[Associated Press](https://apnews.com/article/asml-match-act-netherlands-washington-china-nvidia-d0054b543e6cc7ce79021e20a7278af8)
-来源：[U.S. Senator Andy Kim](https://www.kim.senate.gov/press_release/senators-kim-and-ricketts-introduce-match-act-to-level-the-global-playing-field-for-u-s-tech/)
+来源：[Meta](https://about.fb.com/news/2026/12/muse-for-small-business-launches-in-australia/)
+来源：[Adobe](https://blog.adobe.com/en/publish/2026/12/10/adobe-expands-ai-assistant-connectors)
 
-## 3. punctua 获投资，提供 Claude 企业落地服务
+## 3. IBM 预计量子业务十年内年营收潜力达 300 亿美元
 
-![为企业导入 Claude 的工程服务。融资：金额未披露，Lightspeed 领投，Anthropic 参与投资；服务方式：工程小队，与客户团队并肩接入真实数据和流程；项目目标：生产部署，公司称将提供治理和控制措施；交付之后：客户培训，协助客户工程师继续维护和扩展](https://caixypromise.github.io/seven-tech-newsroom/assets/visuals/punctua-enterprise-claude-launch-20261209.svg)
+![IBM 量子业务规模预测。2030 年：近 50 亿美元，IBM 预计的年度业务规模；未来十年内：300 亿美元，IBM 所称年度量子营收潜力](https://caixypromise.github.io/seven-tech-newsroom/assets/visuals/ibm-quantum-business-outlook-20261210.svg)
 
-投资金额未披露；部署方式与交付规划来自公司新闻稿。
+IBM 管理层预测值；业务规模与营收潜力采用不同表述。
 
-企业 AI 服务公司 punctua 于 12 月 9 日宣布启动运营并披露融资，由 Lightspeed 领投、Anthropic 参与投资，公告没有披露融资金额。公司计划派小型工程团队与大型企业内部人员并肩工作，把 Claude 接入真实业务数据和生产流程，并在项目开始时设置治理与控制措施。
+IBM 于 12 月 10 日在 Quantum Day 投资者活动上公布量子业务商业化预测：公司预计到 2030 年形成接近 50 亿美元的年度业务规模，并称十年内量子业务的年营收潜力可达 300 亿美元。
 
-punctua 表示，每支工程小队背后还有产品与平台团队，客户工程师也会接受培训，以便在项目交付后继续维护和扩展系统。公司称将加入 Claude Partner Network 并计划培训认证其工程师；目前公告描述的是其服务方式和预期安排，尚未提供独立评估的交付成果。
+这两个数字都是 IBM 对未来业务的预测，其中“年度业务规模”与“营收潜力”口径并不相同，也不代表已实现收入。公司将目标归因于硬件、软件、生态合作与制造投入；相关商业化进度仍需对照后续实际合同和收入披露。
 
-分类：产业；状态：公司启动；融资金额未披露；原文日期：2026-12-09。
+分类：产业；状态：公司前瞻性预测；原文日期：2026-12-10。
 
-来源：[Business Wire via VentureBeat](https://venturebeat.com/business/punctua-launches-to-put-claude-to-work-inside-the-worlds-largest-enterprises)
+来源：[IBM Newsroom](https://newsroom.ibm.com/2026-12-10-ibm-showcases-scale-of-its-quantum-business-projects-annual-revenue-potential-of-30-billion-within-a-decade)
+
+## 4. 希腊在政府系统遭 AI 辅助攻击后加强网络安全措施
+
+![政府服务攻击与安全措施。攻击发现：前一周，政府数字服务曾中断数小时；2026 年 12 月 10 日：公布加强措施，希腊政府宣布提高在线服务防护；2027 年 1 月 1 日：计划加强认证，更频繁改密并使用多因素认证](https://caixypromise.github.io/seven-tech-newsroom/assets/visuals/greece-ai-cyberattack-response-20261210.svg)
+
+美联社报道：归因细节未公开；新规计划自 2027 年 1 月起执行。
+
+希腊于 12 月 10 日宣布加强政府在线服务安全，此前一次被描述为 AI 辅助的网络攻击导致数字服务在周三晚间中断数小时。希腊政府网络安全负责人将事件称为针对国家系统的攻击，但官员没有公开指认攻击者或相关国家。
+
+政府表示将从 2027 年 1 月 1 日起要求线上服务用户更频繁更换密码，并使用多因素认证。主管部长称，系统连续运行和防止个人数据泄露两项应对目标大体已解决；事件细节仍未公开，攻击归因仍不明确。
+
+分类：治理；状态：政府应对措施公布；攻击归因未明；原文日期：2026-12-10。
+
+来源：[Associated Press](https://apnews.com/article/greece-cyberattack-security-ai-0e82fc4057e979e8eac8507888899074)
 
 **历史归档**
 
+- [2026-12-11 · 智能眼镜开售，企业 AI 助手扩展连接器](archive/2026-12-11.md)
 - [2026-12-10 · 企业代理进入办公套件，荷兰游说芯片出口提案](archive/2026-12-10.md)
 - [2026-12-09 · 创作工具更新与企业 AI 治理提案](archive/2026-12-09.md)
 - [2026-12-08 · 美国提出 AI 暂停建议，企业软件供应链调查发布](archive/2026-12-08.md)

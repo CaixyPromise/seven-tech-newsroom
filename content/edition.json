@@ -20447,6 +20447,287 @@
       ],
       "corrections": [],
       "publication_precision": "date"
+    },
+    {
+      "id": "google-intelligent-eyewear-on-shelf-20261210",
+      "category": "产品",
+      "title": "Google 智能眼镜开售，Gemini 可实时翻译 70 多种语言",
+      "summary": "Google 宣布与 Samsung、Gentle Monster 和 Warby Parker 合作推出的智能眼镜开始在线及门店销售，内置 Gemini 助理与实时翻译功能。",
+      "body": [
+        "Google 于 12 月 10 日宣布，和 Samsung、Gentle Monster、Warby Parker 合作推出的智能眼镜开始在 Gentle Monster 与 Warby Parker 的线上商店及门店销售。眼镜内置 Gemini，可通过摄像头和语音提供免提问答，并支持将 70 多种语言的对话实时翻译到佩戴者耳中。",
+        "设备还配有 12 百万像素摄像头、开放式扬声器，并可用触控、语音或配对的 Wear OS 手表操作。Google 先前公布的销售与账号条件限定美国和韩国的兼容成年 Google 账号；因此，这次开售并非全球开放。"
+      ],
+      "facts": [
+        "Google 官方页面标注开售日期为 2026 年 12 月 10 日。",
+        "销售渠道为 Gentle Monster 与 Warby Parker 的线上商店和门店。",
+        "Google 称 Gemini 实时翻译支持 70 多种语言，产品配有 12MP 摄像头。",
+        "Google 先前说明仅支持美国、韩国的兼容成年 Google 账号。"
+      ],
+      "context": "产品规格与功能描述来自 Google 官方发布；账号与地区限制见此前官方产品页。",
+      "status": "开始销售；地区与账号条件有限",
+      "published_at": "2026-12-10",
+      "sources": [
+        {
+          "publisher": "Google",
+          "title": "Intelligent eyewear is here: 10 ways to get the most out of your frames",
+          "url": "https://blog.google/innovation-and-ai/technology/xr-ar/google-intelligent-eyewear-on-shelf/",
+          "published_at": "2026-12-10",
+          "accessed_at": "2026-12-11T01:03:56.787054+00:00"
+        },
+        {
+          "publisher": "Google",
+          "title": "Intelligent eyewear collections with Gemini features",
+          "url": "https://blog.google/innovation-and-ai/technology/xr-ar/google-intelligent-eyewear-collections-pre-order/",
+          "published_at": "2026-11-13",
+          "accessed_at": "2026-12-11T01:03:56.787054+00:00"
+        }
+      ],
+      "graphic": {
+        "layout": "specs",
+        "theme": "blue",
+        "eyebrow": "GOOGLE INTELLIGENT EYEWEAR",
+        "title": "眼镜端 Gemini 功能与销售范围",
+        "caption": "Google 官方说明：12 月 10 日开售；首发账号及地区受限。",
+        "source_refs": [
+          0,
+          1
+        ],
+        "items": [
+          {
+            "label": "翻译",
+            "value": "70+ 种语言",
+            "detail": "实时翻译到耳中"
+          },
+          {
+            "label": "影像",
+            "value": "12MP 摄像头",
+            "detail": "可用 Gemini 询问眼前事物"
+          },
+          {
+            "label": "销售渠道",
+            "value": "两家品牌",
+            "detail": "Gentle Monster 与 Warby Parker"
+          },
+          {
+            "label": "适用地区",
+            "value": "美国、韩国",
+            "detail": "需兼容的成年 Google 账号"
+          }
+        ]
+      },
+      "issue_date": "2026-12-11",
+      "discovered_at": "2026-12-11T01:03:56.787054+00:00",
+      "verified_at": "2026-12-11T01:03:56.787054+00:00",
+      "visual": "grid",
+      "tags": [
+        "产品"
+      ],
+      "corrections": [],
+      "publication_precision": "date"
+    },
+    {
+      "id": "meta-muse-small-business-connectors-australia-20261210",
+      "category": "产品",
+      "title": "Meta 将 Muse 商业连接器扩至 Adobe、HubSpot 等工具",
+      "summary": "Meta 在澳大利亚推出 Muse for Small Business，并新增多款商业软件连接器；部分 Muse 功能也将进入 Meta One 专业订阅测试。",
+      "body": [
+        "Meta 于 12 月 10 日宣布在澳大利亚推出 Muse for Small Business，并为 Muse 增加 Xero、Hootsuite、HubSpot、Adobe、Gusto 和 Zendesk 等连接器。企业主还可将 Instagram 专业账号、Facebook 专页和 Meta 广告账户接入 Muse，让助手在已有业务工具中获取经营、客户和营销信息。",
+        "Meta 表示，Muse 也将开始在符合条件的 Meta One 专业订阅计划中测试，以提供更高使用额度和额外功能。连接器扩大了助手可调用的业务上下文，但公告所述澳大利亚上线和订阅测试范围有限，不能视为所有地区或用户均已开放。"
+      ],
+      "facts": [
+        "Meta 官方公告称 Muse for Small Business 于 2026 年 12 月 10 日在澳大利亚推出。",
+        "新增连接器包括 Xero、Hootsuite、HubSpot、Adobe、Gusto、Zendesk。",
+        "可连接 Instagram 专业账号、Facebook Pages 与 Meta 广告账号。",
+        "Meta One 专业订阅计划中的 Muse 功能进入测试。"
+      ],
+      "context": "上线地区和计划资格按 Meta 公告限定；Adobe 也独立发布了其 Muse 连接器信息。",
+      "status": "澳大利亚推出；Meta One 功能测试中",
+      "published_at": "2026-12-10",
+      "sources": [
+        {
+          "publisher": "Meta",
+          "title": "Less busywork, more room to grow: Muse for Small Business launches in Australia",
+          "url": "https://about.fb.com/news/2026/12/muse-for-small-business-launches-in-australia/",
+          "published_at": "2026-12-10",
+          "accessed_at": "2026-12-11T01:03:56.787054+00:00"
+        },
+        {
+          "publisher": "Adobe",
+          "title": "Adobe brings creativity and productivity tools to Meta’s Muse, expands capabilities for Microsoft Copilot and Anthropic’s Claude",
+          "url": "https://blog.adobe.com/en/publish/2026/12/10/adobe-expands-ai-assistant-connectors",
+          "published_at": "2026-12-10",
+          "accessed_at": "2026-12-11T01:03:56.787054+00:00"
+        }
+      ],
+      "graphic": {
+        "layout": "hub",
+        "theme": "teal",
+        "eyebrow": "META MUSE",
+        "title": "Muse 接入小企业常用业务工具",
+        "caption": "Meta 公告：澳大利亚上线；Meta One 专业计划功能仍在测试。",
+        "source_refs": [
+          0,
+          1
+        ],
+        "focus": {
+          "label": "上线范围",
+          "value": "澳大利亚"
+        },
+        "items": [
+          {
+            "label": "营销与社交",
+            "value": "Instagram、Facebook",
+            "detail": "专业账号、专页与广告账户"
+          },
+          {
+            "label": "客户与账务",
+            "value": "HubSpot、Xero",
+            "detail": "新增业务连接器"
+          },
+          {
+            "label": "内容创作",
+            "value": "Adobe",
+            "detail": "Adobe for Muse 连接器"
+          },
+          {
+            "label": "其他运营",
+            "value": "Hootsuite、Gusto、Zendesk",
+            "detail": "与既有工具共同提供业务上下文"
+          }
+        ]
+      },
+      "issue_date": "2026-12-11",
+      "discovered_at": "2026-12-11T01:03:56.787054+00:00",
+      "verified_at": "2026-12-11T01:03:56.787054+00:00",
+      "visual": "grid",
+      "tags": [
+        "产品"
+      ],
+      "corrections": [],
+      "publication_precision": "date"
+    },
+    {
+      "id": "ibm-quantum-business-outlook-20261210",
+      "category": "产业",
+      "title": "IBM 预计量子业务十年内年营收潜力达 300 亿美元",
+      "summary": "IBM 在投资者活动上公布量子计算商业化目标，预计 2030 年相关业务规模接近 50 亿美元，并称十年内年营收潜力可达 300 亿美元。",
+      "body": [
+        "IBM 于 12 月 10 日在 Quantum Day 投资者活动上公布量子业务商业化预测：公司预计到 2030 年形成接近 50 亿美元的年度业务规模，并称十年内量子业务的年营收潜力可达 300 亿美元。",
+        "这两个数字都是 IBM 对未来业务的预测，其中“年度业务规模”与“营收潜力”口径并不相同，也不代表已实现收入。公司将目标归因于硬件、软件、生态合作与制造投入；相关商业化进度仍需对照后续实际合同和收入披露。"
+      ],
+      "facts": [
+        "IBM 于 2026 年 12 月 10 日举办 Quantum Day 并发布量子业务进展。",
+        "IBM 预计 2030 年形成近 50 亿美元年度业务规模。",
+        "IBM 给出的十年内年度量子营收潜力为 300 亿美元。",
+        "上述数字属于公司前瞻性预测，不是已实现营收。"
+      ],
+      "context": "来源为 IBM 新闻稿；数字是前瞻性公司预测，应与实际业绩区分。",
+      "status": "公司前瞻性预测",
+      "published_at": "2026-12-10",
+      "sources": [
+        {
+          "publisher": "IBM Newsroom",
+          "title": "IBM Showcases Scale of its Quantum Business; Projects Annual Revenue Potential of $30 Billion Within a Decade",
+          "url": "https://newsroom.ibm.com/2026-12-10-ibm-showcases-scale-of-its-quantum-business-projects-annual-revenue-potential-of-30-billion-within-a-decade",
+          "published_at": "2026-12-10",
+          "accessed_at": "2026-12-11T01:03:56.787054+00:00"
+        }
+      ],
+      "graphic": {
+        "layout": "timeline",
+        "theme": "violet",
+        "eyebrow": "IBM QUANTUM DAY 2026",
+        "title": "IBM 量子业务规模预测",
+        "caption": "IBM 管理层预测值；业务规模与营收潜力采用不同表述。",
+        "source_refs": [
+          0
+        ],
+        "items": [
+          {
+            "label": "2030 年",
+            "value": "近 50 亿美元",
+            "detail": "IBM 预计的年度业务规模"
+          },
+          {
+            "label": "未来十年内",
+            "value": "300 亿美元",
+            "detail": "IBM 所称年度量子营收潜力"
+          }
+        ]
+      },
+      "issue_date": "2026-12-11",
+      "discovered_at": "2026-12-11T01:03:56.787054+00:00",
+      "verified_at": "2026-12-11T01:03:56.787054+00:00",
+      "visual": "grid",
+      "tags": [
+        "产业"
+      ],
+      "corrections": [],
+      "publication_precision": "date"
+    },
+    {
+      "id": "greece-ai-cyberattack-response-20261210",
+      "category": "治理",
+      "title": "希腊在政府系统遭 AI 辅助攻击后加强网络安全措施",
+      "summary": "希腊宣布升级政府在线服务安全；一次 AI 辅助攻击导致政府数字服务下线数小时，政府计划从 2027 年起要求更频繁改密并启用多因素认证。",
+      "body": [
+        "希腊于 12 月 10 日宣布加强政府在线服务安全，此前一次被描述为 AI 辅助的网络攻击导致数字服务在周三晚间中断数小时。希腊政府网络安全负责人将事件称为针对国家系统的攻击，但官员没有公开指认攻击者或相关国家。",
+        "政府表示将从 2027 年 1 月 1 日起要求线上服务用户更频繁更换密码，并使用多因素认证。主管部长称，系统连续运行和防止个人数据泄露两项应对目标大体已解决；事件细节仍未公开，攻击归因仍不明确。"
+      ],
+      "facts": [
+        "美联社于 2026 年 12 月 10 日 11:40 UTC 报道希腊公布新增安全措施。",
+        "攻击于前一周被发现，政府数字服务曾在周三晚间离线数小时。",
+        "政府拟从 2027 年 1 月 1 日起强化改密和多因素认证要求。",
+        "希腊官员未公开指认攻击组织或国家。"
+      ],
+      "context": "事件的 AI 辅助性质及中断时长据美联社采访和报道；攻击责任方尚未公开确认。",
+      "status": "政府应对措施公布；攻击归因未明",
+      "published_at": "2026-12-10",
+      "sources": [
+        {
+          "publisher": "Associated Press",
+          "title": "Greece tightens cybersecurity after major AI-assisted attack, concerns raised ahead of election year",
+          "url": "https://apnews.com/article/greece-cyberattack-security-ai-0e82fc4057e979e8eac8507888899074",
+          "published_at": "2026-12-10T11:40:16Z",
+          "accessed_at": "2026-12-11T01:03:56.787054+00:00"
+        }
+      ],
+      "graphic": {
+        "layout": "timeline",
+        "theme": "amber",
+        "eyebrow": "GREECE CYBERSECURITY",
+        "title": "政府服务攻击与安全措施",
+        "caption": "美联社报道：归因细节未公开；新规计划自 2027 年 1 月起执行。",
+        "source_refs": [
+          0
+        ],
+        "items": [
+          {
+            "label": "攻击发现",
+            "value": "前一周",
+            "detail": "政府数字服务曾中断数小时"
+          },
+          {
+            "label": "2026 年 12 月 10 日",
+            "value": "公布加强措施",
+            "detail": "希腊政府宣布提高在线服务防护"
+          },
+          {
+            "label": "2027 年 1 月 1 日",
+            "value": "计划加强认证",
+            "detail": "更频繁改密并使用多因素认证"
+          }
+        ]
+      },
+      "issue_date": "2026-12-11",
+      "discovered_at": "2026-12-11T01:03:56.787054+00:00",
+      "verified_at": "2026-12-11T01:03:56.787054+00:00",
+      "visual": "grid",
+      "tags": [
+        "治理"
+      ],
+      "corrections": [],
+      "publication_precision": "date"
     }
   ],
   "issues": [
@@ -21423,7 +21704,29 @@
       "updated_at": "2026-12-10T01:13:44.780303+00:00",
       "kind": "每日精选",
       "metric_snapshot": "data/issues/2026-12-10.json"
+    },
+    {
+      "date": "2026-12-11",
+      "title": "智能眼镜开售，企业 AI 助手扩展连接器",
+      "dek": "本期报道 Google 智能眼镜开售、Meta Muse 扩展商业软件连接、IBM 发布量子业务预测，以及希腊加强政府系统网络安全。",
+      "coverage": "2026-12-10 09:00 至 2026-12-11 09:00（Asia/Singapore）；按原始发布时间筛选",
+      "lead_ids": [
+        "google-intelligent-eyewear-on-shelf-20261210",
+        "meta-muse-small-business-connectors-australia-20261210",
+        "ibm-quantum-business-outlook-20261210"
+      ],
+      "event_ids": [
+        "google-intelligent-eyewear-on-shelf-20261210",
+        "meta-muse-small-business-connectors-australia-20261210",
+        "ibm-quantum-business-outlook-20261210",
+        "greece-ai-cyberattack-response-20261210"
+      ],
+      "number": "039",
+      "published_at": "2026-12-11T01:03:56.787054+00:00",
+      "updated_at": "2026-12-11T01:03:56.787054+00:00",
+      "kind": "每日精选",
+      "metric_snapshot": "data/issues/2026-12-11.json"
     }
   ],
-  "updated_at": "2026-12-10T01:13:44.780303+00:00"
+  "updated_at": "2026-12-11T01:03:56.787054+00:00"
 }
