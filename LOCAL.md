@@ -40,7 +40,7 @@ python3 scripts/build.py --base-url http://127.0.0.1:4173
 - `archive/`：按日期归档的两期 Markdown。
 - `src/`：本站样式和交互；插图由构建脚本根据新闻事实生成 SVG。
 - `scripts/build.py`：生成网页、README、归档、RSS 和 Atom。
-- `scripts/collect.py`：只读采集公开元数据，手动执行；不生成或核实新闻。
+- `scripts/collect.py`：有限重试采集公开元数据，默认写入被忽略的唯一候选文件；不生成或核实新闻，也不触碰正式 snapshot。
 - `build-manifest.json`：内容批次、基础地址与构建清单。
 - `REVIEW.md`：本轮验证与已知边界。
 
@@ -51,7 +51,7 @@ python3 scripts/collect.py
 python3 scripts/build.py
 ```
 
-刷新会保存原有指标快照到 `data/observations/`，然后采集新快照。当前界面仍只展示横截面，不自动将两次手动调用包装成每日趋势。`usage.json` 为人工核对摘录，collect 不会更新它。两期新闻也不会随采集脚本自动改写。
+刷新默认只写 `work/daily/<新加坡日期>/metrics-candidate-<运行标记>.json`，不会改正式指标或观察历史；具体候选路径由命令输出。发布时把已审核的候选传入 `publish_issue.py --snapshot-candidate <路径>`，由出版事务在新期导入阶段保存正式快照。`usage.json` 为人工核对摘录，collect 不会更新它。新闻内容也不会随采集脚本自动改写。
 
 **真实内容与时间边界**
 

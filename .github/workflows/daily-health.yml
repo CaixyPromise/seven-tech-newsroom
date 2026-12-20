@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       expected_date:
-        description: 'Expected edition date (YYYY-MM-DD); empty checks today in UTC+8'
+        description: 'Expected edition date (YYYY-MM-DD); empty uses the 09:47 UTC+8 due date'
         required: false
         type: string
 
@@ -29,7 +29,9 @@ jobs:
           EXPECTED_DATE: ${{ inputs.expected_date }}
         run: |
           if [ -n "$EXPECTED_DATE" ]; then
-            python scripts/check_live.py --date "$EXPECTED_DATE" --retries 2 --delay 10
+            CHECK_DATE="$EXPECTED_DATE"
           else
-            python scripts/check_live.py --today --retries 2 --delay 10
+            CHECK_DATE="$(python scripts/check_live.py --resolve-scheduled-date)"
           fi
+          echo "Checking fixed daily due date: $CHECK_DATE"
+          python scripts/check_daily.py --date "$CHECK_DATE" --commit "$GITHUB_SHA" --retries 6 --delay 10

@@ -8,9 +8,18 @@ import time
 from urllib.parse import urlparse
 import urllib.request
 import uuid
+from zoneinfo import ZoneInfo
 import xml.etree.ElementTree as ET
 
 ROOT=Path(__file__).resolve().parents[1]
+SCHEDULE_TZ=ZoneInfo('Asia/Singapore')
+SCHEDULE_CUTOFF=dt.time(9,47)
+
+def scheduled_issue_date(now=None,cutoff=SCHEDULE_CUTOFF):
+    """Issue due at 09:47 SGT: yesterday before cutoff, today at/after it."""
+    local=(now or dt.datetime.now(SCHEDULE_TZ)).astimezone(SCHEDULE_TZ)
+    return (local.date() if local.time().replace(tzinfo=None)>=cutoff else local.date()-dt.timedelta(days=1)).isoformat()
+
 def get(base,path):
     req=urllib.request.Request(base.rstrip('/')+'/'+path+'?check='+uuid.uuid4().hex,headers={'User-Agent':'Seven-Tech-Newsroom-Health/1.0','Cache-Control':'no-cache'})
     with urllib.request.urlopen(req,timeout=20) as r:return r.read().decode('utf-8')
@@ -30,7 +39,10 @@ def inspect(base,expected_date=None,expected_batch=None,expected_commit=None):
     if site['author_url'] not in homepage or site['repository_url'] not in homepage:raise ValueError('Footer author/repository link missing')
     return status
 def main():
-    p=argparse.ArgumentParser();p.add_argument('--base-url');p.add_argument('--date');p.add_argument('--batch');p.add_argument('--commit');p.add_argument('--today',action='store_true');p.add_argument('--retries',type=int,default=1);p.add_argument('--delay',type=int,default=5);a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('--base-url');p.add_argument('--date');p.add_argument('--batch');p.add_argument('--commit');p.add_argument('--today',action='store_true');p.add_argument('--resolve-scheduled-date',action='store_true');p.add_argument('--retries',type=int,default=1);p.add_argument('--delay',type=int,default=5);a=p.parse_args()
+    if a.resolve_scheduled_date:
+        print(scheduled_issue_date())
+        return
     site=json.loads((ROOT/'config/site.json').read_text());base=a.base_url or site['site_url']
     expected=dt.datetime.now(dt.timezone(dt.timedelta(hours=8))).date().isoformat() if a.today else a.date
     for attempt in range(max(1,a.retries)):

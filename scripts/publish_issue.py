@@ -2,15 +2,19 @@
 """Validate and import a sourced editorial draft; never execute draft content."""
 import argparse
 import copy
+import fcntl
 import datetime as dt
 import json
 from pathlib import Path
 import re
 import tempfile
 from urllib.parse import urlparse
+from collect import validate_snapshot, save_snapshot
 from news_graphics import validate_graphic
+from usage_freshness import validate_usage_freshness
 
 ROOT=Path(__file__).resolve().parents[1]
+_UNSET=object()
 CATEGORIES={'模型','产品','价格','开源','研究','基础设施','产业','治理'}
 def require(ok,message):
     if not ok:raise ValueError(message)
@@ -62,8 +66,12 @@ def merge(content,draft,now):
         for s in e['sources']:
             old_source=next((x for x in prior['sources'] if x['url']==s['url']),{}) if prior else {}
             s.setdefault('accessed_at',old_source.get('accessed_at',now));s.setdefault('published_at',e['published_at']);s.setdefault('title',e['title'])
-        if prior and {k:v for k,v in e.items() if k not in ['verified_at','corrections']} != {k:v for k,v in prior.items() if k not in ['verified_at','corrections']}:
-            require(bool(e['corrections']) and e['corrections']!=prior.get('corrections',[]),'Changing an existing event requires a new correction record')
+        if prior:
+            changed={k:v for k,v in e.items() if k not in ['verified_at','corrections']} != {k:v for k,v in prior.items() if k not in ['verified_at','corrections']}
+            if changed:
+                require(bool(e['corrections']) and e['corrections']!=prior.get('corrections',[]),'Changing an existing event requires a new correction record')
+            else:
+                e=copy.deepcopy(prior)
         for correction in e['corrections']:
             dt.datetime.fromisoformat(correction['at']);safe_text(correction['note'],'correction note',300)
         old_events[e['id']]=e
@@ -75,21 +83,129 @@ def merge(content,draft,now):
     issue['updated_at']=now;issue['kind']=old_issue.get('kind','每日精选') if old_issue else '每日精选'
     issue['metric_snapshot']=old_issue.get('metric_snapshot') if old_issue else f'data/issues/{date}.json'
     out['events']=list(old_events.values());out['issues']=[i for i in out['issues'] if i['date']!=date]+[issue]
+    if old_issue:
+        same_issue={k:v for k,v in issue.items() if k!='updated_at'}=={k:v for k,v in old_issue.items() if k!='updated_at'}
+        if same_issue and out['events']==content['events']:
+            return copy.deepcopy(content),copy.deepcopy(old_issue)
     out['updated_at']=now
     return out,issue
-def atomic_json(path,data):
+def atomic_json(path,data,expected_bytes=_UNSET):
     path.parent.mkdir(parents=True,exist_ok=True)
     with tempfile.NamedTemporaryFile('w',dir=path.parent,delete=False,encoding='utf-8') as f:
         json.dump(data,f,ensure_ascii=False,indent=2);f.write('\n');tmp=Path(f.name)
+    if expected_bytes is not _UNSET:
+        current=path.read_bytes() if path.exists() else None
+        if current!=expected_bytes:
+            tmp.unlink(missing_ok=True)
+            raise RuntimeError(f'Protected file changed during publish; refusing to overwrite {path.name}')
     tmp.replace(path)
-def main():
-    p=argparse.ArgumentParser();p.add_argument('--draft',required=True);p.add_argument('--check-only',action='store_true');args=p.parse_args()
-    now=dt.datetime.now(dt.timezone.utc).isoformat()
-    content=json.loads((ROOT/'content/edition.json').read_text());draft=json.loads(Path(args.draft).read_text())
-    out,issue=merge(content,draft,now)
-    if not args.check_only:
-        metrics=ROOT/issue['metric_snapshot'] if issue['metric_snapshot'] else None
-        if metrics and not metrics.exists():atomic_json(metrics,{'issue_date':issue['date'],'saved_at':now,'snapshot':json.loads((ROOT/'data/snapshot.json').read_text()),'usage':json.loads((ROOT/'data/usage.json').read_text())})
-        atomic_json(ROOT/'content/edition.json',out)
+
+def publish_lock(root=ROOT):
+    """Serialize writes; flock is released by the OS after a process crash."""
+    from contextlib import contextmanager
+    @contextmanager
+    def held():
+        path=Path(root)/'work'/'publish-issue.lock'
+        path.parent.mkdir(parents=True,exist_ok=True)
+        with path.open('a+') as stream:
+            try:fcntl.flock(stream.fileno(),fcntl.LOCK_EX|fcntl.LOCK_NB)
+            except BlockingIOError as exc:raise RuntimeError('Another issue import is already in progress') from exc
+            try:yield
+            finally:fcntl.flock(stream.fileno(),fcntl.LOCK_UN)
+    return held()
+
+def publish(root,draft,now=None,check_only=False,snapshot_candidate=None):
+    root=Path(root)
+    now=now or dt.datetime.now(dt.timezone.utc).isoformat()
+    draft_obj=json.loads(Path(draft).read_text(encoding='utf-8')) if isinstance(draft,(str,Path)) else copy.deepcopy(draft)
+    content_path=root/'content/edition.json'
+    content_raw=content_path.read_bytes()
+    content=json.loads(content_raw)
+    candidate_path=Path(snapshot_candidate) if snapshot_candidate else None
+    if candidate_path and not candidate_path.is_absolute():candidate_path=root/candidate_path
+    def load_candidate():
+        candidate=json.loads(candidate_path.read_text(encoding='utf-8')) if candidate_path else json.loads((root/'data/snapshot.json').read_text(encoding='utf-8'))
+        return validate_snapshot(candidate)
+    out,issue=merge(content,draft_obj,now)
+    old_issue=next((row for row in content['issues'] if row['date']==issue['date']),None)
+    metrics=root/issue['metric_snapshot'] if issue['metric_snapshot'] else None
+    usage=json.loads((root/'data/usage.json').read_text(encoding='utf-8'))
+    if check_only and metrics and (not old_issue or not metrics.exists()):
+        pending=root/'work'/'daily'/issue['date']/'publication-snapshot.json'
+        if pending.exists():
+            transaction=json.loads(pending.read_text(encoding='utf-8'))
+            if (not isinstance(transaction,dict) or transaction.get('purpose')!='seven-tech-newsroom-publish-transaction'
+                    or transaction.get('schema_version')!=1 or transaction.get('issue_date')!=issue['date']):
+                raise RuntimeError('Interrupted publish record does not match this issue; preserving it')
+            validate_snapshot(transaction.get('snapshot'))
+        else:
+            load_candidate()
+    if not check_only:
+        with publish_lock(root):
+            # Re-read after acquiring the lock so concurrent same-day imports are serialized.
+            content_raw=content_path.read_bytes()
+            content=json.loads(content_path.read_text(encoding='utf-8'))
+            out,issue=merge(content,draft_obj,now)
+            old_issue=next((row for row in content['issues'] if row['date']==issue['date']),None)
+            metrics=root/issue['metric_snapshot'] if issue['metric_snapshot'] else None
+            usage=json.loads((root/'data/usage.json').read_text(encoding='utf-8'))
+            pending=root/'work'/'daily'/issue['date']/'publication-snapshot.json'
+            pending_raw=pending.read_bytes() if pending.exists() else None
+            pending_record=None
+            if pending_raw is not None:
+                try:pending_record=json.loads(pending_raw)
+                except (json.JSONDecodeError,UnicodeDecodeError):pending_record=None
+            pending_owned=(isinstance(pending_record,dict) and
+                           pending_record.get('purpose')=='seven-tech-newsroom-publish-transaction' and
+                           pending_record.get('schema_version')==1 and pending_record.get('issue_date')==issue['date'])
+            if old_issue and metrics and not metrics.exists() and not pending.exists():
+                raise RuntimeError('Published issue metrics are missing and no interrupted publish snapshot is available; preserving history')
+            if not old_issue and metrics and metrics.exists() and not pending.exists():
+                raise RuntimeError('Issue metrics destination already exists without an interrupted publish record; preserving the unconfirmed file')
+            if metrics and (not old_issue or not metrics.exists()):
+                # Keep the exact reviewed metrics input across interruption between snapshot,
+                # frozen metrics and edition writes. A same-day retry reuses this owned file.
+                if pending.exists():
+                    transaction=pending_record
+                    if not pending_owned:
+                        raise RuntimeError('Interrupted publish record does not match this issue; preserving it')
+                    publication_candidate=validate_snapshot(transaction.get('snapshot'))
+                    frozen_usage=transaction.get('usage')
+                    saved_at=transaction.get('saved_at')
+                    if not isinstance(frozen_usage,dict) or not isinstance(saved_at,str):
+                        raise RuntimeError('Interrupted publish record is incomplete; preserving it')
+                    validate_usage_freshness(frozen_usage)
+                else:
+                    validate_usage_freshness(usage)
+                    publication_candidate=load_candidate()
+                    saved_at=now
+                    frozen_usage=usage
+                    transaction={'purpose':'seven-tech-newsroom-publish-transaction','schema_version':1,
+                                 'issue_date':issue['date'],'saved_at':saved_at,
+                                 'snapshot':publication_candidate,'usage':frozen_usage}
+                    atomic_json(pending,transaction,expected_bytes=None)
+                    pending_raw=pending.read_bytes()
+                snapshot_path=root/'data/snapshot.json'
+                current_snapshot_raw=snapshot_path.read_bytes() if snapshot_path.exists() else None
+                if not old_issue and current_snapshot_raw!=((json.dumps(publication_candidate,ensure_ascii=False,indent=2)+'\n').encode()):
+                    save_snapshot(publication_candidate,snapshot_path,root=root,preserve_previous=True,
+                                  expected_current_bytes=current_snapshot_raw)
+                metric_record={'issue_date':issue['date'],'saved_at':saved_at,
+                               'snapshot':publication_candidate,'usage':frozen_usage}
+                if metrics.exists():
+                    existing=json.loads(metrics.read_text(encoding='utf-8'))
+                    if existing!=metric_record:
+                        raise RuntimeError('Issue metrics changed during interrupted publish; preserving the unconfirmed file')
+                else:
+                    atomic_json(metrics,metric_record,expected_bytes=None)
+            if out!=content:
+                atomic_json(content_path,out,expected_bytes=content_raw)
+            if metrics and metrics.exists() and pending_owned and pending.exists() and pending.read_bytes()==pending_raw:
+                pending.unlink()
+    return issue
+
+def main(argv=None,root=ROOT):
+    p=argparse.ArgumentParser();p.add_argument('--draft',required=True);p.add_argument('--check-only',action='store_true');p.add_argument('--snapshot-candidate');args=p.parse_args(argv)
+    issue=publish(root,args.draft,check_only=args.check_only,snapshot_candidate=args.snapshot_candidate)
     print(json.dumps({'date':issue['date'],'number':issue['number'],'events':len(issue['event_ids']),'check_only':args.check_only},ensure_ascii=False))
 if __name__=='__main__':main()

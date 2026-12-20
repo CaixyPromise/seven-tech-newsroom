@@ -11,6 +11,7 @@ import os
 from pathlib import Path
 import posixpath
 import shutil
+import tempfile
 from urllib.parse import urlparse
 import xml.etree.ElementTree as ET
 from news_graphics import render as illustration, graphic_alt, validate_graphic
@@ -18,6 +19,12 @@ from news_graphics import render as illustration, graphic_alt, validate_graphic
 ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/'dist'
 E=lambda s: html.escape(str(s),quote=True)
+def atomic_text(path,text):
+    path=Path(path);path.parent.mkdir(parents=True,exist_ok=True)
+    if path.exists() and path.read_text(encoding='utf-8')==text:return
+    with tempfile.NamedTemporaryFile('w',dir=path.parent,delete=False,encoding='utf-8') as stream:
+        stream.write(text);temporary=Path(stream.name)
+    temporary.replace(path)
 TZ=dt.timezone(dt.timedelta(hours=8))
 def script_json(obj): return json.dumps(obj,ensure_ascii=False).replace('<','\\u003c')
 def load(p): return json.loads((ROOT/p).read_text())
@@ -71,7 +78,7 @@ class Publisher:
     def event_url(self,event):return f'news/{event["id"]}/index.html'
     def issue_url(self,issue):return f'daily/{issue["date"]}/index.html'
     def write(self,path,text):
-        p=OUT/path;p.parent.mkdir(parents=True,exist_ok=True);p.write_text(text)
+        atomic_text(OUT/path,text)
     def source_meta(self,e):
         date=f'原文 {e["published_at"][5:].replace("-","/")}' if e['published_at'] else '原始发布日待确认'
         source=e['sources'][0]
@@ -343,7 +350,7 @@ class Publisher:
         self.write('status.json',json.dumps({'name':self.site['name'],'batch_id':self.batch,'latest_issue_date':self.latest['date'],'latest_issue_kind':self.latest.get('kind'),'issue_count':len(self.issues),'event_count':len(self.events),'snapshot_at':self.snapshot['collected_at'],'commit_sha':os.environ.get('GITHUB_SHA') or os.environ.get('NEWSROOM_COMMIT_SHA'),'repository_url':self.site['repository_url']},ensure_ascii=False,indent=2)+'\n')
         (OUT/'downloads/data').mkdir(parents=True,exist_ok=True)
         for i in self.issues:
-            text=self.markdown(i);archive=ROOT/'archive'/f'{i["date"]}.md';archive.parent.mkdir(exist_ok=True);archive.write_text(text)
+            text=self.markdown(i);archive=ROOT/'archive'/f'{i["date"]}.md';atomic_text(archive,text)
             self.write('downloads/'+i['date']+'.md',text)
             if i.get('metric_snapshot'):shutil.copy2(ROOT/i['metric_snapshot'],OUT/'downloads/data'/f'{i["date"]}.json')
         readme='# Seven Tech Newsroom\n\n每天五分钟，读有来源的 AI / 科技新闻，查看独立标时的数据观察。\n\n'
@@ -360,8 +367,8 @@ class Publisher:
         readme+='来源：[OpenRouter 模型目录](https://openrouter.ai/api/v1/models)、[OpenRouter 日榜](https://openrouter.ai/rankings)、[GitHub Repository API](https://docs.github.com/en/rest/repos/repos#get-a-repository)、[Hugging Face Hub](https://huggingface.co/docs/hub/en/api)。OpenRouter 日榜数据按 CC BY 4.0 署名。\n\n'
         readme+=self.markdown(self.latest).replace('# Seven Tech Newsroom ·','## 最新一期 ·',1)
         readme+='\n**历史归档**\n\n'+''.join(f'- [{i["date"]} · {i["title"]}](archive/{i["date"]}.md)\n' for i in self.issues)
-        (ROOT/'README.md').write_text(readme);self.write('downloads/README.md',readme)
-        (ROOT/'build-manifest.json').write_text(json.dumps({'batch_id':self.batch,'base_url':self.base,'issues':[i['date'] for i in self.issues],
+        atomic_text(ROOT/'README.md',readme);self.write('downloads/README.md',readme)
+        atomic_text(ROOT/'build-manifest.json',json.dumps({'batch_id':self.batch,'base_url':self.base,'issues':[i['date'] for i in self.issues],
             'events':len(self.events),'snapshot_at':self.snapshot['collected_at'],'pages':len(list(OUT.rglob('*.html'))),
             'publication':'local preview' if self.is_local else 'public static site'},ensure_ascii=False,indent=2)+'\n')
         print(f'Built {len(list(OUT.rglob("*.html")))} static pages, {len(self.events)} articles, 2 feeds. Batch {self.batch}.')

@@ -106,14 +106,30 @@ graphic 包含 2—6 项（hub 最多 4 项）。每项有 label、value、detai
 
 ```sh
 python3 scripts/collect.py
-python3 scripts/publish_issue.py --draft work/draft-YYYY-MM-DD.json --check-only
-python3 scripts/publish_issue.py --draft work/draft-YYYY-MM-DD.json
+python3 scripts/publish_issue.py --draft work/draft-YYYY-MM-DD.json --snapshot-candidate <已审核候选路径> --check-only
+python3 scripts/publish_issue.py --draft work/draft-YYYY-MM-DD.json --snapshot-candidate <已审核候选路径>
 python3 -m unittest discover -s tests -v
 python3 scripts/build.py
 python3 scripts/verify.py
 python3 scripts/public_check.py
 python3 scripts/public_check.py --dist
 ```
+
+在采集前先读取本文件及 `config/site.json`，检查 `git status --short` 和当前分支。只要出现未确认的 tracked 修改、分支不符或不能快进，就保留现场并停在检查步骤；不要 reset、stash、清理候选或继续写入同一文件。`collect.py` 默认将每次完整采集写到唯一的、被忽略的 `work/daily/<新加坡日期>/metrics-candidate-<运行标记>.json`，不会改 `data/snapshot.json` 或 `data/observations/`。命令输出会给出准确候选路径；审核及导入时把这个路径作为 `--snapshot-candidate` 传给 `publish_issue.py`。候选采集未完成时不生成文件，重新运行会产生新的候选。发布工具持有本地互斥锁、在写入前检查来源文件是否被外部改动，并用事务恢复文件保留发刊中断所需的那份指标候选。重复运行同一日期不会换期号、RSS GUID、首次发布时间、已发布事件集合或冻结快照。
+
+如果窗口内少于 3 条合格新闻，按原编辑门槛正常停刊：构建并核验当前内容后记录本日结果，不创建 issue。示例：
+
+```sh
+python3 scripts/daily_status.py --date YYYY-MM-DD --outcome no_publish --eligible-event-count 2 --reason "窗口内仅核实到两条合格新闻"
+```
+
+发刊时，先运行 `build.py`、`verify.py`、`public_check.py` 和 `public_check.py --dist`，然后从 `build-manifest.json` 读取批次号并记录已发布结果：
+
+```sh
+python3 scripts/daily_status.py --date YYYY-MM-DD --outcome published --eligible-event-count N --issue-number NNN --batch-id BATCH
+```
+
+该状态是独立检查区分“编辑门槛正常停刊”和“任务缺失/异常”的证据，放在 `data/daily-status/`。它不能替代线上核验。相同状态重复运行不改时间；已经发刊的状态不能改成停刊。
 
 收集失败须保留上次有效数据和原时间，并说明缺口。OpenRouter 用量在本版本为已核对的公开页面快照；需要更新时使用其日榜及实际截止时间，不假称调用了带 Key 的 API。GitHub Stars 是本站固定跟踪池的总量；HF 是近 30 日滚动下载量。首次无日增，间隔不足一天也不能伪装为日增。
 
@@ -144,7 +160,7 @@ EXPECTED_BATCH 来自本轮 `build-manifest.json`，EXPECTED_COMMIT 为刚推送
 
 **漏更检查与异常提醒**
 
-GitHub `Daily freshness check` 每天 09:47（UTC+8）独立检查当天线上期号及 RSS。它不写仓库，不生成新闻；漏更会产生失败运行。Actions 自身调度也可能延迟。
+GitHub `Daily freshness check` 每天 09:47（UTC+8）独立检查已固定的到期日期、部署 commit、首页/当期页面和 RSS。09:47 前运行时到期日为上一天；从 09:47 起到期日为当天。它要求当天存在一条真实的 published 或合格 no-publish 状态；缺少标记、过期首页、批次或 commit 不匹配以及 RSS 不一致都会失败。它不写仓库，也不生成新闻。Actions 本身没有启动时，不能由这个检查 job 自行报告调度漏跑；独立看到缺席仍需查看 Actions 记录。
 
 Codex 每日任务在发生网络、登录、新闻不足、构建、推送、部署、内容或 RSS 异常时，必须在运行结果中提醒用户并附失败步骤、现有线上版本、是否已推送和恢复建议。GitHub 的失败邮件/应用通知取决于账号通知设置；配置说明见 `https://github.com/settings/notifications`，需要开启 Actions 失败通知。不得把“workflow 已配置”当作通知已经送达的证据。
 
