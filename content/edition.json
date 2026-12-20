@@ -20728,6 +20728,790 @@
       ],
       "corrections": [],
       "publication_precision": "date"
+    },
+    {
+      "id": "aleph-alpha-bienenelfe-mini-release-20261212",
+      "category": "开源",
+      "title": "Aleph Alpha 发布面向研究的 Bienenelfe-Mini",
+      "summary": "Aleph Alpha 于 12 月 12 日发布 Bienenelfe-Mini 后训练模型。该 MoE 模型有 119 亿总参数、每 token 激活 6.5 亿参数，采用 Apache 2.0 许可，官方将用途限定在研究与实验，不建议用于生产部署。",
+      "body": [
+        "Aleph Alpha 于 12 月 12 日发布 Bienenelfe-Mini 的后训练版本。这是一款面向英语和德语的混合专家模型，总参数为 119 亿，每个 token 激活 6.5 亿参数；模型权重以 Apache 2.0 许可公开。",
+        "公司把它定位为可在较有限算力上研究和微调的 MoE 模型，并明确表示不适合整合进生产 AI 系统。模型卡列出的原生上下文为 262,144 个 token，也允许扩展至 1,048,576 个 token，但复杂任务超过原生长度时质量可能下降。"
+      ],
+      "facts": [
+        "Aleph Alpha 模型卡将发布日列为 2026-12-12，总参数 11.9B，激活参数 0.65B。",
+        "模型卡标注英语和德语、Apache 2.0、原生上下文 262,144 token，并将预期用途限定为研究与实验。"
+      ],
+      "context": "参数、许可与用途依据 Aleph Alpha 模型卡；公司不建议将模型用于生产或决策支持。",
+      "status": "权重已公开；官方限定研究用途",
+      "published_at": "2026-12-12",
+      "sources": [
+        {
+          "publisher": "Hugging Face / Aleph Alpha",
+          "url": "https://huggingface.co/Aleph-Alpha/Bienenelfe-Mini",
+          "accessed_at": "2026-12-20T01:17:12.261557+00:00",
+          "published_at": "2026-12-12",
+          "title": "Aleph Alpha 发布面向研究的 Bienenelfe-Mini"
+        },
+        {
+          "publisher": "Aleph Alpha",
+          "url": "https://aleph-alpha.com/en/model-documentation/",
+          "accessed_at": "2026-12-20T01:17:12.261557+00:00",
+          "published_at": "2026-12-12",
+          "title": "Aleph Alpha 发布面向研究的 Bienenelfe-Mini"
+        }
+      ],
+      "graphic": {
+        "layout": "specs",
+        "theme": "blue",
+        "eyebrow": "Aleph Alpha · 12 月 12 日",
+        "title": "一款面向研究的小型 MoE",
+        "caption": "参数、许可与用途来自 Aleph Alpha 模型卡；不面向生产部署。",
+        "source_refs": [
+          0
+        ],
+        "items": [
+          {
+            "label": "总参数",
+            "value": "11.9B",
+            "detail": "混合专家模型"
+          },
+          {
+            "label": "每 token 激活",
+            "value": "0.65B",
+            "detail": "模型卡列出的参数量"
+          },
+          {
+            "label": "许可与用途",
+            "value": "Apache 2.0",
+            "detail": "研究实验用途，不建议生产部署"
+          }
+        ]
+      },
+      "issue_date": "2026-12-20",
+      "discovered_at": "2026-12-20T01:17:12.261557+00:00",
+      "verified_at": "2026-12-20T01:17:12.261557+00:00",
+      "visual": "grid",
+      "tags": [
+        "开源"
+      ],
+      "corrections": [],
+      "publication_precision": "date"
+    },
+    {
+      "id": "anthropic-scaling-agents-report-20261215",
+      "category": "研究",
+      "title": "Anthropic 披露内部代理团队规模研究",
+      "summary": "Anthropic 12 月 15 日发布八个月内部代理使用研究，称其常用平台 10 月约有 43,000 个代理同时运行，长于一周的人类工作估算所对应的输出占比从 3 月约 4%升至 10 月约 70%；任务时长由模型估算。",
+      "body": [
+        "Anthropic 于 12 月 15 日发布一项对内部代理使用情况的研究。公司称，截至 2026 年 10 月，其最常用平台约有 43,000 个代理同时运行，员工约 5,300 人；约 72% 的代理在十人以上团队中工作。",
+        "公司抽样后让 Claude 估计每段任务若由人完成所需时间，估算至少一周的工作占代理输出 token 比例从 3 月约 4%升至 10 月约 70%。Anthropic 也指出，代理数量、工作量和合并代码增加本身不能证明生产力等比例提高，模型估算与内部样本均有局限。"
+      ],
+      "facts": [
+        "Anthropic 称 2026 年 10 月其最常用内部代理平台约有 43,000 个同时运行代理，对比约 5,300 名员工。",
+        "按 Claude 对任务时长的估算，至少相当于人类一周工作的代理输出 token 占比由 3 月约 4%升至 10 月约 70%。",
+        "公司称 10 月约 72% 的代理在十人以上团队中工作。"
+      ],
+      "context": "这是 Anthropic 对自身内部平台的统计；任务耗时由模型估算，不能直接视作独立生产力测量。",
+      "status": "公司内部研究发布",
+      "published_at": "2026-12-15",
+      "sources": [
+        {
+          "publisher": "Anthropic Institute",
+          "url": "https://www.anthropic.com/institute/scaling-agents",
+          "accessed_at": "2026-12-20T01:17:12.261557+00:00",
+          "published_at": "2026-12-15",
+          "title": "Anthropic 披露内部代理团队规模研究"
+        }
+      ],
+      "graphic": {
+        "layout": "specs",
+        "theme": "violet",
+        "eyebrow": "Anthropic · 内部样本",
+        "title": "代理规模与任务时长估算",
+        "caption": "公司披露的 2026 年内部数据；工作时长由 Claude 估算。",
+        "source_refs": [
+          0
+        ],
+        "items": [
+          {
+            "label": "10 月同时运行",
+            "value": "约 43,000 个代理",
+            "detail": "平台内部统计；员工约 5,300 人"
+          },
+          {
+            "label": "长任务输出占比",
+            "value": "约 4% → 70%",
+            "detail": "3 月至 10 月，耗时由模型估计"
+          },
+          {
+            "label": "十人以上团队",
+            "value": "约 72%",
+            "detail": "10 月代理团队内部占比"
+          }
+        ]
+      },
+      "issue_date": "2026-12-20",
+      "discovered_at": "2026-12-20T01:17:12.261557+00:00",
+      "verified_at": "2026-12-20T01:17:12.261557+00:00",
+      "visual": "grid",
+      "tags": [
+        "研究"
+      ],
+      "corrections": [],
+      "publication_precision": "date"
+    },
+    {
+      "id": "openai-dynamic-weird-machine-nginx-20261215",
+      "category": "研究",
+      "title": "OpenAI 报告模型辅助评估 NGINX 漏洞利用性",
+      "summary": "OpenAI 12 月 15 日介绍动态利用研究，称 GPT-6 Cyber 在其 NGINX HTTP/2 漏洞测试中每次都执行成功，而固定脚本在相同条件下均停止；相关问题为 CVE-2026-123007，NGINX 已发布修复版本。",
+      "body": [
+        "OpenAI 于 12 月 15 日公布一项针对 NGINX HTTP/2 漏洞的安全研究。公司称，在其高负载测试环境中，GPT-6 Cyber 可根据运行时目标状态调整后续操作，并在每次试验中执行成功；同条件下的固定利用脚本则每次都停止。",
+        "OpenAI 将该问题编号为 CVE-2026-123007，并称已协助研究人员联系 F5/NGINX；NGINX Open Source 1.31.9 与 1.30.7 已提供修复。测试结果来自 OpenAI 的实验，不代表所有部署环境都会出现相同结果，维护者仍建议升级到对应修复版本。"
+      ],
+      "facts": [
+        "OpenAI 称 GPT-6 Cyber 在其 NGINX HTTP/2 漏洞测试中每次均实现代码执行，固定脚本在相同条件下均停止。",
+        "OpenAI 报告编号为 CVE-2026-123007；文章列出 NGINX Open Source 修复版本 1.31.9 和 1.30.7。"
+      ],
+      "context": "成功率和测试条件来自 OpenAI 披露；内容不外推到所有版本或部署。修复版本以原文列出的 NGINX Open Source 为准。",
+      "status": "研究披露；NGINX 修复版本已发布",
+      "published_at": "2026-12-15",
+      "sources": [
+        {
+          "publisher": "OpenAI",
+          "url": "https://openai.com/index/dynamic-weird-machine-programming/",
+          "accessed_at": "2026-12-20T01:17:12.261557+00:00",
+          "published_at": "2026-12-15",
+          "title": "OpenAI 报告模型辅助评估 NGINX 漏洞利用性"
+        }
+      ],
+      "graphic": {
+        "layout": "timeline",
+        "theme": "amber",
+        "eyebrow": "OpenAI · 安全研究",
+        "title": "从测试披露到漏洞修复",
+        "caption": "利用测试结果由 OpenAI 报告；部署方应核对并升级至对应修复版本。",
+        "source_refs": [
+          0
+        ],
+        "items": [
+          {
+            "label": "12 月 15 日",
+            "value": "研究发布",
+            "detail": "OpenAI 披露动态利用测试"
+          },
+          {
+            "label": "测试结果",
+            "value": "每次试验成功",
+            "detail": "GPT-6 Cyber；仅指公司所述环境"
+          },
+          {
+            "label": "NGINX 修复",
+            "value": "1.31.9 / 1.30.7",
+            "detail": "CVE-2026-123007 对应版本"
+          }
+        ]
+      },
+      "issue_date": "2026-12-20",
+      "discovered_at": "2026-12-20T01:17:12.261557+00:00",
+      "verified_at": "2026-12-20T01:17:12.261557+00:00",
+      "visual": "grid",
+      "tags": [
+        "研究"
+      ],
+      "corrections": [],
+      "publication_precision": "date"
+    },
+    {
+      "id": "anthropic-economic-index-december-20261215",
+      "category": "研究",
+      "title": "Anthropic 将美国生产率增幅估计为每年 0.3 至 1 个百分点",
+      "summary": "Anthropic 12 月 15 日发布经济指数报告，结合行业生产率、企业和员工调查，谨慎估计 AI 自 2025 年以来为美国劳动生产率年增长增加 0.3 至 1 个百分点；报告承认难以排除其他经济因素。",
+      "body": [
+        "Anthropic 于 12 月 15 日发布 2026 年 12 月经济指数报告，讨论 AI 对美国劳动生产率的影响。研究团队综合行业数据、企业调查和员工问卷后，谨慎估计 AI 自 2025 年以来为美国劳动生产率年增长贡献约 0.3 至 1 个百分点。",
+        "报告同时指出，AI 暴露度较高行业的生产率增长更快，但利率、贸易等其他因素也可能影响结果，现有数据不足以把增长全部归因于 AI。员工问卷中，更多受 AI 影响职业的受访者自报生产力提升；这是受访者感受，不等同于直接测得的全经济增幅。"
+      ],
+      "facts": [
+        "Anthropic 给出的谨慎估计为自 2025 年以来美国劳动生产率年增长增加 0.3 至 1 个百分点。",
+        "公司称 AI 暴露度较高行业生产率增长更快，但指出其他经济变化与测量不确定性仍存在。",
+        "约 650 名同时参加 2026 年 4 月和 10 月调查的在职受访者用于一项自报生产力比较。"
+      ],
+      "context": "报告由 Anthropic 发布，使用公司经济指数和公开行业数据；作者明确保留因果归属的不确定性。",
+      "status": "研究报告发布；估计区间仍有不确定性",
+      "published_at": "2026-12-15",
+      "sources": [
+        {
+          "publisher": "Anthropic Economic Index",
+          "url": "https://www.anthropic.com/research/economic-index-december-2026-report",
+          "accessed_at": "2026-12-20T01:17:12.261557+00:00",
+          "published_at": "2026-12-15",
+          "title": "Anthropic 将美国生产率增幅估计为每年 0.3 至 1 个百分点"
+        }
+      ],
+      "graphic": {
+        "layout": "specs",
+        "theme": "teal",
+        "eyebrow": "Anthropic Economic Index",
+        "title": "AI 与美国劳动生产率估计",
+        "caption": "Anthropic 的谨慎估计；报告指出归因与测量仍有不确定性。",
+        "source_refs": [
+          0
+        ],
+        "items": [
+          {
+            "label": "估计区间",
+            "value": "0.3–1 个百分点/年",
+            "detail": "美国劳动生产率增长，自 2025 年起"
+          },
+          {
+            "label": "较高 AI 暴露行业",
+            "value": "增长更快",
+            "detail": "行业相关性不能单独证明因果"
+          },
+          {
+            "label": "报告限制",
+            "value": "归因不确定",
+            "detail": "利率、贸易等因素也可能影响"
+          }
+        ]
+      },
+      "issue_date": "2026-12-20",
+      "discovered_at": "2026-12-20T01:17:12.261557+00:00",
+      "verified_at": "2026-12-20T01:17:12.261557+00:00",
+      "visual": "grid",
+      "tags": [
+        "研究"
+      ],
+      "corrections": [],
+      "publication_precision": "date"
+    },
+    {
+      "id": "meta-muse-india-availability-20261215",
+      "category": "产品",
+      "title": "Meta 将 Muse 个人 AI 代理扩展至印度",
+      "summary": "Meta 于 12 月 15 日宣布 Muse 在印度上线，可连接当地餐饮、零售、娱乐和旅行服务；产品面向当地 18 岁以上用户开放 iOS 与 WhatsApp，Android 版本随后推出，购买或预订等重要操作需用户批准。",
+      "body": [
+        "Meta 于 12 月 15 日宣布个人 AI 代理 Muse 在印度上线。公司称，用户可通过 iOS 应用和 WhatsApp 使用它，并让它协助查找餐饮、购物、娱乐及旅行服务；Android 版本仍在后续计划中。",
+        "Muse 可连接部分当地品牌与服务。Meta 表示，在发送邮件、购买商品或完成预订等重要操作前，系统会展示拟执行内容并等待用户批准。该产品的服务范围和连接器以当地上线名单为准，Meta 将其描述为个人代理的产品定位属于厂商表述。"
+      ],
+      "facts": [
+        "Meta 于 2026-12-15 宣布 Muse 在印度上线。",
+        "Meta 表示印度用户可通过 iOS 和 WhatsApp 使用；Android 版本计划稍后推出。",
+        "公司称邮件发送、购买或预订等重要操作会等待用户批准。"
+      ],
+      "context": "上线地区、渠道与连接器由 Meta 公告披露；用户批准规则依据厂商说明。",
+      "status": "印度上线；Android 版本尚未推出",
+      "published_at": "2026-12-15",
+      "sources": [
+        {
+          "publisher": "Meta Newsroom",
+          "url": "https://about.fb.com/news/2026/12/muse-is-now-in-india-and-connects-people-with-the-brands-they-love-and-use-daily/",
+          "accessed_at": "2026-12-20T01:17:12.261557+00:00",
+          "published_at": "2026-12-15",
+          "title": "Meta 将 Muse 个人 AI 代理扩展至印度"
+        },
+        {
+          "publisher": "Meta Newsroom",
+          "url": "https://about.fb.com/news/2026/12/muse-is-now-available-in-india-the-worlds-first-personal-ai-agent-built-for-everyone/",
+          "accessed_at": "2026-12-20T01:17:12.261557+00:00",
+          "published_at": "2026-12-15",
+          "title": "Meta 将 Muse 个人 AI 代理扩展至印度"
+        }
+      ],
+      "graphic": {
+        "layout": "flow",
+        "theme": "blue",
+        "eyebrow": "Meta Muse · 印度",
+        "title": "从需求到重要操作确认",
+        "caption": "连接服务及批准环节按 Meta 对印度上线版本的说明整理。",
+        "source_refs": [
+          0,
+          1
+        ],
+        "items": [
+          {
+            "label": "用户提出需求",
+            "value": "餐饮 / 购物 / 旅行",
+            "detail": "通过 iOS 或 WhatsApp 使用"
+          },
+          {
+            "label": "Muse 协助",
+            "value": "连接当地服务",
+            "detail": "具体范围取决于可用连接器"
+          },
+          {
+            "label": "关键操作前",
+            "value": "等待用户批准",
+            "detail": "例如发送邮件、购买或预订"
+          }
+        ]
+      },
+      "issue_date": "2026-12-20",
+      "discovered_at": "2026-12-20T01:17:12.261557+00:00",
+      "verified_at": "2026-12-20T01:17:12.261557+00:00",
+      "visual": "grid",
+      "tags": [
+        "产品"
+      ],
+      "corrections": [],
+      "publication_precision": "date"
+    },
+    {
+      "id": "anthropic-model-hardware-standard-arm-20261216",
+      "category": "基础设施",
+      "title": "Anthropic 与 Arm 推进代理控制实体设备的标准",
+      "summary": "Anthropic 12 月 16 日介绍与 Arm、HHMI Janelia 推进的 Model Hardware Standard。该规范处于研究预览，可为代理控制不同设备设置安全限制；合作方正在探索芯片、机器人和云平台接入，开源仍是后续计划。",
+      "body": [
+        "Anthropic 于 12 月 16 日公布与 Arm 和 HHMI Janelia Research Campus 推进 Model Hardware Standard（MHS）的进展。该规范希望让 AI 代理通过统一接口连接传感器、机器人等实体设备，并为每台设备设定安全限制。",
+        "Anthropic 称，Universal Robots 已使用 MHS 让代理编程协作机器人，AWS 正为 Strands Agents 增加支持；Infineon 正推进芯片兼容，NXP 和 Oracle 仍处于探索阶段。MHS 目前是研究预览，Anthropic 表示正与合作方准备未来开源，尚未宣布正式开放时间。"
+      ],
+      "facts": [
+        "Anthropic 于 2026-12-16 介绍 MHS 与 Arm、HHMI Janelia 的合作进展。",
+        "公告称 MHS 仍处研究预览，可为不同设备设定安全限制。",
+        "Universal Robots 已开展使用；AWS 正添加 Strands Agents 支持，NXP 与 Oracle 仍在探索。"
+      ],
+      "context": "MHS 尚处研究预览；合作伙伴项目的实施阶段按 Anthropic 公告分别标注。开源属于未来准备事项。",
+      "status": "研究预览；开源计划尚未完成",
+      "published_at": "2026-12-16",
+      "sources": [
+        {
+          "publisher": "Anthropic",
+          "url": "https://www.anthropic.com/news/model-hardware-standard-arm",
+          "accessed_at": "2026-12-20T01:17:12.261557+00:00",
+          "published_at": "2026-12-16",
+          "title": "Anthropic 与 Arm 推进代理控制实体设备的标准"
+        }
+      ],
+      "graphic": {
+        "layout": "layers",
+        "theme": "violet",
+        "eyebrow": "Anthropic + Arm · MHS",
+        "title": "代理连接设备的三层进展",
+        "caption": "规范处研究预览；厂商列出的伙伴进展并非同一成熟阶段。",
+        "source_refs": [
+          0
+        ],
+        "items": [
+          {
+            "label": "统一接口",
+            "value": "Model Hardware Standard",
+            "detail": "让代理连接不同实体设备"
+          },
+          {
+            "label": "设备边界",
+            "value": "逐台设置安全限制",
+            "detail": "可涉及传感器、机器人和设备集群"
+          },
+          {
+            "label": "当前状态",
+            "value": "研究预览",
+            "detail": "合作方准备未来开源"
+          }
+        ]
+      },
+      "issue_date": "2026-12-20",
+      "discovered_at": "2026-12-20T01:17:12.261557+00:00",
+      "verified_at": "2026-12-20T01:17:12.261557+00:00",
+      "visual": "grid",
+      "tags": [
+        "基础设施"
+      ],
+      "corrections": [],
+      "publication_precision": "date"
+    },
+    {
+      "id": "meta-muse-image-video-2-20261216",
+      "category": "产品",
+      "title": "Meta 为 Muse 推出 Image 2 与 Video 2",
+      "summary": "Meta 于 12 月 16 日推出 Muse Image 2 和 Muse Video 2，支持图像编辑、最长 30 秒且带同步音频的单段视频生成，以及由单个请求组合多场景视频；功能进入 Meta 多款应用，开发者可通过 Model API 和 Muse Code 接入。",
+      "body": [
+        "Meta 于 12 月 16 日发布 Muse Image 2 和 Muse Video 2，并为 Muse、Meta AI 及部分旗下应用增加图像和视频创作功能。公司称，Video 2 可生成最长 30 秒、音画同步的片段，也可根据一次请求制作多场景长故事。",
+        "用户可提供参考图像或视频，要求延续角色与风格，并对指定画面关键帧提出修改。Meta 表示模型可通过 Meta Model API 和 Muse Code 供开发者使用；生成内容在 Muse 或 Meta AI 中带有 Content Seal 隐形标记，应用范围和功能仍以各地区上线情况为准。"
+      ],
+      "facts": [
+        "Meta 于 2026-12-16 发布 Muse Image 2 与 Muse Video 2。",
+        "Meta 称 Video 2 可生成最长 30 秒并带同步音频的单段片段，也能从一次请求组合多个场景。",
+        "开发者可通过 Meta Model API 和 Muse Code 使用这些模型；Meta AI/Muse 生成媒体带 Content Seal 标记。"
+      ],
+      "context": "功能与可用范围来自 Meta 公告；Content Seal 是 Meta 所述的隐形水印技术。",
+      "status": "产品功能发布；各应用上线范围以地区为准",
+      "published_at": "2026-12-16",
+      "sources": [
+        {
+          "publisher": "Meta Newsroom",
+          "url": "https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/",
+          "accessed_at": "2026-12-20T01:17:12.261557+00:00",
+          "published_at": "2026-12-16",
+          "title": "Meta 为 Muse 推出 Image 2 与 Video 2"
+        }
+      ],
+      "graphic": {
+        "layout": "specs",
+        "theme": "teal",
+        "eyebrow": "Meta · Muse Image 2 / Video 2",
+        "title": "图像编辑与多场景视频",
+        "caption": "视频时长和接入方式据 Meta 发布说明。",
+        "source_refs": [
+          0
+        ],
+        "items": [
+          {
+            "label": "Video 2 单段片长",
+            "value": "最长 30 秒",
+            "detail": "音频与画面同步生成"
+          },
+          {
+            "label": "长故事",
+            "value": "多场景组合",
+            "detail": "可由单个请求生成并拼接片段"
+          },
+          {
+            "label": "开发者接入",
+            "value": "Model API / Muse Code",
+            "detail": "用于既有创作工作流"
+          },
+          {
+            "label": "图像模型",
+            "value": "Muse Image 2",
+            "detail": "生成与编辑图像"
+          }
+        ]
+      },
+      "issue_date": "2026-12-20",
+      "discovered_at": "2026-12-20T01:17:12.261557+00:00",
+      "verified_at": "2026-12-20T01:17:12.261557+00:00",
+      "visual": "grid",
+      "tags": [
+        "产品"
+      ],
+      "corrections": [],
+      "publication_precision": "date"
+    },
+    {
+      "id": "anthropic-claude-conjectures-catalog-20261217",
+      "category": "研究",
+      "title": "Anthropic 开放 Claude Conjectures 生物学候选目录",
+      "summary": "Anthropic 12 月 17 日公开 Claude Conjectures，汇集代理从公开基因组和蛋白质数据中找出的数百项候选发现，并向研究团队开放验证资助。目录中的线索尚待实验检验；公司于 18 日更新资助说明为每个获批项目 12 万美元现金及 10 万美元 Claude 额度。",
+      "body": [
+        "Anthropic 于 12 月 17 日公布 Claude Conjectures，收录其研究团队用 Claude 代理分析公开基因组与蛋白质数据后筛出的数百项候选发现，并开放目录供研究人员检查证据。内容涉及遗传密码、基因和 RNA 等线索，发布时仍是待验证的研究假设。",
+        "公司邀请实验室申报后续研究。Anthropic 于 12 月 18 日更新资助说明：每个获批项目可获 12 万美元现金，另有 10 万美元 Claude 使用额度；研究者需自行设计并开展实验。资助与模型额度由厂商提供，候选假设是否成立仍须由实验结果判断。"
+      ],
+      "facts": [
+        "Anthropic 于 2026-12-17 发布数百项候选发现的公开目录。",
+        "Anthropic 2026-12-18 更新说明：每个获批项目有 120,000 美元现金资助及 100,000 美元 Claude 额度。",
+        "公司要求获资助团队在六个月内公开进展，包括可能的阴性结果；假设需要实验验证。"
+      ],
+      "context": "这些条目是候选假设而非已证实发现；资金和模型额度来自 Anthropic 的项目说明。",
+      "status": "候选目录开放；实验验证尚待进行",
+      "published_at": "2026-12-17",
+      "sources": [
+        {
+          "publisher": "Anthropic",
+          "url": "https://www.anthropic.com/conjectures",
+          "accessed_at": "2026-12-20T01:17:12.261557+00:00",
+          "published_at": "2026-12-17",
+          "title": "Anthropic 开放 Claude Conjectures 生物学候选目录"
+        }
+      ],
+      "graphic": {
+        "layout": "flow",
+        "theme": "amber",
+        "eyebrow": "Anthropic · Claude Conjectures",
+        "title": "从数据线索到实验验证",
+        "caption": "目录列出候选假设；资助金额按 12 月 18 日更新说明。",
+        "source_refs": [
+          0
+        ],
+        "items": [
+          {
+            "label": "公开数据",
+            "value": "基因组 / 蛋白质",
+            "detail": "代理团队分析公开资料"
+          },
+          {
+            "label": "目录",
+            "value": "数百项候选",
+            "detail": "提供线索与证据供研究者查看"
+          },
+          {
+            "label": "资助项目",
+            "value": "$120k + $100k 额度",
+            "detail": "每个获批项目；尚须实验验证"
+          }
+        ]
+      },
+      "issue_date": "2026-12-20",
+      "discovered_at": "2026-12-20T01:17:12.261557+00:00",
+      "verified_at": "2026-12-20T01:17:12.261557+00:00",
+      "visual": "grid",
+      "tags": [
+        "研究"
+      ],
+      "corrections": [],
+      "publication_precision": "date"
+    },
+    {
+      "id": "mistral-5-nano-flash-preview-20261217",
+      "category": "模型",
+      "title": "Mistral 发布 5 Nano 与 5 Flash 开放权重预览版",
+      "summary": "Mistral 于 12 月 17 日发布 Mistral 5 Nano 和 Flash 预览版，两款 MoE 模型与 NVIDIA 共同预训练，总参数分别为 95B 和 422B、每 token 激活约 6.7B 和 24.1B；开放权重及托管 API 可用，采用 Mistral 专有开放权重许可。",
+      "body": [
+        "Mistral 于 12 月 17 日发布 Mistral 5 Nano 和 Mistral 5 Flash 预览版。公司称，两款模型与 NVIDIA 通过 Nemotron Coalition 共同预训练，再由 Mistral 后训练；Nano 总参数 95B、每 token 激活约 6.7B，Flash 总参数 422B、激活约 24.1B。",
+        "两款权重已开放下载，也能通过 Mistral API 使用，均支持文字和图像输入及 100 万 token 上下文。预览 API 的输入价格分别为 Nano 每百万 token 0.105 美元、Flash 0.21 美元，输出分别为 0.30 美元和 0.60 美元；开放权重使用 Mistral Ecosystem Open Weight 许可，并非不受限制的 MIT 许可。"
+      ],
+      "facts": [
+        "Mistral 5 Nano 为 95B 总参数、6.7B 活跃参数；Flash 为 422B 总参数、24.1B 活跃参数。",
+        "两款模型于 2026-12-17 进入预览，Mistral 称其与 NVIDIA 共同预训练。",
+        "两款模型支持 1M token 上下文；权重采用 Mistral Ecosystem Open Weight 许可，API 可用。",
+        "预览 API 每百万输入 token 价格：Nano 0.105 美元，Flash 0.21 美元；输出价格分别为 0.30 和 0.60 美元。"
+      ],
+      "context": "参数与价格为 Mistral 发布资料所列；两款模型处预览阶段，许可为 Mistral 的修改版开放权重条款。",
+      "status": "开放权重预览版已发布",
+      "published_at": "2026-12-17",
+      "sources": [
+        {
+          "publisher": "Mistral",
+          "url": "https://mistral.ai/news/mistral-5/",
+          "accessed_at": "2026-12-20T01:17:12.261557+00:00",
+          "published_at": "2026-12-17",
+          "title": "Mistral 发布 5 Nano 与 5 Flash 开放权重预览版"
+        },
+        {
+          "publisher": "Mistral Documentation",
+          "url": "https://docs.mistral.ai/resources/release-notes/2026-12-17-mistral-5-nano-and-flash-public-preview",
+          "accessed_at": "2026-12-20T01:17:12.261557+00:00",
+          "published_at": "2026-12-17",
+          "title": "Mistral 发布 5 Nano 与 5 Flash 开放权重预览版"
+        }
+      ],
+      "graphic": {
+        "layout": "specs",
+        "theme": "blue",
+        "eyebrow": "Mistral 5 · 预览版",
+        "title": "Nano 与 Flash 的参数和价格",
+        "caption": "公开权重采用 Mistral Ecosystem Open Weight 许可；数据据官方发布页。",
+        "source_refs": [
+          0,
+          1
+        ],
+        "items": [
+          {
+            "label": "Nano",
+            "value": "95B / 6.7B 活跃",
+            "detail": "输入 $0.105、输出 $0.30 / 百万 token"
+          },
+          {
+            "label": "Flash",
+            "value": "422B / 24.1B 活跃",
+            "detail": "输入 $0.21、输出 $0.60 / 百万 token"
+          },
+          {
+            "label": "上下文",
+            "value": "1M token",
+            "detail": "两款模型均支持；当前为预览版"
+          }
+        ]
+      },
+      "issue_date": "2026-12-20",
+      "discovered_at": "2026-12-20T01:17:12.261557+00:00",
+      "verified_at": "2026-12-20T01:17:12.261557+00:00",
+      "visual": "grid",
+      "tags": [
+        "模型"
+      ],
+      "corrections": [],
+      "publication_precision": "date"
+    },
+    {
+      "id": "google-gemini-helium-20261218",
+      "category": "模型",
+      "title": "Google 推出 Gemini Helium 高吞吐模型",
+      "summary": "Google 于 12 月 18 日推出 Gemini Helium，并称其相较 Hydrogen 在默认思考设置下使用少逾 40% 输出 token；Google 内部测试估计中档思考的实时代码成本降低 20% 至 30%。模型已进入 API、AI Studio、Gemini 应用等服务，支持 100 万 token 上下文。",
+      "body": [
+        "Google 于 12 月 18 日推出 Gemini Helium，定位为面向高频工作流、编程和多步骤任务的模型。公司称，Helium 在默认思考设置下达到与 Hydrogen 相同的最高智能分数，同时少用逾 40% 输出 token；其内部实时代码测试估计，中档思考成本降低 20% 至 30%。",
+        "Google 表示 Helium 已进入 Gemini API、AI Studio、Gemini 应用及部分企业产品，提供 100 万 token 上下文；API 标价为每百万输入 token 1.50 美元、输出 7.50 美元。以上性能和成本比较由 Google 披露，外部独立验证及实际账单会随任务与设置变化。"
+      ],
+      "facts": [
+        "Google 于 2026-12-18 发布 Gemini Helium。",
+        "Google 称默认思考设置下输出 token 使用量较 Gemini Hydrogen 少逾 40%。",
+        "Google 内部实时代码测试称中档思考成本下降 20% 至 30%；模型提供 1M token 上下文。",
+        "API 标价为每百万输入 token 1.50 美元、输出 token 7.50 美元。"
+      ],
+      "context": "模型表现与内部代码测试来自 Google；定价和接入渠道按发布时公告记录。",
+      "status": "已推出；厂商测试数据",
+      "published_at": "2026-12-18",
+      "sources": [
+        {
+          "publisher": "Google Blog",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+          "accessed_at": "2026-12-20T01:17:12.261557+00:00",
+          "published_at": "2026-12-18",
+          "title": "Google 推出 Gemini Helium 高吞吐模型"
+        }
+      ],
+      "graphic": {
+        "layout": "specs",
+        "theme": "teal",
+        "eyebrow": "Google DeepMind · 12 月 18 日",
+        "title": "Gemini Helium 的效率与接入",
+        "caption": "性能及成本对比来自 Google 自述测试；API 价格为公告标价。",
+        "source_refs": [
+          0
+        ],
+        "items": [
+          {
+            "label": "输出 token",
+            "value": "少逾 40%",
+            "detail": "相较 Hydrogen；默认思考设置"
+          },
+          {
+            "label": "代码成本",
+            "value": "低 20–30%",
+            "detail": "Google 内部实时代码测试，中档思考"
+          },
+          {
+            "label": "上下文",
+            "value": "1M token",
+            "detail": "API 输入 $1.50、输出 $7.50 / 百万 token"
+          }
+        ]
+      },
+      "issue_date": "2026-12-20",
+      "discovered_at": "2026-12-20T01:17:12.261557+00:00",
+      "verified_at": "2026-12-20T01:17:12.261557+00:00",
+      "visual": "grid",
+      "tags": [
+        "模型"
+      ],
+      "corrections": [],
+      "publication_precision": "date"
+    },
+    {
+      "id": "openai-gpt-live-1-2-video-20261218",
+      "category": "产品",
+      "title": "OpenAI 为 GPT-Live-1.2 加入实时视频双工交互",
+      "summary": "OpenAI 于 12 月 18 日发布 GPT-Live-1.2，支持模型在语音对话中同时听、说和处理实时视频或手机屏幕共享；相关功能面向 ChatGPT iOS、Android 的付费方案推出，并开放 API 能力，官方提醒模型仍可能漏看快速动作或小字。",
+      "body": [
+        "OpenAI 于 12 月 18 日发布 GPT-Live-1.2，扩展既有全双工语音架构，让模型能在对话中同时听取语音、回应并处理摄像头画面或手机屏幕共享。公司列举的用途包括逐步指导操作、解读路牌文字和协助排查设备问题。",
+        "OpenAI 表示，实时视频和屏幕共享已向 ChatGPT iOS、Android 上的 Plus、Pro、Business、Enterprise 用户开放，开发者也可通过 API 构建音视频代理。公司同时提醒，模型可能漏掉快速动作、误读小字，或错误判断操作步骤是否完成。"
+      ],
+      "facts": [
+        "OpenAI 于 2026-12-18 发布 GPT-Live-1.2，模型可同时处理语音与实时视频。",
+        "实时视频与手机屏幕共享在 ChatGPT iOS、Android 向 Plus、Pro、Business、Enterprise 用户开放。",
+        "开发者可通过 OpenAI API 使用模型；OpenAI 列出的局限包括快速动作和小字识别错误。"
+      ],
+      "context": "产品能力与上线范围据 OpenAI 公告；实时视频和屏幕共享的账号计划限制按发布时说明。",
+      "status": "产品功能上线；模型仍有视觉识别局限",
+      "published_at": "2026-12-18",
+      "sources": [
+        {
+          "publisher": "OpenAI",
+          "url": "https://openai.com/index/introducing-gpt-live-1-2/",
+          "accessed_at": "2026-12-20T01:17:12.261557+00:00",
+          "published_at": "2026-12-18",
+          "title": "OpenAI 为 GPT-Live-1.2 加入实时视频双工交互"
+        }
+      ],
+      "graphic": {
+        "layout": "flow",
+        "theme": "blue",
+        "eyebrow": "OpenAI · GPT-Live-1.2",
+        "title": "实时语音、视频与屏幕共享",
+        "caption": "功能范围和已知识别局限据 OpenAI 产品公告。",
+        "source_refs": [
+          0
+        ],
+        "items": [
+          {
+            "label": "输入",
+            "value": "语音 + 摄像头",
+            "detail": "用户主动开启实时视频"
+          },
+          {
+            "label": "并行交互",
+            "value": "听 / 说 / 看",
+            "detail": "可边对话边分享手机屏幕"
+          },
+          {
+            "label": "接入",
+            "value": "移动端 + API",
+            "detail": "付费方案上线；快速动作可能漏看"
+          }
+        ]
+      },
+      "issue_date": "2026-12-20",
+      "discovered_at": "2026-12-20T01:17:12.261557+00:00",
+      "verified_at": "2026-12-20T01:17:12.261557+00:00",
+      "visual": "grid",
+      "tags": [
+        "产品"
+      ],
+      "corrections": [],
+      "publication_precision": "date"
+    },
+    {
+      "id": "openai-agent-research-oversight-20261218",
+      "category": "研究",
+      "title": "OpenAI 调查研究人员对代理决策的理解程度",
+      "summary": "OpenAI 12 月 18 日公布内部研究，称 Codex 研究设计决策从 4 月至 11 月增加 16 倍，同期相关流量增加 8 倍；94 名研究人员回答 540 道理解题，对其最重视的代理决策答对率为 51%，数据来自公司内部样本。",
+      "body": [
+        "OpenAI 于 12 月 18 日发布一项关于代理参与 AI 研究的内部调查。公司分析 15 万个内部上下文窗口后称，Codex 作出的研究设计决策从 4 月到 11 月增加 16 倍，相关流量同期增加 8 倍；研究人员也会把部分实验设计和方法选择交由代理处理。",
+        "另有 94 名 OpenAI 研究人员回答 540 道关于近期 Codex 会话的理解题。在他们认为最重要的决策中，答对代理实际所作选择的比例为 51%，随机作答基线为 33%；整体答题者有 43% 曾表示不确定。该研究来自 OpenAI 内部样本，不能代表其他组织的监督效果。"
+      ],
+      "facts": [
+        "OpenAI 称 Codex 研究设计决策从 2026 年 4 月至 11 月增加 16 倍，相关流量增加 8 倍。",
+        "94 名研究人员回答 540 道关于其近期 Codex 会话的理解题。",
+        "在受访者评为最重要的决策中，正确识别率为 51%；随机基线为 33%。"
+      ],
+      "context": "样本来自 OpenAI 内部，题目回顾近期代理会话；公司称结果是监督与理解的一项有限观察。",
+      "status": "公司内部研究发布",
+      "published_at": "2026-12-18",
+      "sources": [
+        {
+          "publisher": "OpenAI",
+          "url": "https://openai.com/index/human-oversight-of-ai-research/",
+          "accessed_at": "2026-12-20T01:17:12.261557+00:00",
+          "published_at": "2026-12-18",
+          "title": "OpenAI 调查研究人员对代理决策的理解程度"
+        }
+      ],
+      "graphic": {
+        "layout": "specs",
+        "theme": "violet",
+        "eyebrow": "OpenAI · 内部研究",
+        "title": "代理决策增长与理解问卷",
+        "caption": "数据来自 OpenAI 内部分析及研究人员问卷，不代表行业总体。",
+        "source_refs": [
+          0
+        ],
+        "items": [
+          {
+            "label": "研究设计决策",
+            "value": "增加 16 倍",
+            "detail": "4 月至 11 月；同期流量增加 8 倍"
+          },
+          {
+            "label": "理解题样本",
+            "value": "94 人 / 540 题",
+            "detail": "OpenAI 研究人员近期会话"
+          },
+          {
+            "label": "最重要决策",
+            "value": "51% 答对",
+            "detail": "随机作答基线为 33%"
+          }
+        ]
+      },
+      "issue_date": "2026-12-20",
+      "discovered_at": "2026-12-20T01:17:12.261557+00:00",
+      "verified_at": "2026-12-20T01:17:12.261557+00:00",
+      "visual": "grid",
+      "tags": [
+        "研究"
+      ],
+      "corrections": [],
+      "publication_precision": "date"
     }
   ],
   "issues": [
@@ -21726,7 +22510,37 @@
       "updated_at": "2026-12-11T01:03:56.787054+00:00",
       "kind": "每日精选",
       "metric_snapshot": "data/issues/2026-12-11.json"
+    },
+    {
+      "date": "2026-12-20",
+      "title": "开放模型、多模态产品与代理研究更新",
+      "dek": "本期整理 12 月 11 日 09:00 以来可核实的 AI 与科技进展，覆盖开放模型、多模态产品、代理研究和安全评估；厂商测试及尚在预览阶段的功能均按原始口径标注。",
+      "coverage": "2026-12-11 09:00 至 2026-12-20 09:00（Asia/Singapore）；按原始来源日期核实，日期型消息不推定具体时刻",
+      "lead_ids": [
+        "mistral-5-nano-flash-preview-20261217",
+        "google-gemini-helium-20261218",
+        "anthropic-claude-conjectures-catalog-20261217"
+      ],
+      "event_ids": [
+        "aleph-alpha-bienenelfe-mini-release-20261212",
+        "anthropic-scaling-agents-report-20261215",
+        "openai-dynamic-weird-machine-nginx-20261215",
+        "anthropic-economic-index-december-20261215",
+        "meta-muse-india-availability-20261215",
+        "anthropic-model-hardware-standard-arm-20261216",
+        "meta-muse-image-video-2-20261216",
+        "anthropic-claude-conjectures-catalog-20261217",
+        "mistral-5-nano-flash-preview-20261217",
+        "google-gemini-helium-20261218",
+        "openai-gpt-live-1-2-video-20261218",
+        "openai-agent-research-oversight-20261218"
+      ],
+      "number": "040",
+      "published_at": "2026-12-20T01:17:12.261557+00:00",
+      "updated_at": "2026-12-20T01:17:12.261557+00:00",
+      "kind": "每日精选",
+      "metric_snapshot": "data/issues/2026-12-20.json"
     }
   ],
-  "updated_at": "2026-12-11T01:03:56.787054+00:00"
+  "updated_at": "2026-12-20T01:17:12.261557+00:00"
 }
