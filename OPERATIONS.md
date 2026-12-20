@@ -118,10 +118,10 @@ python3 scripts/public_check.py --dist
 
 在采集前先读取本文件及 `config/site.json`，检查 `git status --short` 和当前分支。只要出现未确认的 tracked 修改、分支不符或不能快进，就保留现场并停在检查步骤；不要 reset、stash、清理候选或继续写入同一文件。`collect.py` 默认将每次完整采集写到唯一的、被忽略的 `work/daily/<新加坡日期>/metrics-candidate-<运行标记>.json`，不会改 `data/snapshot.json` 或 `data/observations/`。命令输出会给出准确候选路径；审核及导入时把这个路径作为 `--snapshot-candidate` 传给 `publish_issue.py`。候选采集未完成时不生成文件，重新运行会产生新的候选。发布工具持有本地互斥锁、在写入前检查来源文件是否被外部改动，并用事务恢复文件保留发刊中断所需的那份指标候选。重复运行同一日期不会换期号、RSS GUID、首次发布时间、已发布事件集合或冻结快照。
 
-如果窗口内少于 3 条合格新闻，按原编辑门槛正常停刊，不创建 issue。只有当新闻搜集和必需数据采集本身成功、失败不是由网络或数据源错误造成时，才记录 `no_publish`；采集失败仍是任务失败。先写当前日期的 `no_publish` 状态，再运行构建、`verify.py` 与公开信息检查。这样验证器可确认这是当日正常停刊，并只豁免旧一期 OpenRouter `source_as_of` 的日期新鲜度下界；来源署名、未来日期、观察时间、24 小时窗口、排名、来源采集状态，以及当前 OpenRouter 数据与最新一期冻结数据的一致性仍照常验证。真实新期仍由 `publish_issue.py` 严格拒绝过期源桶。验收失败时不得推送停刊状态，也不得把技术或上游数据失败记作正常停刊。示例：
+如果窗口内少于 3 条合格新闻，按原编辑门槛正常停刊，不创建 issue。只有当新闻搜集和必需数据采集本身成功、失败不是由网络或数据源错误造成时，才记录 `no_publish`；采集失败仍是任务失败。必须把 `collect.py` 本轮输出的准确 `--snapshot-candidate` 路径传给状态脚本。脚本会验证候选完整、所有必需来源均为 HTTP 200、采集与来源观察时间属于当日，并记录候选摘要和来源结果；旧正式快照或没有候选都不能生成正常停刊状态。先写当前日期的 `no_publish` 状态，再运行构建、`verify.py` 与公开信息检查。这样验证器可确认这是当日正常停刊，并只豁免旧一期 OpenRouter `source_as_of` 的日期新鲜度下界；来源署名、未来日期、观察时间、24 小时窗口、排名、来源采集状态，以及当前 OpenRouter 数据与最新一期冻结数据的一致性仍照常验证。真实新期仍由 `publish_issue.py` 严格拒绝过期源桶。验收失败时不得推送停刊状态，也不得把技术或上游数据失败记作正常停刊。示例：
 
 ```sh
-python3 scripts/daily_status.py --date YYYY-MM-DD --outcome no_publish --eligible-event-count 2 --reason "窗口内仅核实到两条合格新闻"
+python3 scripts/daily_status.py --date YYYY-MM-DD --outcome no_publish --eligible-event-count 2 --reason "窗口内仅核实到两条合格新闻" --snapshot-candidate <collect.py 输出的本轮候选路径>
 ```
 
 发刊时，先运行 `build.py`、`verify.py`、`public_check.py` 和 `public_check.py --dist`，然后从 `build-manifest.json` 读取批次号并记录已发布结果：

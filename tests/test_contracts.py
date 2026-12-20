@@ -57,6 +57,15 @@ def trending_fixture():
             'evidence_url':'https://github.com/test-owner/project-1/blob/main/README.md',
             'use_case':'整理团队中的代码知识。','best_fit':'想在开发流程里复用受版本控制文档的团队。'}]}
 
+def collection_candidate(repo,now=NOW):
+    snapshot=json.loads((ROOT/'data/snapshot.json').read_text())
+    snapshot['collected_at']=now
+    for source in snapshot['sources']:source['observed_at']=now
+    path=Path(repo)/'work'/'daily'/TEST_DATE/'metrics-candidate-fixture.json'
+    path.parent.mkdir(parents=True,exist_ok=True)
+    path.write_text(json.dumps(snapshot,ensure_ascii=False))
+    return path
+
 def daily_format_draft():
     result=draft(5)
     result['issue']['presentation']={'schema_version':1,
@@ -473,7 +482,8 @@ class UsageFreshnessTests(unittest.TestCase):
             self.assertNotEqual(code,0,output)
             self.assertIn('OpenRouter daily usage is stale',output)
 
-            record=daily_status.write_record(repo,TEST_DATE,'no_publish',2,'仅核实到两条合格新闻',now=fixed.isoformat())
+            candidate=collection_candidate(repo,fixed.isoformat())
+            record=daily_status.write_record(repo,TEST_DATE,'no_publish',2,'仅核实到两条合格新闻',now=fixed.isoformat(),snapshot_candidate=candidate)
             self.assertEqual(record['last_issue_date'],last_issue_date)
             build=subprocess.run([sys.executable,str(repo/'scripts/build.py')],cwd=repo,capture_output=True,text=True)
             self.assertEqual(build.returncode,0,build.stdout+build.stderr)
@@ -500,7 +510,8 @@ class UsageFreshnessTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             repo=Path(temp)/'repo'
             shutil.copytree(ROOT,repo,ignore=shutil.ignore_patterns('.git','dist','output','__pycache__','work','build-manifest.json'))
-            daily_status.write_record(repo,TEST_DATE,'no_publish',2,'仅核实到两条合格新闻',now=fixed.isoformat())
+            candidate=collection_candidate(repo,fixed.isoformat())
+            daily_status.write_record(repo,TEST_DATE,'no_publish',2,'仅核实到两条合格新闻',now=fixed.isoformat(),snapshot_candidate=candidate)
             usage_path=repo/'data/usage.json';usage=json.loads(usage_path.read_text());usage['scope']='mismatched snapshot'
             usage_path.write_text(json.dumps(usage,ensure_ascii=False))
             build=subprocess.run([sys.executable,str(repo/'scripts/build.py')],cwd=repo,capture_output=True,text=True)
@@ -512,7 +523,8 @@ class UsageFreshnessTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             repo=Path(temp)/'repo'
             shutil.copytree(ROOT,repo,ignore=shutil.ignore_patterns('.git','dist','output','__pycache__','work','build-manifest.json'))
-            daily_status.write_record(repo,TEST_DATE,'no_publish',2,'仅核实到两条合格新闻',now=fixed.isoformat())
+            candidate=collection_candidate(repo,fixed.isoformat())
+            daily_status.write_record(repo,TEST_DATE,'no_publish',2,'仅核实到两条合格新闻',now=fixed.isoformat(),snapshot_candidate=candidate)
             snapshot_path=repo/'data/snapshot.json';snapshot=json.loads(snapshot_path.read_text())
             snapshot['sources'][0]['http_status']=503
             snapshot_path.write_text(json.dumps(snapshot,ensure_ascii=False))
@@ -525,7 +537,8 @@ class UsageFreshnessTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             repo=Path(temp)/'repo'
             shutil.copytree(ROOT,repo,ignore=shutil.ignore_patterns('.git','dist','output','__pycache__','work','build-manifest.json'))
-            status=daily_status.write_record(repo,TEST_DATE,'no_publish',2,'仅核实到两条合格新闻',now=fixed.isoformat())
+            candidate=collection_candidate(repo,fixed.isoformat())
+            status=daily_status.write_record(repo,TEST_DATE,'no_publish',2,'仅核实到两条合格新闻',now=fixed.isoformat(),snapshot_candidate=candidate)
             status['eligible_event_count']=3
             (repo/'data/daily-status'/f'{TEST_DATE}.json').write_text(json.dumps(status,ensure_ascii=False))
             build=subprocess.run([sys.executable,str(repo/'scripts/build.py')],cwd=repo,capture_output=True,text=True)
@@ -672,7 +685,8 @@ class DailyStatusTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             repo=Path(temp)/'repo';shutil.copytree(ROOT,repo,ignore=shutil.ignore_patterns('.git','dist','output','__pycache__','work','build-manifest.json'))
             last=max(i['date'] for i in baseline()['issues'])
-            record=daily_status.write_record(repo,TEST_DATE,'no_publish',2,'Only two window-valid stories',now=NOW)
+            candidate=collection_candidate(repo)
+            record=daily_status.write_record(repo,TEST_DATE,'no_publish',2,'Only two window-valid stories',now=NOW,snapshot_candidate=candidate)
             self.assertEqual(record['last_issue_date'],last)
             with patch.object(check_live,'inspect',return_value={'latest_issue_date':last,'commit_sha':'target'}) as inspect:
                 result=check_daily.inspect(repo,'https://example.com',TEST_DATE,'target')
@@ -684,6 +698,19 @@ class DailyStatusTests(unittest.TestCase):
             (repo/'data/daily-status'/f'{TEST_DATE}.json').unlink()
             with self.assertRaisesRegex(ValueError,'missing daily run status'):
                 check_daily.inspect(repo,'https://example.com',TEST_DATE,'target')
+
+    def test_failed_collection_cannot_be_recorded_as_normal_no_publish(self):
+        with tempfile.TemporaryDirectory() as temp:
+            repo=Path(temp)/'repo';shutil.copytree(ROOT,repo,ignore=shutil.ignore_patterns('.git','dist','output','__pycache__','work','build-manifest.json'))
+            last_good=(repo/'data/snapshot.json').read_bytes()
+            failed=[(key,{'source_url':url,'observed_at':NOW,'error_type':'NetworkFailure'},None)
+                    for key,url in collect.ENDPOINTS.items()]
+            with patch.object(collect,'fetch',side_effect=lambda pair:next(item for item in failed if item[0]==pair[0])):
+                with self.assertRaisesRegex(SystemExit,'previous snapshot retained'):
+                    collect.main([],root=repo)
+            self.assertEqual(last_good,(repo/'data/snapshot.json').read_bytes())
+            with self.assertRaisesRegex(ValueError,'successful current metrics candidate'):
+                daily_status.write_record(repo,TEST_DATE,'no_publish',2,'Only two window-valid stories',now=NOW)
 
     def test_published_status_requires_current_issue_and_strict_commit(self):
         with tempfile.TemporaryDirectory() as temp:

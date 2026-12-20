@@ -43,6 +43,7 @@ def validate_record(root,expected_date):
             raise ValueError('Normal no-publish status conflicts with repository issue history')
         if not isinstance(record.get('reason'),str) or not record['reason'].strip():
             raise ValueError('Normal no-publish status is missing its reason')
+        daily_status.validate_collection_evidence(record.get('collection'),expected_date,record.get('recorded_at'))
         return record
     raise ValueError('Daily run status does not report a recognized completed outcome')
 
