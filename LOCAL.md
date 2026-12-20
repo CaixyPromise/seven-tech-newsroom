@@ -41,6 +41,7 @@ python3 scripts/build.py --base-url http://127.0.0.1:4173
 - `src/`：本站样式和交互；插图由构建脚本根据新闻事实生成 SVG。
 - `scripts/build.py`：生成网页、README、归档、RSS 和 Atom。
 - `scripts/collect.py`：有限重试采集公开元数据，默认写入被忽略的唯一候选文件；不生成或核实新闻，也不触碰正式 snapshot。
+- `scripts/github_trending.py`：无凭证读取 GitHub Trending 官方 HTML，只生成被忽略的当日 Top 5 候选；页面失败/结构异常时提供跳过原因，不影响新闻流程。
 - `build-manifest.json`：内容批次、基础地址与构建清单。
 - `REVIEW.md`：本轮验证与已知边界。
 

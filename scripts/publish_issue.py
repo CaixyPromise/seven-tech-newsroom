@@ -48,7 +48,68 @@ def validate_draft(draft):
         if e.get('published_at'):dt.date.fromisoformat(e['published_at'][:10])
         else:require('待确认' in e['status'],'Unknown date must be labelled')
     require(1<=len(issue['lead_ids'])<=3 and set(issue['lead_ids'])<=ids,'Lead IDs must belong to this issue')
+    if 'presentation' in issue:validate_presentation(issue['presentation'],[e['id'] for e in events],date)
     return date
+
+def validate_presentation(presentation,event_ids,issue_date):
+    require(isinstance(presentation,dict) and presentation.get('schema_version')==1,'Invalid daily presentation schema')
+    deep=presentation.get('deep_dive')
+    require(isinstance(deep,dict),'Daily presentation needs one deep-dive record')
+    deep_id=deep.get('event_id')
+    require(isinstance(deep_id,str) and deep_id in event_ids,'Deep-dive event is outside this issue')
+    for key,label in [('what_changed','what changed'),('who_can_use','who can use it'),('unverified','what remains unverified')]:
+        safe_text(deep.get(key),f'deep-dive {label}',700)
+    briefs=presentation.get('brief_event_ids')
+    require(isinstance(briefs,list) and 2<=len(briefs)<=6,'Daily presentation should target 4–6 briefs; 2 are allowed at the existing issue floor')
+    require(all(isinstance(key,str) for key in briefs),'Daily presentation brief IDs must be strings')
+    require(len(set(briefs))==len(briefs) and deep_id not in briefs,'Daily presentation event IDs must be unique')
+    require([deep_id,*briefs]==event_ids,'Daily presentation must account for every issue event in display order')
+    trending=presentation.get('github_trending')
+    if trending is None:return presentation
+    require(isinstance(trending,dict) and trending.get('schema_version')==1,'Invalid GitHub Trending snapshot schema')
+    require(trending.get('source_url')=='https://github.com/trending?since=daily','GitHub Trending source must be its official daily HTML page')
+    try:observed=dt.datetime.fromisoformat(trending['collected_at'].replace('Z','+00:00'))
+    except (KeyError,ValueError,TypeError) as exc:raise ValueError('GitHub Trending collection time is invalid') from exc
+    require(observed.tzinfo is not None,'GitHub Trending collection time needs a timezone')
+    require(observed.astimezone(dt.timezone(dt.timedelta(hours=8))).date().isoformat()==issue_date,
+            'GitHub Trending snapshot is from a different UTC+8 issue date')
+    if trending.get('status')=='skipped':
+        safe_text(trending.get('reason'),'GitHub Trending skip reason',240)
+        require(trending.get('entries',[])==[] and trending.get('featured',[])==[],
+                'Skipped GitHub Trending must not carry stale ranking entries')
+        return presentation
+    require(trending.get('status')=='available','GitHub Trending status must be available or skipped')
+    require(trending.get('stats_scope')=='GitHub page label: stars today','GitHub Trending stats scope must preserve the source label')
+    entries=trending.get('entries')
+    require(isinstance(entries,list) and len(entries)==5,'GitHub Trending snapshot needs the original Top 5 rows')
+    repositories=[]
+    for rank,row in enumerate(entries,1):
+        require(isinstance(row,dict) and row.get('rank')==rank,'GitHub Trending rows must keep official Top 5 order')
+        repository=safe_text(row.get('repository'),'GitHub repository',120)
+        require(re.fullmatch(r'[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+',repository) is not None,'Invalid GitHub repository name')
+        require(row.get('url')=='https://github.com/'+repository,'GitHub Trending repository URL mismatch')
+        require(repository not in repositories,'Duplicate GitHub Trending repository');repositories.append(repository)
+        for field in ['stars_today','total_stars','forks']:
+            value=row.get(field)
+            require(isinstance(value,int) and not isinstance(value,bool) and value>=0,f'Invalid GitHub Trending {field}')
+        label=safe_text(row.get('stats_label'),'GitHub stars today source label',80)
+        require(label==f'{row["stars_today"]:,} stars today','GitHub stars today label/value mismatch')
+        require(isinstance(row.get('description'),str) and len(row['description'])<=1000,'Invalid GitHub project description')
+        require(row.get('language') is None or isinstance(row.get('language'),str),'Invalid GitHub project language')
+    featured=trending.get('featured')
+    require(isinstance(featured,list) and 1<=len(featured)<=2,'Choose one or two suitable GitHub projects')
+    seen=set()
+    for item in featured:
+        require(isinstance(item,dict),'Invalid featured GitHub project explanation')
+        repository=safe_text(item.get('repository'),'featured GitHub repository',120)
+        require(repository in repositories and repository not in seen,'Featured GitHub project must be unique and in the Top 5');seen.add(repository)
+        evidence=urlparse(safe_text(item.get('evidence_url'),'GitHub project source URL',500))
+        require(evidence.scheme=='https' and evidence.hostname=='github.com' and
+                (evidence.path==f'/{repository}' or evidence.path.startswith(f'/{repository}/')),
+                'Featured GitHub explanation needs an original repository source')
+        safe_text(item.get('use_case'),'GitHub project use case',500)
+        safe_text(item.get('best_fit'),'GitHub project fit',500)
+    return presentation
 def merge(content,draft,now):
     date=validate_draft(draft);out=copy.deepcopy(content)
     old_issue=next((i for i in out['issues'] if i['date']==date),None)
@@ -82,6 +143,12 @@ def merge(content,draft,now):
     issue['published_at']=old_issue['published_at'] if old_issue else now
     issue['updated_at']=now;issue['kind']=old_issue.get('kind','每日精选') if old_issue else '每日精选'
     issue['metric_snapshot']=old_issue.get('metric_snapshot') if old_issue else f'data/issues/{date}.json'
+    if old_issue:
+        prior_presentation=old_issue.get('presentation')
+        proposed_presentation=issue.get('presentation')
+        require(proposed_presentation is None or proposed_presentation==prior_presentation,
+                'Same-day reimport cannot replace the published daily presentation snapshot')
+        if prior_presentation is not None:issue['presentation']=copy.deepcopy(prior_presentation)
     out['events']=list(old_events.values());out['issues']=[i for i in out['issues'] if i['date']!=date]+[issue]
     if old_issue:
         same_issue={k:v for k,v in issue.items() if k!='updated_at'}=={k:v for k,v in old_issue.items() if k!='updated_at'}

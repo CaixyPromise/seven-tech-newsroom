@@ -160,6 +160,7 @@ class Publisher:
 
     def home(self,issue=None):
         issue=issue or self.latest
+        if issue.get('presentation'):return self.daily_home(issue)
         lead=[self.events[k] for k in issue['lead_ids']];e=lead[0]
         featured=f'''<div class="lead-grid"><article class="hero-story"><div class="hero-copy"><span class="pill">本期头条 · {E(e['category'])}</span>
         <h2>{self.link(self.event_url(e),E(e['title']))}</h2><p class="hero-summary">{E(e['summary'])}</p>{self.source_meta(e)}</div>
@@ -197,6 +198,34 @@ class Publisher:
         sidebar+=f'''{self.link('archive/index.html','浏览历史归档 →','panel-link')}</section><section class="panel subscribe-panel"><h3>把每天的重点带走</h3><p>订阅每日摘要，在你习惯的阅读器中查看新一期。</p>{self.link('subscribe/index.html',icon('rss')+'获取 RSS 地址','primary-link')}</section></aside>'''
         return self.issue_intro(issue,ishome)+featured+stats+f'''<div class="content-grid"><section class="news-panel" aria-labelledby="news-heading"><div class="section-head"><h2 id="news-heading">本期精选</h2><span class="small" id="filter-count" aria-live="polite">全部 · {len(issue['event_ids'])} 条</span></div><div class="filterbar" aria-label="筛选新闻分类">{buttons}</div><div class="news-list" id="edition-news">{rows}</div>{continuation}</section>{sidebar}</div>
         <div class="bottom-band"><div><h3>有来源，也有来龙去脉。</h3><p>阅读原始材料，查看数据口径，沿着归档追踪变化。</p></div>{self.link('methodology/index.html','了解指标方法 '+icon('arrow'),'primary-link')}</div>'''
+
+    def daily_home(self,issue):
+        presentation=issue['presentation'];deep=presentation['deep_dive'];event=self.events[deep['event_id']]
+        prose=''.join(f'<p>{E(paragraph)}</p>' for paragraph in news_paragraphs(event))
+        answers=''.join(f'<div><h3>{label}</h3><p>{E(deep[key])}</p></div>' for key,label in [
+            ('what_changed','相较之前，变化在哪里？'),('who_can_use','现在谁能用？'),('unverified','还有什么没验证？')])
+        hero=f'''<section class="deep-dive" aria-labelledby="deep-dive-heading"><div class="deep-dive-copy"><div class="eyebrow"><span class="dot"></span>本期讲透 · ONE STORY</div><h2 id="deep-dive-heading">{self.link(self.event_url(event),E(event['title']))}</h2><p class="deep-summary">{E(event['summary'])}</p><div class="deep-body">{prose}</div><div class="deep-answers">{answers}</div>{self.source_meta(event)}<p class="deep-detail-link">{self.link(self.event_url(event),'查看完整原文与核实记录 →','text-link')}</p></div><a class="deep-art" href="{self.url(self.event_url(event))}" aria-label="阅读：{E(event['title'])}">{self.image_markup(event,lazy=False)}</a></section>'''
+        briefs=''.join(f'''<article class="brief-card"><div class="brief-topline"><span class="brief-number">0{index}</span><span class="pill">{E(self.events[key]['category'])}</span><span class="status-tag">{E(self.events[key]['status'])}</span></div><h3>{self.link(self.event_url(self.events[key]),E(self.events[key]['title']))}</h3><p class="brief-summary">{E(self.events[key]['summary'])}</p><div class="brief-body">{''.join(f'<p>{E(paragraph)}</p>' for paragraph in news_paragraphs(self.events[key]))}</div>{self.source_meta(self.events[key])}<p class="brief-detail-link">{self.link(self.event_url(self.events[key]),'来源与完整核实记录 →','text-link')}</p></article>''' for index,key in enumerate(presentation['brief_event_ids'],1))
+        trend=self.github_trending_panel(presentation.get('github_trending'))
+        metric_heading=f'<div class="section-head"><h2>本期数据快照</h2><span class="small">观测 {localtime(self.snapshot["collected_at"])} UTC+8</span></div>'+self.metric_cards()
+        if issue.get('metric_snapshot'):metric_heading+=self.link('downloads/data/'+issue['date']+'.json','下载本期原始指标 JSON →','panel-link')
+        else:metric_heading='<div class="scope-note"><p>本期没有当日指标快照。当前数据另列采集时间。</p>'+self.link('data/index.html','查看最新数据 →')+'</div>'
+        prior=next((item for item in self.issues if item['date']<issue['date']),None)
+        continuation=(f'<div class="edition-end"><p>上一期是 {prior["date"]} · 第 {prior["number"]} 期。</p>{self.link(self.issue_url(prior),"阅读上一期 →","continue-button")}</div>' if prior else '')
+        sidebar=f'<aside class="sidebar"><section class="panel">{self.usage_panel()}</section><section class="panel"><h3>历史期刊</h3>{self.link("archive/index.html","浏览全部期刊 →","panel-link")}</section><section class="panel subscribe-panel"><h3>订阅新一期</h3><p>在阅读器中查看每日摘要和原始来源。</p>{self.link("subscribe/index.html",icon("rss")+"获取 RSS 地址","primary-link")}</section></aside>'
+        return self.issue_intro(issue,self.current=='index.html')+hero+trend+metric_heading+f'''<div class="content-grid"><section class="news-panel" aria-labelledby="brief-heading"><div class="section-head"><h2 id="brief-heading">精选快讯</h2><span class="small">{len(presentation['brief_event_ids'])} 条 · 每条附原始来源</span></div><div class="brief-list">{briefs}</div>{continuation}</section>{sidebar}</div><div class="bottom-band"><div><h3>先看清变化，再判断影响。</h3><p>快讯保留原始出处；功能可用性与未验证范围分开说明。</p></div>{self.link('methodology/index.html','查看编辑与指标方法 '+icon('arrow'),'primary-link')}</div>'''
+
+    def github_trending_panel(self,trending):
+        if not trending:return ''
+        if trending['status']=='skipped':
+            return f'''<section class="trending-panel trending-skipped"><div><div class="eyebrow">OPTIONAL · GITHUB TRENDING</div><h2>今日榜单暂不展示</h2><p>{E(trending['reason'])}</p><p class="chart-source">检查时间：{localtime(trending['collected_at'])} UTC+8 · {self.link(trending['source_url'],'官方榜单 ↗',target='_blank',rel='noopener noreferrer')}</p></div></section>'''
+        featured={item['repository']:item for item in trending['featured']}
+        rows=[]
+        for item in trending['entries']:
+            explanation=featured.get(item['repository'])
+            context=(f'''<div class="trend-context"><p><strong>用途</strong> {E(explanation['use_case'])}</p><p><strong>适用场景</strong> {E(explanation['best_fit'])}</p><p class="small">项目原始资料：{self.link(explanation['evidence_url'],'查看仓库文档 ↗',target='_blank',rel='noopener noreferrer')}</p></div>''' if explanation else '')
+            rows.append(f'''<article class="trend-row"><div class="trend-rank">{item['rank']:02d}</div><div class="trend-project"><h3>{self.link(item['url'],E(item['repository']),target='_blank',rel='noopener noreferrer')}</h3><p>{E(item['description'])}</p><div class="trend-stats"><span>{E(item['stats_label'])}</span><span>{item['total_stars']:,} total Stars</span><span>{item['forks']:,} forks</span>{f'<span>{E(item["language"])}</span>' if item.get('language') else ''}</div>{context}</div></article>''')
+        return f'''<section class="trending-panel" aria-labelledby="trending-heading"><div class="section-head"><div><div class="eyebrow">OPTIONAL · GITHUB TRENDING</div><h2 id="trending-heading">GitHub 今日关注</h2></div><span class="small">原榜 Top 5</span></div><p class="trending-scope">保留 GitHub 页面显示的 “stars today” 口径；不表示北京时间滚动 24 小时数据。</p><div class="trend-list">{''.join(rows)}</div><p class="chart-source">来源：{self.link(trending['source_url'],'GitHub Trending · daily ↗',target='_blank',rel='noopener noreferrer')} · HTML 采集于 {localtime(trending['collected_at'])} UTC+8。按原页面顺序记录前五名。</p></section>'''
     def issue_page(self,issue):
         if not issue.get('metric_snapshot'):return self.home(issue)
         saved=load(issue['metric_snapshot']);snapshot,usage=self.snapshot,self.usage
@@ -252,6 +281,13 @@ class Publisher:
         corrections=''.join('<p>'+E(c['at'])+' · '+E(c['note'])+'</p>' for c in e.get('corrections',[]))
         if corrections:corrections='<section class="scope-note"><h2>更正记录</h2>'+corrections+'</section>'
         prose=''.join('<p>'+E(paragraph)+'</p>' for paragraph in news_paragraphs(e))
+        presentation=issue.get('presentation')
+        deep_answers=''
+        if presentation and presentation['deep_dive']['event_id']==e['id']:
+            deep=presentation['deep_dive']
+            deep_answers='<section class="deep-answers" aria-label="深度核实摘要">'+''.join(
+                f'<div><h3>{label}</h3><p>{E(deep[key])}</p></div>' for key,label in [
+                    ('what_changed','相较之前，变化在哪里？'),('who_can_use','现在谁能用？'),('unverified','还有什么没验证？')])+'</section>'
         edit_note=f'<p class="small muted editorial-note">编辑更新：{localtime(e["editorial_updated_at"])} UTC+8</p>' if e.get('editorial_updated_at') else ''
         related=''.join(self.link(self.event_url(self.events[k]),E(self.events[k]['title'])) for k in issue['event_ids'] if k!=e['id'])
         image_credit=e['artwork']['credit'] if e.get('artwork') else e['graphic']['caption']
@@ -262,7 +298,7 @@ class Publisher:
         else:image_credit=E(image_credit)
         return f'''<div class="article-layout"><div>{self.link(self.issue_url(issue),'← 返回 '+issue['date']+' 日报','back-link')}<article class="article-main"><div class="article-header"><span class="pill">{E(e['category'])}</span><span class="status-tag">{E(e['status'])}</span><h1>{E(e['title'])}</h1><p class="summary">{E(e['summary'])}</p>{self.source_meta(e)}</div>
         <figure class="article-visual">{self.image_markup(e,lazy=False)}<figcaption>{image_credit}</figcaption></figure>
-        <div class="article-body"><div class="news-prose">{prose}</div>{fact_graphic}<h2>消息来源</h2>{sourcecards}{corrections}{edit_note}<p class="small muted" style="margin-top:20px">本站摘要于 {localtime(e['discovered_at'])} UTC+8 整理，收录在 {e['issue_date']} 期刊。</p></div></article></div><aside class="article-side"><section class="panel"><h3>本期还收录了</h3><p>{E(issue['title'])}</p><div class="article-related">{related}</div>{self.link('archive/index.html','回看所有期刊 →','panel-link')}</section></aside></div>'''
+        <div class="article-body"><div class="news-prose">{prose}</div>{deep_answers}{fact_graphic}<h2>消息来源</h2>{sourcecards}{corrections}{edit_note}<p class="small muted" style="margin-top:20px">本站摘要于 {localtime(e['discovered_at'])} UTC+8 整理，收录在 {e['issue_date']} 期刊。</p></div></article></div><aside class="article-side"><section class="panel"><h3>本期还收录了</h3><p>{E(issue['title'])}</p><div class="article-related">{related}</div>{self.link('archive/index.html','回看所有期刊 →','panel-link')}</section></aside></div>'''
     def archive(self):
         out=self.top('THE ARCHIVE','每天的变化，留下记录。','按日期回看已发布期刊，来源与实际整理时间独立保留。')+'<div class="archive-grid">'
         for i in self.issues:
@@ -271,6 +307,7 @@ class Publisher:
         for i in self.issues:out+=self.link('downloads/'+i['date']+'.md',i['date']+' Markdown ↓','secondary-link',download=i['date']+'.md')
         return out+'</div></section>'
     def readme_page(self):
+        if self.latest.get('presentation'):return self.home(self.latest)
         rows=''.join(self.news_row(self.events[k],i+1) for i,k in enumerate(self.latest['event_ids']))
         return self.top('README DAILY','最新一期，一份可带走的日报。','与本地 README 使用同一份内容；可在这里阅读，也可下载 Markdown。')+f'''<div class="scope-note"><p>{self.latest['date']} · {E(self.latest['title'])}</p>{self.link('downloads/README.md','下载 README.md ↓',download='README.md')}</div><div class="feed-actions">{self.link(self.issue_url(self.latest),'阅读完整日报 →','primary-link')}{self.link('archive/index.html','查看历史归档','secondary-link')}</div><div class="news-list" style="margin-top:23px">{rows}</div>'''
     def about(self):
@@ -300,15 +337,38 @@ class Publisher:
         author=ET.SubElement(feed,f'{{{atom}}}author');ET.SubElement(author,f'{{{atom}}}name').text='Seven Tech Newsroom'
         for i in self.issues:
             item=ET.SubElement(ch,'item');title=i['date']+'｜'+i['title'];url=self.base+'/'+self.issue_url(i);guid='urn:ai-rizhi:daily:'+i['date']
+            presentation=i.get('presentation')
             content='<p>'+E(i['dek'])+'</p><p>'+E(i.get('kind','每日精选'))+'；于 '+localtime(i['published_at'])+' UTC+8 整理。</p><ul>'
+            if presentation:content='<p>'+E(i['dek'])+'</p><p>本期结构：1 条讲透，'+str(len(presentation['brief_event_ids']))+' 条精选快讯。</p><ul>'
             for key in i['event_ids']:
                 e=self.events[key]
                 paragraphs=''.join('<p>'+E(paragraph)+'</p>' for paragraph in news_paragraphs(e))
                 sources=' · '.join(f'<a href="{E(source["url"])}">{E(source["publisher"])} · 原始资料</a>' for source in e['sources'])
                 image=f'<img src="{self.base}/{self.visual_path(e)}" alt="{E(self.visual_alt(e))}" width="640">'
                 credit=e['artwork']['credit'] if e.get('artwork') else e['graphic']['caption']
-                content+=f'<li><h3><a href="{self.base}/{self.event_url(e)}">{E(e["title"])}</a></h3>{image}<p>{E(credit)}</p>{paragraphs}<p>{sources}</p></li>'
+                summary=f'<p>{E(e["summary"])}</p>' if presentation else ''
+                content+=f'<li><h3><a href="{self.base}/{self.event_url(e)}">{E(e["title"])}</a></h3>{image}<p>{E(credit)}</p>{summary}{paragraphs}'
+                if presentation and key==presentation['deep_dive']['event_id']:
+                    deep=presentation['deep_dive']
+                    content+=f'<section><h4>相较之前，变化在哪里？</h4><p>{E(deep["what_changed"])}</p><h4>现在谁能用？</h4><p>{E(deep["who_can_use"])}</p><h4>还有什么没验证？</h4><p>{E(deep["unverified"])}</p></section>'
+                content+=f'<p>{sources}</p></li>'
             content+='</ul>'
+            trending=presentation.get('github_trending') if presentation else None
+            if trending:
+                content+='<h3>GitHub 今日关注</h3>'
+                content+=f'<p>来源：<a href="{E(trending["source_url"])}">GitHub Trending · daily</a>。采集于 {localtime(trending["collected_at"])} UTC+8。'
+                if trending['status']=='skipped':content+=f' 本次跳过：{E(trending["reason"])}。</p>'
+                else:
+                    content+='保留 “stars today” 原榜口径，不宣称为北京时间滚动 24 小时数据。</p><ol>'
+                    featured={row['repository']:row for row in trending['featured']}
+                    for project in trending['entries']:
+                        content+=f'<li><a href="{E(project["url"])}">{E(project["repository"])}</a> · {E(project["stats_label"])} · {project["total_stars"]:,} total Stars · {project["forks"]:,} forks.'
+                        explanation=featured.get(project['repository'])
+                        if explanation:
+                            content+=f'<p>用途：{E(explanation["use_case"])} 适用场景：{E(explanation["best_fit"])} '
+                            content+=f'项目原始资料：<a href="{E(explanation["evidence_url"])}">查看文档</a></p>'
+                        content+='</li>'
+                    content+='</ol>'
             for k,v in [('title',title),('link',url),('description',content),('pubDate',format_datetime(dt.datetime.fromisoformat(i['published_at']),usegmt=True))]:ET.SubElement(item,k).text=v
             ET.SubElement(item,'guid',isPermaLink='false').text=guid
             entry=ET.SubElement(feed,f'{{{atom}}}entry')
@@ -318,6 +378,7 @@ class Publisher:
         self.write('feed.xml',ET.tostring(rss,encoding='unicode',xml_declaration=True))
         self.write('atom.xml',ET.tostring(feed,encoding='unicode',xml_declaration=True))
     def markdown(self,issue):
+        if issue.get('presentation'):return self.daily_markdown(issue)
         s=f'# Seven Tech Newsroom · {issue["date"]}\n\n**{issue["title"]}**\n\n{issue["dek"]}\n\n{issue.get("kind","每日精选")}，第 {issue["number"]} 期。收录范围：{issue["coverage"]}。\n实际首次整理：{localtime(issue["published_at"])} UTC+8。\n指标按实际保存的批次与采集时间查看。\n\n'
         if issue.get('metric_snapshot'):
             correction=load(issue['metric_snapshot']).get('usage_correction')
@@ -330,6 +391,44 @@ class Publisher:
             s+=f'分类：{e["category"]}；状态：{e["status"]}；原文日期：{e["published_at"] or "待确认"}。\n\n'
             s+='\n'.join(f'来源：[{x["publisher"]}]({x["url"]})' for x in e['sources'])+'\n\n'
             for c in e.get('corrections',[]):s+='更正：'+c['at']+' · '+c['note']+'\n\n'
+        return s.rstrip()+'\n'
+
+    def daily_markdown(self,issue):
+        presentation=issue['presentation'];deep=presentation['deep_dive'];event=self.events[deep['event_id']]
+        s=f'# Seven Tech Newsroom · {issue["date"]}\n\n**{issue["title"]}**\n\n{issue["dek"]}\n\n{issue.get("kind","每日精选")}，第 {issue["number"]} 期。收录范围：{issue["coverage"]}。\n实际首次整理：{localtime(issue["published_at"])} UTC+8。\n\n'
+        s+='## 本期讲透\n\n### '+event['title']+'\n\n'
+        s+=f'![{self.visual_alt(event)}]({self.site["site_url"]}/{self.visual_path(event)})\n\n'
+        s+=(event['artwork']['credit'] if event.get('artwork') else event['graphic']['caption'])+'\n\n'
+        s+=event['summary']+'\n\n'+'\n\n'.join(news_paragraphs(event))+'\n\n'
+        s+='**相较之前，变化在哪里？** '+deep['what_changed']+'\n\n'
+        s+='**现在谁能用？** '+deep['who_can_use']+'\n\n'
+        s+='**还有什么没验证？** '+deep['unverified']+'\n\n'
+        s+=f'分类：{event["category"]}；状态：{event["status"]}；原文日期：{event["published_at"] or "待确认"}。\n\n'
+        s+='\n'.join(f'来源：[{source["publisher"]}]({source["url"]})' for source in event['sources'])+'\n\n'
+        for correction in event.get('corrections',[]):s+='更正：'+correction['at']+' · '+correction['note']+'\n\n'
+        s+='## 精选快讯\n\n'
+        for number,key in enumerate(presentation['brief_event_ids'],1):
+            brief=self.events[key];s+=f'### {number}. {brief["title"]}\n\n'
+            s+=f'![{self.visual_alt(brief)}]({self.site["site_url"]}/{self.visual_path(brief)})\n\n'
+            s+=(brief['artwork']['credit'] if brief.get('artwork') else brief['graphic']['caption'])+'\n\n'
+            s+=brief['summary']+'\n\n'+'\n\n'.join(news_paragraphs(brief))+'\n\n'
+            s+=f'分类：{brief["category"]}；状态：{brief["status"]}；原文日期：{brief["published_at"] or "待确认"}。\n\n'
+            s+='\n'.join(f'来源：[{source["publisher"]}]({source["url"]})' for source in brief['sources'])+'\n\n'
+        trending=presentation.get('github_trending')
+        if trending:
+            s+='## GitHub 今日关注\n\n'
+            if trending['status']=='skipped':
+                s+=f'本次不展示官方榜单：{trending["reason"]}。检查时间：{localtime(trending["collected_at"])} UTC+8。\n来源：[{trending["source_url"]}]({trending["source_url"]})。\n\n'
+            else:
+                s+='采集时间：'+localtime(trending['collected_at'])+' UTC+8。数值沿用 GitHub 页面原样显示的 “stars today” 标签，不宣称为北京时间滚动 24 小时数据。\n\n'
+                for item in trending['entries']:
+                    s+=f'{item["rank"]}. [{item["repository"]}]({item["url"]}) · {item["stats_label"]} · {item["total_stars"]:,} total Stars · {item["forks"]:,} forks\n'
+                s+='\n榜单来源：['+trending['source_url']+']('+trending['source_url']+')。\n\n'
+                featured={row['repository']:row for row in trending['featured']}
+                for item in trending['entries']:
+                    explanation=featured.get(item['repository'])
+                    if explanation:
+                        s+=f'**{item["repository"]}**：{explanation["use_case"]} 适合：{explanation["best_fit"]} 项目原始资料：[项目文档]({explanation["evidence_url"]})。\n\n'
         return s.rstrip()+'\n'
     def build(self):
         OUT.mkdir(exist_ok=True)

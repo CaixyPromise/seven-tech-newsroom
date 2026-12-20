@@ -9,6 +9,7 @@ import sys
 import tempfile
 import urllib.error
 import io
+import xml.etree.ElementTree as ET
 import unittest
 from unittest.mock import patch
 
@@ -21,6 +22,7 @@ import collect
 import news_graphics
 import image_candidates
 import usage_freshness
+import github_trending
 import daily_status
 import check_daily
 
@@ -39,6 +41,29 @@ def draft(count=3):
     return {'issue':{'date':TEST_DATE,'title':'测试期刊','dek':'离线回归测试',
             'coverage':'仅用于离线测试的下一期','lead_ids':['test-event-0']},'events':events}
 
+def trending_fixture():
+    entries=[]
+    for rank in range(1,6):
+        repository=f'test-owner/project-{rank}'
+        stars=rank*111
+        entries.append({'rank':rank,'repository':repository,'url':'https://github.com/'+repository,
+            'description':f'Test project {rank}','language':'Python','stars_today':stars,
+            'stats_label':f'{stars:,} stars today','total_stars':stars*10,'forks':rank*7})
+    return {'schema_version':1,'status':'available','source_url':github_trending.SOURCE_URL,
+        'collected_at':NOW,'stats_scope':'GitHub page label: stars today','entries':entries,
+        'featured':[{'repository':entries[0]['repository'],
+            'evidence_url':'https://github.com/test-owner/project-1/blob/main/README.md',
+            'use_case':'整理团队中的代码知识。','best_fit':'想在开发流程里复用受版本控制文档的团队。'}]}
+
+def daily_format_draft():
+    result=draft(5)
+    result['issue']['presentation']={'schema_version':1,
+        'deep_dive':{'event_id':'test-event-0','what_changed':'本次加入新的公开接口。',
+            'who_can_use':'满足公开测试条件的团队可以使用。','unverified':'独立部署结果尚未核实。'},
+        'brief_event_ids':['test-event-1','test-event-2','test-event-3','test-event-4'],
+        'github_trending':trending_fixture()}
+    return result
+
 class EditorialTests(unittest.TestCase):
     def test_same_day_reimport_preserves_identity_and_sources(self):
         content,issue=editorial.merge(baseline(),draft(),NOW)
@@ -53,6 +78,26 @@ class EditorialTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'3–20'):
             editorial.merge(before,draft(2),NOW)
         self.assertEqual(before,baseline())
+
+    def test_daily_presentation_is_opt_in_and_immutable_on_same_day(self):
+        candidate=daily_format_draft()
+        self.assertEqual(editorial.validate_draft(candidate),TEST_DATE)
+        content,issue=editorial.merge(baseline(),candidate,NOW)
+        self.assertEqual(issue['presentation']['deep_dive']['event_id'],'test-event-0')
+        again=daily_format_draft();again['issue'].pop('presentation')
+        repeated,_=editorial.merge(content,again,LATER)
+        self.assertEqual(content,repeated)
+        changed=daily_format_draft();changed['issue']['presentation']['deep_dive']['unverified']='另一个说明'
+        with self.assertRaisesRegex(ValueError,'cannot replace'):
+            editorial.merge(content,changed,LATER)
+
+    def test_daily_presentation_rejects_old_or_reordered_trending(self):
+        old=daily_format_draft();old['issue']['presentation']['github_trending']['collected_at']='2026-12-20T15:00:00+00:00'
+        with self.assertRaisesRegex(ValueError,r'different UTC\+8 issue date'):
+            editorial.validate_draft(old)
+        wrong_order=daily_format_draft();wrong_order['issue']['presentation']['github_trending']['entries'].reverse()
+        with self.assertRaisesRegex(ValueError,'Top 5 order'):
+            editorial.validate_draft(wrong_order)
 
     def test_reimport_recovers_interrupted_metrics_write_and_is_idempotent(self):
         with tempfile.TemporaryDirectory() as temp:
@@ -228,6 +273,74 @@ class EditorialTests(unittest.TestCase):
             self.assertIn('urn:ai-rizhi:daily:'+TEST_DATE,(repo/'dist/feed.xml').read_text())
             self.assertEqual((ROOT/'content/edition.json').read_text(),json.dumps(baseline(),ensure_ascii=False,indent=2)+'\n')
 
+    def test_new_daily_format_preview_and_legacy_issue_feed_compatibility(self):
+        with tempfile.TemporaryDirectory() as temp:
+            repo=Path(temp)/'repo'
+            shutil.copytree(ROOT,repo,ignore=shutil.ignore_patterns('.git','dist','output','__pycache__','work','build-manifest.json'))
+            shutil.rmtree(repo/'.codex',ignore_errors=True)
+            baseline_bytes=(repo/'content/edition.json').read_bytes();baseline_issues=json.loads(baseline_bytes)['issues']
+            work=repo/'work'/'daily'/TEST_DATE;work.mkdir(parents=True)
+            draft_path=repo/'work'/'daily-draft.json';draft_path.write_text(json.dumps(daily_format_draft(),ensure_ascii=False))
+            candidate=work/'metrics-candidate-fixture.json';candidate.write_text((repo/'data/snapshot.json').read_text())
+            command=[sys.executable,str(repo/'scripts/publish_issue.py'),'--draft',str(draft_path),'--snapshot-candidate',str(candidate)]
+            check=subprocess.run(command+['--check-only'],cwd=repo,capture_output=True,text=True)
+            self.assertEqual(check.returncode,0,check.stdout+check.stderr)
+            self.assertEqual(baseline_bytes,(repo/'content/edition.json').read_bytes())
+            publish=subprocess.run(command,cwd=repo,capture_output=True,text=True)
+            self.assertEqual(publish.returncode,0,publish.stdout+publish.stderr)
+            self.assertEqual(json.loads(publish.stdout)['events'],5)
+            first_edition=(repo/'content/edition.json').read_bytes()
+            edition=json.loads(first_edition)
+            for historical in baseline_issues:
+                current=next(item for item in edition['issues'] if item['date']==historical['date'])
+                self.assertEqual(historical,current)
+                self.assertNotIn('presentation',current)
+            candidate.unlink()
+            repeated=subprocess.run([sys.executable,str(repo/'scripts/publish_issue.py'),'--draft',str(draft_path)],cwd=repo,capture_output=True,text=True)
+            self.assertEqual(repeated.returncode,0,repeated.stdout+repeated.stderr)
+            self.assertEqual(first_edition,(repo/'content/edition.json').read_bytes())
+            content=edition;issue=next(item for item in content['issues'] if item['date']==TEST_DATE)
+            for script in ['build.py','verify.py','public_check.py']:
+                result=subprocess.run([sys.executable,str(repo/'scripts'/script)],cwd=repo,capture_output=True,text=True)
+                self.assertEqual(result.returncode,0,result.stdout+result.stderr)
+            page=(repo/'dist/daily'/TEST_DATE/'index.html').read_text()
+            self.assertIn('本期讲透',page);self.assertIn('相较之前，变化在哪里？',page)
+            self.assertIn('现在谁能用？',page);self.assertIn('还有什么没验证？',page)
+            self.assertIn('GitHub 今日关注',page);self.assertIn('111 stars today',page)
+            self.assertEqual(page.count('class="brief-card"'),4)
+            old_page=(repo/'dist/daily/2026-12-20/index.html').read_text()
+            self.assertIn('NO.040',old_page);self.assertNotIn('class="deep-dive"',old_page)
+            markdown=(repo/'archive'/f'{TEST_DATE}.md').read_text()
+            self.assertIn('GitHub 今日关注',markdown);self.assertIn('项目原始资料',markdown)
+            rss=ET.parse(repo/'dist/feed.xml')
+            latest=next(item for item in rss.findall('./channel/item') if item.findtext('guid')=='urn:ai-rizhi:daily:'+TEST_DATE)
+            description=latest.findtext('description')
+            self.assertIn('独立部署结果尚未核实。',description)
+            self.assertIn('111 stars today',description);self.assertIn('整理团队中的代码知识。',description)
+            old=next(item for item in rss.findall('./channel/item') if item.findtext('guid')=='urn:ai-rizhi:daily:2026-12-20')
+            self.assertNotIn('本期结构：',old.findtext('description'))
+
+    def test_skipped_trending_preview_records_reason_without_stale_rankings(self):
+        with tempfile.TemporaryDirectory() as temp:
+            repo=Path(temp)/'repo'
+            shutil.copytree(ROOT,repo,ignore=shutil.ignore_patterns('.git','dist','output','__pycache__','work','build-manifest.json'))
+            issue_draft=daily_format_draft()
+            issue_draft['issue']['presentation']['github_trending']={
+                'schema_version':1,'status':'skipped','source_url':github_trending.SOURCE_URL,
+                'collected_at':NOW,'reason':'官方页面没有返回完整 Top 5。','entries':[],'featured':[]}
+            content,issue=editorial.merge(json.loads((repo/'content/edition.json').read_text()),issue_draft,NOW)
+            (repo/'content/edition.json').write_text(json.dumps(content,ensure_ascii=False,indent=2)+'\n')
+            frozen={'issue_date':issue['date'],'saved_at':NOW,
+                    'snapshot':json.loads((repo/'data/snapshot.json').read_text()),
+                    'usage':json.loads((repo/'data/usage.json').read_text())}
+            (repo/issue['metric_snapshot']).write_text(json.dumps(frozen,ensure_ascii=False,indent=2)+'\n')
+            result=subprocess.run([sys.executable,str(repo/'scripts/build.py')],cwd=repo,capture_output=True,text=True)
+            self.assertEqual(result.returncode,0,result.stdout+result.stderr)
+            page=(repo/'dist/daily'/TEST_DATE/'index.html').read_text()
+            self.assertIn('今日榜单暂不展示',page)
+            self.assertIn('官方页面没有返回完整 Top 5。',page)
+            self.assertNotIn('test-owner/project-1',page)
+
 class LiveCheckTests(unittest.TestCase):
     def test_daily_cutoff_date_edges(self):
         zone=dt.timezone(dt.timedelta(hours=8))
@@ -366,6 +479,61 @@ class CollectionReliabilityTests(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError,'refusing to overwrite'):
                 editorial.atomic_json(target,{'assistant':'write'},expected_bytes=baseline_bytes)
             self.assertEqual(target.read_text(),'{"user_edit":"keep"}\n')
+
+class GitHubTrendingTests(unittest.TestCase):
+    def html(self,count=5,with_stats=True):
+        rows=[]
+        for index in range(1,count+1):
+            repo=f'owner/repo-{index}'
+            stats=f'<a href="/{repo}/stargazers">{index*100:,}</a><a href="/{repo}/forks">{index*9}</a>'
+            if with_stats:stats+=f'<span>{index*17:,} stars today</span>'
+            rows.append(f'<article class="Box-row"><h2><a href="/{repo}">owner / repo-{index}</a></h2><p>Project {index}</p>{stats}</article>')
+        return '<main>'+''.join(rows)+'</main>'
+
+    def test_official_html_keeps_first_five_rows_and_raw_stats(self):
+        parsed=github_trending.parse_html(self.html(8),NOW)
+        self.assertEqual(parsed['status'],'available')
+        self.assertEqual([row['rank'] for row in parsed['entries']],[1,2,3,4,5])
+        self.assertEqual(parsed['entries'][0]['repository'],'owner/repo-1')
+        self.assertEqual(parsed['entries'][0]['stats_label'],'17 stars today')
+        self.assertEqual(parsed['entries'][0]['total_stars'],100)
+        self.assertEqual(parsed['entries'][0]['forks'],9)
+
+    def test_missing_rows_or_source_stats_degrade_without_old_data(self):
+        too_short=github_trending.parse_html(self.html(4),NOW)
+        malformed=github_trending.parse_html(self.html(5,with_stats=False),NOW)
+        duplicate=self.html(5).replace('owner/repo-2','owner/repo-1')
+        repeated=github_trending.parse_html(duplicate,NOW)
+        self.assertEqual(too_short['status'],'skipped')
+        self.assertEqual(malformed['status'],'skipped')
+        self.assertEqual(malformed['entries'],[])
+        self.assertIn('缺少 stars today',malformed['reason'])
+        self.assertEqual(repeated['status'],'skipped')
+        self.assertIn('重复仓库',repeated['reason'])
+
+    def test_network_failure_skips_and_does_not_write_candidate(self):
+        with tempfile.TemporaryDirectory() as temp:
+            target=Path(temp)/'daily.json'
+            def offline(*args,**kwargs):raise urllib.error.URLError('offline')
+            result=github_trending.collect(opener=offline)
+            self.assertEqual(result['status'],'skipped')
+            self.assertIsNone(github_trending.save_candidate(result,target,root=temp))
+            self.assertFalse(target.exists())
+
+    def test_candidate_collision_preserves_existing_file(self):
+        with tempfile.TemporaryDirectory() as temp:
+            target=Path(temp)/'daily.json';target.write_text('user data')
+            with self.assertRaisesRegex(RuntimeError,'already exists'):
+                github_trending.save_candidate(trending_fixture(),target,root=temp)
+            self.assertEqual(target.read_text(),'user data')
+            with patch.object(sys,'argv',['github_trending.py','--output',str(target)]), \
+                 patch.object(github_trending,'collect',return_value=trending_fixture()), \
+                 patch('sys.stdout',new_callable=io.StringIO) as output:
+                github_trending.main()
+            payload=json.loads(output.getvalue())
+            self.assertEqual(payload['status'],'skipped')
+            self.assertIsNone(payload['candidate_path'])
+            self.assertEqual(target.read_text(),'user data')
 
 class DailyStatusTests(unittest.TestCase):
     def test_normal_no_publish_is_distinguished_from_missing_or_stale(self):

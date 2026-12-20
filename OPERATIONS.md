@@ -40,7 +40,7 @@ git merge --ff-only origin/main
 1. 读取 `content/edition.json` 和最近两期，避免重复事件。
 2. 主动联网搜集上一发布截点至本次截点的 AI/科技动态，官方公告、原始论文与项目发布优先。允许少量迟到消息但标明原文日期；不把旧闻改日期重发。
 3. 每个独立事件核实原始来源，先核实事实与背景，再写中文标题、摘要和 2—4 段连贯正文（body）。facts/context 保留为核实底稿，正文直接使用 AI 编辑后的新闻播报稿。厂商成绩与独立评测分开。原始发布日期未确认时用 null，并在 status 写“发布日待确认”。
-4. 目标 10—16 条，最多 20 条；不足 3 条有效事件则不发布伪日报，保留上一期并报告异常。合并同一事件，多来源可附在同一条。
+4. 日报采用「1 条讲透 + 4–6 条精选快讯 + 可选 GitHub 热榜」。4–6 条是编辑目标，不是新的发刊门槛；总量最多 20 条，至少 3 条合格新闻，刚好 3 条时允许讲透 1 条加快讯 2 条。少于 3 条不发刊，保留上一期并报告实际不足。合并同一事件，多来源可附在同一条。
 5. 公开内容不包含内部项目背景、私人资料或本机路径。只保存本站摘要、必要元数据和获准使用的指标，不复制第三方全文或无授权图片。
 
 草稿放在被忽略的 `work/draft-YYYY-MM-DD.json`，格式如下（示例字段，不是可发布新闻）：
@@ -106,6 +106,7 @@ graphic 包含 2—6 项（hub 最多 4 项）。每项有 label、value、detai
 
 ```sh
 python3 scripts/collect.py
+python3 scripts/github_trending.py  # optional; a skipped result does not block publication
 python3 scripts/publish_issue.py --draft work/draft-YYYY-MM-DD.json --snapshot-candidate <已审核候选路径> --check-only
 python3 scripts/publish_issue.py --draft work/draft-YYYY-MM-DD.json --snapshot-candidate <已审核候选路径>
 python3 -m unittest discover -s tests -v
@@ -130,6 +131,12 @@ python3 scripts/daily_status.py --date YYYY-MM-DD --outcome published --eligible
 ```
 
 该状态是独立检查区分“编辑门槛正常停刊”和“任务缺失/异常”的证据，放在 `data/daily-status/`。它不能替代线上核验。相同状态重复运行不改时间；已经发刊的状态不能改成停刊。
+
+**新版日报（按期 opt-in）**
+
+满足原发刊门槛的新期可在 `issue.presentation` 显式使用 `schema_version: 1`。深度稿从本期事件中指定 `deep_dive.event_id`，并填写 `what_changed`、`who_can_use`、`unverified`；`brief_event_ids` 接在深度稿后，目标 4–6 条，受原有 3 条发刊门槛影响时允许 2 条。所有期刊事件都须且只须被展示一次。此字段不改变事件窗口、来源或核实要求。快讯选题应争取包含开源维护者、独立评测和实际部署来源。新版首页、期刊页、README/归档和 RSS/Atom 使用同一批事件正文；深度稿另展示这三个核实问题的结论。没有 `presentation` 字段的旧期保持原模板与 feed 内容，Issue #040 不回填该字段。
+
+可选运行 `python3 scripts/github_trending.py`。它只读 GitHub 官方 `https://github.com/trending?since=daily` HTML，无凭证；成功时只把原页面前五行写进被忽略的唯一 work 候选，包含观察时刻、原排名、仓库链接、total Stars、forks 与原样 `stars today` 标签。编辑者再从项目原始文档核实 1–2 项用途和适用场景，随同候选数据写入本期期刊 `presentation.github_trending`。正文必须说明该标签来自 GitHub，不换算成北京时间滚动 24 小时。网络失败、榜单不足五行或字段结构变化会返回 `status: skipped` 和原因，不写榜单候选；实际发刊时可以把这个 skip 结果和检查时刻写进 presentation，构建仍继续。禁止复用前一天候选。版式与热点数据只有在真实 issue 通过发布流程时才进入 tracked 内容；当前没有新期，因此不宣称新版已对外上线。
 
 收集失败须保留上次有效数据和原时间，并说明缺口。OpenRouter 用量在本版本为已核对的公开页面快照；需要更新时使用其日榜及实际截止时间，不假称调用了带 Key 的 API。GitHub Stars 是本站固定跟踪池的总量；HF 是近 30 日滚动下载量。首次无日增，间隔不足一天也不能伪装为日增。
 

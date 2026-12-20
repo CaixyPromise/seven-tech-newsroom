@@ -2,6 +2,7 @@
 """Focused static content, routing, provenance and feed acceptance checks."""
 from collections import Counter
 from news_graphics import validate_graphic
+from publish_issue import validate_presentation
 from usage_freshness import validate_usage_freshness
 from html.parser import HTMLParser
 import datetime as dt
@@ -64,6 +65,9 @@ for issue in issues:
     dt.date.fromisoformat(issue['date']);dt.datetime.fromisoformat(issue['published_at'])
     check(1<=len(issue['event_ids'])<=20,'Issue must have at most 20 events')
     check(1<=len(issue['lead_ids'])<=3 and set(issue['lead_ids'])<=set(issue['event_ids']),'Invalid lead set')
+    if issue.get('presentation') is not None:
+        try:validate_presentation(issue['presentation'],issue['event_ids'],issue['date'])
+        except (ValueError,TypeError) as exc:check(False,f'Invalid daily presentation in issue {issue["date"]}: {exc}')
     for key in issue['event_ids']:
         check(key in event_map and event_map[key]['issue_date']==issue['date'],'Event ownership mismatch: '+key)
         referenced.append(key)
