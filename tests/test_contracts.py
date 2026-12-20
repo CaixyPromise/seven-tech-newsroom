@@ -1,8 +1,10 @@
 """Offline regression checks for daily imports, archives and deployed revision checks."""
 import copy
+import contextlib
 import datetime as dt
 import json
 from pathlib import Path
+import runpy
 import shutil
 import subprocess
 import sys
@@ -63,6 +65,21 @@ def daily_format_draft():
         'brief_event_ids':['test-event-1','test-event-2','test-event-3','test-event-4'],
         'github_trending':trending_fixture()}
     return result
+
+def verify_at(repo,now):
+    base_datetime=dt.datetime
+    class FrozenDateTime(base_datetime):
+        @classmethod
+        def now(cls,tz=None):
+            return now if tz is None else now.astimezone(tz)
+    output=io.StringIO();exit_code=0
+    with patch.object(dt,'datetime',FrozenDateTime):
+        try:
+            with contextlib.redirect_stdout(output):
+                runpy.run_path(str(Path(repo)/'scripts/verify.py'),run_name='__main__')
+        except SystemExit as exc:
+            exit_code=exc.code if isinstance(exc.code,int) else 1
+    return exit_code,output.getvalue()
 
 class EditorialTests(unittest.TestCase):
     def test_same_day_reimport_preserves_identity_and_sources(self):
@@ -261,6 +278,7 @@ class EditorialTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             repo=Path(temp)/'repo'
             shutil.copytree(ROOT,repo,ignore=shutil.ignore_patterns('.git','dist','output','__pycache__','work','build-manifest.json'))
+            for status_file in (repo/'data/daily-status').glob('*.json'):status_file.unlink()
             content,issue=editorial.merge(baseline(),draft(20),NOW)
             (repo/'content/edition.json').write_text(json.dumps(content,ensure_ascii=False))
             frozen={'issue_date':issue['date'],'saved_at':NOW,'snapshot':json.loads((ROOT/'data/snapshot.json').read_text()),'usage':json.loads((ROOT/'data/usage.json').read_text())}
@@ -278,6 +296,7 @@ class EditorialTests(unittest.TestCase):
             repo=Path(temp)/'repo'
             shutil.copytree(ROOT,repo,ignore=shutil.ignore_patterns('.git','dist','output','__pycache__','work','build-manifest.json'))
             shutil.rmtree(repo/'.codex',ignore_errors=True)
+            for status_file in (repo/'data/daily-status').glob('*.json'):status_file.unlink()
             baseline_bytes=(repo/'content/edition.json').read_bytes();baseline_issues=json.loads(baseline_bytes)['issues']
             work=repo/'work'/'daily'/TEST_DATE;work.mkdir(parents=True)
             draft_path=repo/'work'/'daily-draft.json';draft_path.write_text(json.dumps(daily_format_draft(),ensure_ascii=False))
@@ -395,6 +414,19 @@ class UsageFreshnessTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'period'):
             usage_freshness.validate_usage_freshness(fresh,now=dt.datetime(2026,12,2,15,tzinfo=dt.timezone.utc))
 
+    def test_stale_source_exception_keeps_period_validation_strict(self):
+        stale={'source_as_of':'2026-10-31','observed_at':'2026-12-02T14:30:00+00:00',
+          'period_start':'2026-12-01T14:00:00Z','period_end':'2026-12-02T14:00:00Z',
+          'source_url':'https://openrouter.ai/rankings','collection_method':'public page',
+          'rows':[{'rank':1,'name':'Model','tokens_trillion':1.0,'change_label':'0%'}]}
+        now=dt.datetime(2026,12,2,15,tzinfo=dt.timezone.utc)
+        with self.assertRaisesRegex(ValueError,'stale'):
+            usage_freshness.validate_usage_freshness(stale,now=now)
+        usage_freshness.validate_usage_freshness(stale,now=now,allow_stale_source=True)
+        stale['period_end']='2026-12-02T15:00:00Z'
+        with self.assertRaisesRegex(ValueError,'period'):
+            usage_freshness.validate_usage_freshness(stale,now=now,allow_stale_source=True)
+
     def test_historical_issue_metric_correction_is_visible(self):
         publisher=build.Publisher('https://example.com/newsroom')
         issue=next(i for i in publisher.issues if i.get('metric_snapshot') and
@@ -418,6 +450,106 @@ class UsageFreshnessTests(unittest.TestCase):
             result=subprocess.run([sys.executable,str(repo/'scripts/verify.py')],cwd=repo,capture_output=True,text=True)
             self.assertNotEqual(result.returncode,0,result.stdout+result.stderr)
             self.assertIn('OpenRouter daily usage is stale',result.stdout)
+
+    def test_current_no_publish_status_allows_only_stale_source_date(self):
+        fixed=dt.datetime.fromisoformat(TEST_DATE+'T01:00:00+00:00')
+        last_issue_date=max(issue['date'] for issue in baseline()['issues'])
+        with tempfile.TemporaryDirectory() as temp:
+            repo=Path(temp)/'repo'
+            shutil.copytree(ROOT,repo,ignore=shutil.ignore_patterns('.git','dist','output','__pycache__','work','build-manifest.json'))
+            shutil.rmtree(repo/'.codex',ignore_errors=True)
+            self.assertLess(json.loads((repo/'data/usage.json').read_text())['source_as_of'],
+                            (fixed.date()-dt.timedelta(days=1)).isoformat())
+            first_build=subprocess.run([sys.executable,str(repo/'scripts/build.py')],cwd=repo,capture_output=True,text=True)
+            self.assertEqual(first_build.returncode,0,first_build.stdout+first_build.stderr)
+            issue_before=(repo/'dist/daily'/last_issue_date/'index.html').read_bytes()
+            rss_before=(repo/'dist/feed.xml').read_bytes();atom_before=(repo/'dist/atom.xml').read_bytes()
+            edition_before=(repo/'content/edition.json').read_bytes()
+            usage_before=(repo/'data/usage.json').read_bytes()
+            latest_issue=next(issue for issue in baseline()['issues'] if issue['date']==last_issue_date)
+            frozen_path=repo/latest_issue['metric_snapshot'];frozen_before=frozen_path.read_bytes()
+
+            code,output=verify_at(repo,fixed)
+            self.assertNotEqual(code,0,output)
+            self.assertIn('OpenRouter daily usage is stale',output)
+
+            record=daily_status.write_record(repo,TEST_DATE,'no_publish',2,'仅核实到两条合格新闻',now=fixed.isoformat())
+            self.assertEqual(record['last_issue_date'],last_issue_date)
+            build=subprocess.run([sys.executable,str(repo/'scripts/build.py')],cwd=repo,capture_output=True,text=True)
+            self.assertEqual(build.returncode,0,build.stdout+build.stderr)
+            code,output=verify_at(repo,fixed)
+            self.assertEqual(code,0,output)
+            self.assertIn('PASS: internal links',output)
+            for command in [['public_check.py'],['public_check.py','--dist']]:
+                result=subprocess.run([sys.executable,str(repo/'scripts'/command[0]),*command[1:]],cwd=repo,capture_output=True,text=True)
+                self.assertEqual(result.returncode,0,result.stdout+result.stderr)
+            self.assertEqual(edition_before,(repo/'content/edition.json').read_bytes())
+            self.assertEqual(usage_before,(repo/'data/usage.json').read_bytes())
+            self.assertEqual(frozen_before,frozen_path.read_bytes())
+            self.assertEqual(issue_before,(repo/'dist/daily'/last_issue_date/'index.html').read_bytes())
+            self.assertEqual(rss_before,(repo/'dist/feed.xml').read_bytes())
+            self.assertEqual(atom_before,(repo/'dist/atom.xml').read_bytes())
+            self.assertEqual(check_daily.validate_record(repo,TEST_DATE)['outcome'],'no_publish')
+            with patch.object(check_live,'inspect',return_value={'latest_issue_date':'2026-12-20','commit_sha':'fixture'}):
+                checked=check_daily.inspect(repo,'https://example.com',TEST_DATE,'fixture')
+            self.assertEqual(checked['outcome'],'no_publish')
+            self.assertEqual(checked['issue_date'],last_issue_date)
+
+    def test_no_publish_does_not_hide_metrics_or_collection_mismatch(self):
+        fixed=dt.datetime.fromisoformat(TEST_DATE+'T01:00:00+00:00')
+        with tempfile.TemporaryDirectory() as temp:
+            repo=Path(temp)/'repo'
+            shutil.copytree(ROOT,repo,ignore=shutil.ignore_patterns('.git','dist','output','__pycache__','work','build-manifest.json'))
+            daily_status.write_record(repo,TEST_DATE,'no_publish',2,'仅核实到两条合格新闻',now=fixed.isoformat())
+            usage_path=repo/'data/usage.json';usage=json.loads(usage_path.read_text());usage['scope']='mismatched snapshot'
+            usage_path.write_text(json.dumps(usage,ensure_ascii=False))
+            build=subprocess.run([sys.executable,str(repo/'scripts/build.py')],cwd=repo,capture_output=True,text=True)
+            self.assertEqual(build.returncode,0,build.stdout+build.stderr)
+            code,output=verify_at(repo,fixed)
+            self.assertNotEqual(code,0,output)
+            self.assertIn('Latest issue OpenRouter snapshot differs from current data',output)
+
+        with tempfile.TemporaryDirectory() as temp:
+            repo=Path(temp)/'repo'
+            shutil.copytree(ROOT,repo,ignore=shutil.ignore_patterns('.git','dist','output','__pycache__','work','build-manifest.json'))
+            daily_status.write_record(repo,TEST_DATE,'no_publish',2,'仅核实到两条合格新闻',now=fixed.isoformat())
+            snapshot_path=repo/'data/snapshot.json';snapshot=json.loads(snapshot_path.read_text())
+            snapshot['sources'][0]['http_status']=503
+            snapshot_path.write_text(json.dumps(snapshot,ensure_ascii=False))
+            build=subprocess.run([sys.executable,str(repo/'scripts/build.py')],cwd=repo,capture_output=True,text=True)
+            self.assertEqual(build.returncode,0,build.stdout+build.stderr)
+            code,output=verify_at(repo,fixed)
+            self.assertNotEqual(code,0,output)
+            self.assertIn('Required source collection failed',output)
+
+        with tempfile.TemporaryDirectory() as temp:
+            repo=Path(temp)/'repo'
+            shutil.copytree(ROOT,repo,ignore=shutil.ignore_patterns('.git','dist','output','__pycache__','work','build-manifest.json'))
+            status=daily_status.write_record(repo,TEST_DATE,'no_publish',2,'仅核实到两条合格新闻',now=fixed.isoformat())
+            status['eligible_event_count']=3
+            (repo/'data/daily-status'/f'{TEST_DATE}.json').write_text(json.dumps(status,ensure_ascii=False))
+            build=subprocess.run([sys.executable,str(repo/'scripts/build.py')],cwd=repo,capture_output=True,text=True)
+            self.assertEqual(build.returncode,0,build.stdout+build.stderr)
+            code,output=verify_at(repo,fixed)
+            self.assertNotEqual(code,0,output)
+            self.assertIn('Invalid current daily status',output)
+            self.assertIn('OpenRouter daily usage is stale',output)
+
+    def test_publisher_still_rejects_stale_usage_for_a_real_new_issue(self):
+        fixed=dt.datetime.fromisoformat(TEST_DATE+'T01:00:00+00:00')
+        with tempfile.TemporaryDirectory() as temp:
+            repo=Path(temp)/'repo'
+            shutil.copytree(ROOT,repo,ignore=shutil.ignore_patterns('.git','dist','output','__pycache__','work','build-manifest.json'))
+            edition_before=(repo/'content/edition.json').read_bytes()
+            base_datetime=dt.datetime
+            class FrozenDateTime(base_datetime):
+                @classmethod
+                def now(cls,tz=None):return fixed if tz is None else fixed.astimezone(tz)
+            with patch.object(dt,'datetime',FrozenDateTime):
+                with self.assertRaisesRegex(ValueError,'OpenRouter daily usage is stale'):
+                    editorial.publish(repo,draft(3),fixed.isoformat())
+            self.assertEqual(edition_before,(repo/'content/edition.json').read_bytes())
+            self.assertFalse((repo/'data/issues'/f'{TEST_DATE}.json').exists())
 
 class CollectionReliabilityTests(unittest.TestCase):
     def test_transient_source_failure_retries_once_then_succeeds(self):

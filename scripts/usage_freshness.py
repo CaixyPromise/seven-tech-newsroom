@@ -21,8 +21,8 @@ def _as_datetime(value, field):
     return parsed.astimezone(UTC)
 
 
-def validate_usage_freshness(usage, now=None):
-    """Raise ValueError unless the ranking covers the latest completed UTC day."""
+def validate_usage_freshness(usage, now=None, allow_stale_source=False):
+    """Validate ranking provenance/window, requiring a fresh source date by default."""
     now = now or dt.datetime.now(UTC)
     if now.tzinfo is None:
         raise ValueError("Freshness check time must include a timezone")
@@ -31,7 +31,7 @@ def validate_usage_freshness(usage, now=None):
     actual = _as_date(usage.get("source_as_of"), "source_as_of")
     if actual > now.date():
         raise ValueError(f"OpenRouter source_as_of is in the future: {actual} > {now.date()}")
-    if actual < expected:
+    if actual < expected and not allow_stale_source:
         raise ValueError(
             f"OpenRouter daily usage is stale: source_as_of={actual}; "
             f"expected at least {expected} UTC"

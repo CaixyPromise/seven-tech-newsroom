@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Focused static content, routing, provenance and feed acceptance checks."""
 from collections import Counter
+from check_daily import validate_record as validate_daily_record
 from news_graphics import validate_graphic
 from publish_issue import validate_presentation
 from usage_freshness import validate_usage_freshness
@@ -15,6 +16,7 @@ from pathlib import Path
 import posixpath
 import urllib.parse
 import xml.etree.ElementTree as ET
+from zoneinfo import ZoneInfo
 
 ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/'dist'
@@ -89,7 +91,18 @@ check(all(r.get('http_status')==200 for r in snapshot['sources']),'Required sour
 dt.date.fromisoformat(usage['source_as_of'])
 check(bool(usage['collection_method']) and bool(usage['source_url']),'Usage provenance missing')
 check(usage['license']=='CC BY 4.0','Missing usage attribution')
-try:validate_usage_freshness(usage)
+sgt_today=dt.datetime.now(dt.timezone.utc).astimezone(ZoneInfo('Asia/Singapore')).date().isoformat()
+daily_status_path=ROOT/'data'/'daily-status'/f'{sgt_today}.json'
+normal_no_publish=False
+if daily_status_path.is_file():
+    # A valid same-day no-publish record keeps the previous issue's metrics frozen.
+    # Only the source-date age bound is waived; ranking and window checks still run.
+    try:
+        daily_record=validate_daily_record(ROOT,sgt_today)
+        normal_no_publish=daily_record['outcome']=='no_publish'
+    except (OSError,ValueError,KeyError,TypeError) as exc:
+        check(False,f'Invalid current daily status: {exc}')
+try:validate_usage_freshness(usage,allow_stale_source=normal_no_publish)
 except ValueError as exc:check(False,str(exc))
 latest_issue=max(issues,key=lambda row:row['date']) if issues else None
 latest_saved=None
@@ -98,10 +111,9 @@ if latest_issue and latest_issue.get('metric_snapshot'):
     if latest_path.is_file():
         latest_saved=json.loads(latest_path.read_text())
         latest_usage=latest_saved.get('usage',{})
-        try:validate_usage_freshness(latest_usage)
+        try:validate_usage_freshness(latest_usage,allow_stale_source=normal_no_publish)
         except ValueError as exc:check(False,'Latest issue usage: '+str(exc))
-        check(latest_usage.get('source_as_of')==usage.get('source_as_of'),'Latest issue OpenRouter date differs from current data')
-        check(latest_usage.get('rows')==usage.get('rows'),'Latest issue OpenRouter rows differ from current data')
+        check(latest_usage==usage,'Latest issue OpenRouter snapshot differs from current data')
         correction=latest_saved.get('usage_correction')
         if correction:
             previous_path=correction.get('previous_snapshot_path','')
