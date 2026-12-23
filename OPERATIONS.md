@@ -107,14 +107,16 @@ graphic 包含 2—6 项（hub 最多 4 项）。每项有 label、value、detai
 ```sh
 python3 scripts/collect.py
 python3 scripts/github_trending.py  # optional; a skipped result does not block publication
+python3 -m unittest discover -s tests -v
 python3 scripts/publish_issue.py --draft work/draft-YYYY-MM-DD.json --snapshot-candidate <已审核候选路径> --check-only
 python3 scripts/publish_issue.py --draft work/draft-YYYY-MM-DD.json --snapshot-candidate <已审核候选路径>
-python3 -m unittest discover -s tests -v
 python3 scripts/build.py
 python3 scripts/verify.py
 python3 scripts/public_check.py
 python3 scripts/public_check.py --dist
 ```
+
+真实新期必须先运行 `publish_issue.py --check-only`，再用同一份草稿和候选正式导入。正式导入会严格验证 OpenRouter 新鲜度，并把本轮数据与新期冻结快照一并写入；之后才运行 `build.py`、`verify.py` 和两项公开检查。不要在正式导入前运行全量 `verify.py`：那时 `data/usage.json` 已是本轮数据，而当前最新期仍保留上一期冻结指标，二者短暂不一致是预期状态。只有导入和所有本地验证都通过后，才记录 `published` 日状态、提交和推送；失败时不得写成功状态或部署。
 
 在采集前先读取本文件及 `config/site.json`，检查 `git status --short` 和当前分支。只要出现未确认的 tracked 修改、分支不符或不能快进，就保留现场并停在检查步骤；不要 reset、stash、清理候选或继续写入同一文件。`collect.py` 默认将每次完整采集写到唯一的、被忽略的 `work/daily/<新加坡日期>/metrics-candidate-<运行标记>.json`，不会改 `data/snapshot.json` 或 `data/observations/`。命令输出会给出准确候选路径；审核及导入时把这个路径作为 `--snapshot-candidate` 传给 `publish_issue.py`。候选采集未完成时不生成文件，重新运行会产生新的候选。发布工具持有本地互斥锁、在写入前检查来源文件是否被外部改动，并用事务恢复文件保留发刊中断所需的那份指标候选。重复运行同一日期不会换期号、RSS GUID、首次发布时间、已发布事件集合或冻结快照。
 
