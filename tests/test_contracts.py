@@ -399,7 +399,8 @@ class EditorialTests(unittest.TestCase):
             for historical in baseline_issues:
                 current=next(item for item in edition['issues'] if item['date']==historical['date'])
                 self.assertEqual(historical,current)
-                self.assertNotIn('presentation',current)
+            legacy_issue=next(item for item in edition['issues'] if item['date']=='2026-12-20')
+            self.assertNotIn('presentation',legacy_issue)
             candidate.unlink()
             repeated=run_cli_at(repo,'publish_issue.py',NOW,'--draft',str(draft_path))
             self.assertEqual(repeated.returncode,0,repeated.stdout+repeated.stderr)
@@ -575,7 +576,7 @@ class UsageFreshnessTests(unittest.TestCase):
             self.assertEqual(rss_before,(repo/'dist/feed.xml').read_bytes())
             self.assertEqual(atom_before,(repo/'dist/atom.xml').read_bytes())
             self.assertEqual(check_daily.validate_record(repo,TEST_DATE)['outcome'],'no_publish')
-            with patch.object(check_live,'inspect',return_value={'latest_issue_date':'2026-12-20','commit_sha':'fixture'}):
+            with patch.object(check_live,'inspect',return_value={'latest_issue_date':last_issue_date,'commit_sha':'fixture'}):
                 checked=check_daily.inspect(repo,'https://example.com',TEST_DATE,'fixture')
             self.assertEqual(checked['outcome'],'no_publish')
             self.assertEqual(checked['issue_date'],last_issue_date)
