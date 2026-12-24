@@ -21512,6 +21512,351 @@
       ],
       "corrections": [],
       "publication_precision": "date"
+    },
+    {
+      "id": "openai-voyager-gpt-ada-physics-preview-20261221",
+      "category": "研究",
+      "title": "OpenAI 披露 GPT-Ada 参与两项物理研究，并开放有限预览",
+      "summary": "OpenAI 将 GPT-Ada 作为 Voyager 合作计划首个模型，并介绍两项相关理论物理预印本；GitHub 同日向有限客户开放 Copilot 私有预览。",
+      "body": [
+        "OpenAI 于 12 月 21 日介绍 Voyager，计划向特定企业和研究机构伙伴提供正在开发的前沿 AI 能力，并以 GPT-Ada 作为该项目首个模型。OpenAI 同日披露，两项理论物理预印本记录了研究人员使用 GPT-Ada 探索 M 理论中的宇宙加速膨胀模型，以及面向标准模型粒子实时模拟的哈密顿形式；GitHub 也宣布向有限客户开放 GPT-Ada 的 Copilot 私有预览，用于复杂、长时间的编码任务。",
+        "公告时，对外入口仍是机构合作或有限的 Copilot 私有预览，尚未面向普通用户普遍开放。两项成果处于预印本阶段，独立复现、在真实硬件上运行全规模粒子模拟的结果，以及后续扩大公开范围的时间表，都还没有由这些材料确认。"
+      ],
+      "facts": [
+        "OpenAI 将 GPT-Ada 称为 Voyager 项目首个可用模型，并把该计划面向企业和研究机构伙伴。",
+        "OpenAI 在 12 月 21 日介绍两项相关物理预印本，分别涉及 M 理论宇宙模型和手征格点规范理论的哈密顿形式。",
+        "GitHub 表示 GPT-Ada 进入 Copilot 私有预览，范围为有限客户。"
+      ],
+      "context": "GPT-Ada 的可用范围有限；研究材料仍为预印本。厂商与合作方公布的结果不能直接代表广泛任务表现或常规生产部署。",
+      "status": "有限合作与私有预览",
+      "published_at": "2026-12-21",
+      "publication_precision": "date",
+      "sources": [
+        {
+          "publisher": "OpenAI",
+          "title": "Introducing OpenAI Voyager",
+          "url": "https://openai.com/index/voyager/",
+          "published_at": "2026-12-21",
+          "accessed_at": "2026-12-24T01:05:26Z"
+        },
+        {
+          "publisher": "OpenAI",
+          "title": "GPT-Ada helps physicists make progress on decades-old problems",
+          "url": "https://openai.com/index/gpt-ada-physics/",
+          "published_at": "2026-12-21",
+          "accessed_at": "2026-12-24T01:05:26Z"
+        },
+        {
+          "publisher": "GitHub Changelog",
+          "title": "GPT-Ada is now in private preview for GitHub Copilot",
+          "url": "https://blog.github.com/changelog/2026-12-21-gpt-ada-is-now-in-private-preview-for-github-copilot/",
+          "published_at": "2026-12-21",
+          "accessed_at": "2026-12-24T01:05:26Z"
+        },
+        {
+          "publisher": "arXiv",
+          "title": "A Frontier de Sitter model in M theory",
+          "url": "https://arxiv.org/abs/2612.30255",
+          "published_at": "2026-12-18",
+          "accessed_at": "2026-12-24T01:05:26Z"
+        },
+        {
+          "publisher": "OpenAI",
+          "title": "Hamiltonian Formulation of Chiral Lattice Gauge Theories",
+          "url": "https://cdn.openai.com/pdf/e30847dd-30ae-4b10-94c2-d0797c97be47/hamiltonian-formulation-of-chiral-lattice-gauge-theories.pdf",
+          "published_at": "2026-12-21",
+          "accessed_at": "2026-12-24T01:05:26Z"
+        }
+      ],
+      "tags": [
+        "OpenAI",
+        "GPT-Ada",
+        "物理研究"
+      ],
+      "graphic": {
+        "layout": "timeline",
+        "theme": "violet",
+        "eyebrow": "OPENAI VOYAGER",
+        "title": "GPT-Ada 的当前开放范围",
+        "items": [
+          {
+            "label": "12 月 21 日",
+            "value": "Voyager 计划",
+            "detail": "面向企业和研究机构伙伴"
+          },
+          {
+            "label": "研究材料",
+            "value": "两项预印本",
+            "detail": "宇宙模型与格点理论方法"
+          },
+          {
+            "label": "代码工具",
+            "value": "Copilot 私有预览",
+            "detail": "仅限有限客户"
+          }
+        ],
+        "caption": "OpenAI 与 GitHub 公告中的访问范围；研究结论仍待后续验证。",
+        "source_refs": [
+          0,
+          1,
+          2
+        ]
+      },
+      "issue_date": "2026-12-24",
+      "discovered_at": "2026-12-24T01:13:29.244215+00:00",
+      "verified_at": "2026-12-24T01:13:29.244215+00:00",
+      "visual": "grid",
+      "corrections": []
+    },
+    {
+      "id": "nvidia-nemotron-dory2-4b-release-20261222",
+      "category": "模型",
+      "title": "NVIDIA 发布可调推理深度的 Dory2.0 4B 模型",
+      "summary": "Nemotron Labs 发布 Dory2.0 4B，可在推理时让共享层循环一至四次，以单一检查点调节计算量；权重提供多种格式。",
+      "body": [
+        "NVIDIA 于 12 月 22 日发布 Nemotron-Labs Dory2.0 4B。它把一组共享层在每个 token 上循环一至四次，让使用者在同一模型检查点中调节推理计算量；官方页面列出的上下文上限为 256K token，权重提供 BF16、NVFP4 和 GGUF 格式。",
+        "NVIDIA 报告称，增加循环次数可改善其评测中的部分准确率，并在四次循环时比一次循环少生成 44% 的输出 token。模型卡把许可列为 OpenMDW 1.1；这些性能结果来自 NVIDIA 自己的测试设置，仍需按实际任务、硬件与服务框架独立评估。"
+      ],
+      "facts": [
+        "官方模型卡将 Dory2.0 标为 4B 参数、最多 256K token 上下文，并列出 BF16、NVFP4 与 GGUF 格式。",
+        "NVIDIA 的研究页说明推理循环数可从一至四调整，循环复用权重而不增加模型参数。",
+        "NVIDIA 报告四次循环相较一次循环平均少生成 44% 输出 token；这是厂商评测结果。",
+        "Hugging Face 模型卡列出的许可为 OpenMDW Model License 1.1。"
+      ],
+      "context": "循环次数会改变计算量与准确率取舍；NVIDIA 公布的基准结果不等同于独立测试或生产服务表现。",
+      "status": "开放权重发布",
+      "published_at": "2026-12-22",
+      "publication_precision": "date",
+      "sources": [
+        {
+          "publisher": "NVIDIA Nemotron",
+          "title": "Dory2.0 4B: A Looped Language Model That Teaches Itself",
+          "url": "https://research.nvidia.com/labs/nemotron/dory2.0/",
+          "published_at": "2026-12-22",
+          "accessed_at": "2026-12-24T01:05:26Z"
+        },
+        {
+          "publisher": "NVIDIA / Hugging Face",
+          "title": "NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16 model card",
+          "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16",
+          "published_at": "2026-12-22",
+          "accessed_at": "2026-12-24T01:05:26Z"
+        }
+      ],
+      "tags": [
+        "NVIDIA",
+        "Nemotron",
+        "开放权重"
+      ],
+      "graphic": {
+        "layout": "specs",
+        "theme": "blue",
+        "eyebrow": "NVIDIA NEMOTRON",
+        "title": "Dory2.0 4B 推理配置",
+        "items": [
+          {
+            "label": "参数规模",
+            "value": "4B",
+            "detail": "单一模型检查点"
+          },
+          {
+            "label": "循环次数",
+            "value": "1–4 次",
+            "detail": "推理时调节计算量"
+          },
+          {
+            "label": "上下文",
+            "value": "最高 256K",
+            "detail": "官方模型卡规格"
+          },
+          {
+            "label": "权重格式",
+            "value": "BF16 / NVFP4 / GGUF",
+            "detail": "NVIDIA 公布的格式"
+          }
+        ],
+        "caption": "规格来自 NVIDIA 官方研究页和模型卡；性能基准为 NVIDIA 自测。",
+        "source_refs": [
+          0,
+          1
+        ]
+      },
+      "issue_date": "2026-12-24",
+      "discovered_at": "2026-12-24T01:13:29.244215+00:00",
+      "verified_at": "2026-12-24T01:13:29.244215+00:00",
+      "visual": "grid",
+      "corrections": []
+    },
+    {
+      "id": "moonshot-kimi-k32-flash-launch-20261222",
+      "category": "产品",
+      "title": "Kimi K3.2 Flash 上线应用，API 与权重仍待开放",
+      "summary": "Moonshot AI 推出首款 Flash 系列模型，支持百万 token 上下文与图像、视频输入；独立评测显示其指数成绩与较高输出 token 用量并存。",
+      "body": [
+        "Moonshot AI 于 12 月 22 日推出 Kimi K3.2 Flash，定位为更快、成本更低的日常工作模型，支持 1M token 上下文以及图像和视频输入。公司表示模型已开始进入 Kimi Work、Kimi Code、Kimi.com 和 Kimi App，用户端 rollout 可能需要最多 12 小时；API 与权重则计划在随后数周开放。",
+        "Artificial Analysis 的独立评测给 K3.2 Flash 的 Intelligence Index v5.1 打出 43 分，同时记录每项任务约 277K 个输出 token，约为 K3.1 Pro 的 3.4 倍。该指数汇总多个任务，不能直接代替具体工作负载测试；Moonshot 也表示 K3.1 Pro 在更难任务上仍更强。"
+      ],
+      "facts": [
+        "Moonshot 表示 K3.2 Flash 支持 1M 上下文和原生图像、视频输入，并向四个 Kimi 产品入口开始 rollout。",
+        "Moonshot 表示 API 和开放权重会在随后数周推出；公告未给出确切日期。",
+        "Artificial Analysis 于 12 月 21 日报告 Intelligence Index v5.1 得分 43，并称每项任务使用约 277K 输出 token，为 K3.1 Pro 的 3.4 倍。"
+      ],
+      "context": "产品上线范围与发布时间以 Moonshot 公告为准；Artificial Analysis 分数和 token 用量来自其规定的多项评测，不代表所有应用场景。",
+      "status": "应用 rollout；API 与权重待发布",
+      "published_at": "2026-12-22",
+      "publication_precision": "date",
+      "sources": [
+        {
+          "publisher": "Moonshot AI",
+          "title": "Meet Kimi K3.2 Flash, Our First Flash Model for Everyday Work",
+          "url": "https://www.kimi.com/en/blog/kimi-k3-2-flash",
+          "published_at": "2026-12-22",
+          "accessed_at": "2026-12-24T01:05:26Z"
+        },
+        {
+          "publisher": "Artificial Analysis",
+          "title": "Kimi K3.2 Flash scores 43 on the Artificial Analysis Intelligence Index",
+          "url": "https://artificialanalysis.ai/models/kimi-k3-2-flash",
+          "published_at": "2026-12-21",
+          "accessed_at": "2026-12-24T01:05:26Z"
+        }
+      ],
+      "tags": [
+        "Moonshot AI",
+        "Kimi",
+        "独立评测"
+      ],
+      "graphic": {
+        "layout": "specs",
+        "theme": "teal",
+        "eyebrow": "MOONSHOT AI",
+        "title": "Kimi K3.2 Flash 上线进度",
+        "items": [
+          {
+            "label": "上下文",
+            "value": "1M token",
+            "detail": "Moonshot 公布规格"
+          },
+          {
+            "label": "输入方式",
+            "value": "图像与视频",
+            "detail": "原生支持"
+          },
+          {
+            "label": "应用入口",
+            "value": "四个 Kimi 产品",
+            "detail": "逐步 rollout，最长 12 小时"
+          },
+          {
+            "label": "独立指数",
+            "value": "43 分",
+            "detail": "AA Index v5.1；约 277K 输出 token/任务"
+          }
+        ],
+        "caption": "产品规格来自 Moonshot；独立指数与输出 token 用量来自 Artificial Analysis。",
+        "source_refs": [
+          0,
+          1
+        ]
+      },
+      "issue_date": "2026-12-24",
+      "discovered_at": "2026-12-24T01:13:29.244215+00:00",
+      "verified_at": "2026-12-24T01:13:29.244215+00:00",
+      "visual": "grid",
+      "corrections": []
+    },
+    {
+      "id": "zai-glm54-weights-release-20261223",
+      "category": "模型",
+      "title": "Z.ai 开放 GLM-5.4 权重，许可证为定制条款",
+      "summary": "GLM-5.4 的 754B 参数权重已出现在 Z.ai 官方 Hugging Face 仓库；许可允许多种使用，但大型模型即服务商用需先通过安全审查。",
+      "body": [
+        "Z.ai 的 GLM-5.4 官方 Hugging Face 仓库于 12 月 23 日加入完整权重文件，模型卡标注 754B 参数，并列出 Transformers、vLLM 与 SGLang 等部署路径。这使模型从托管 API 服务扩展到可下载权重的形式；GLM-5.4 支持 1M token 上下文的规格也列在 Z.ai 文档中。",
+        "随仓库发布的 GLM-5.4 License 允许使用、修改、分发和部署，但不是标准开放源码许可证。若被许可方或关联方经营模型即服务业务，且连续 12 个月合计收入超过 10 亿美元，任何商业用途前都必须通过 Z.ai 安全审查；其他部署与评测结果仍需用户自行验证。"
+      ],
+      "facts": [
+        "Z.ai 官方 Hugging Face 仓库的首个 commit 时间为 2026-12-23T11:21:22Z，随后加入 GLM-5.4 权重文件。",
+        "模型卡标注 754B 参数、license: other，并链接 Z.ai 文档与自托管框架。",
+        "GLM-5.4 License 允许使用、复制、修改、分发、再许可、销售和部署，并规定大型 MaaS 业务的商用安全审查条件。"
+      ],
+      "context": "权重开放不代表训练数据与全部训练代码公开；许可证为 Z.ai 自定义条款，超过指定收入门槛且经营 MaaS 的主体须先通过安全审查。",
+      "status": "开放权重；定制许可证",
+      "published_at": "2026-12-23",
+      "publication_precision": "date",
+      "sources": [
+        {
+          "publisher": "Z.ai / Hugging Face",
+          "title": "GLM-5.4 official model card and weights",
+          "url": "https://huggingface.co/zai-org/GLM-5.4",
+          "published_at": "2026-12-23",
+          "accessed_at": "2026-12-24T01:05:26Z"
+        },
+        {
+          "publisher": "Z.ai / Hugging Face",
+          "title": "GLM-5.4 License",
+          "url": "https://huggingface.co/zai-org/GLM-5.4/raw/main/LICENSE",
+          "published_at": "2026-12-23",
+          "accessed_at": "2026-12-24T01:05:26Z"
+        },
+        {
+          "publisher": "Z.ai / Hugging Face",
+          "title": "GLM-5.4 repository commit history",
+          "url": "https://huggingface.co/zai-org/GLM-5.4/commits/main",
+          "published_at": "2026-12-23",
+          "accessed_at": "2026-12-24T01:05:26Z"
+        },
+        {
+          "publisher": "Z.ai Developer Documentation",
+          "title": "GLM-5.4 model specifications and deployment guide",
+          "url": "https://docs.z.ai/guides/llm/glm-5.4",
+          "published_at": null,
+          "accessed_at": "2026-12-24T01:05:26Z"
+        }
+      ],
+      "tags": [
+        "Z.ai",
+        "GLM-5.4",
+        "开放权重"
+      ],
+      "graphic": {
+        "layout": "specs",
+        "theme": "amber",
+        "eyebrow": "Z.AI GLM-5.4",
+        "title": "权重开放后的使用边界",
+        "items": [
+          {
+            "label": "参数规模",
+            "value": "754B",
+            "detail": "官方模型卡规格"
+          },
+          {
+            "label": "上下文",
+            "value": "1M token",
+            "detail": "Z.ai 文档规格"
+          },
+          {
+            "label": "授权类型",
+            "value": "定制 License",
+            "detail": "Hugging Face 标记为 other"
+          },
+          {
+            "label": "MaaS 条件",
+            "value": "收入超 10 亿美元",
+            "detail": "商用前须通过 Z.ai 安全审查"
+          }
+        ],
+        "caption": "模型参数、上下文与使用条件来自官方模型卡、文档及许可证。",
+        "source_refs": [
+          0,
+          1,
+          3
+        ]
+      },
+      "issue_date": "2026-12-24",
+      "discovered_at": "2026-12-24T01:13:29.244215+00:00",
+      "verified_at": "2026-12-24T01:13:29.244215+00:00",
+      "visual": "grid",
+      "corrections": []
     }
   ],
   "issues": [
@@ -22540,7 +22885,41 @@
       "updated_at": "2026-12-20T01:17:12.261557+00:00",
       "kind": "每日精选",
       "metric_snapshot": "data/issues/2026-12-20.json"
+    },
+    {
+      "date": "2026-12-24",
+      "title": "模型走向协作、开放与实测",
+      "dek": "GPT-Ada 进入有限伙伴渠道，Dory2.0 与 GLM-5.4 开放权重，Kimi K3.2 Flash 开始进入产品。",
+      "coverage": "2026-12-20 09:00 至 2026-12-24 09:00（Asia/Singapore）",
+      "lead_ids": [
+        "openai-voyager-gpt-ada-physics-preview-20261221"
+      ],
+      "presentation": {
+        "schema_version": 1,
+        "deep_dive": {
+          "event_id": "openai-voyager-gpt-ada-physics-preview-20261221",
+          "what_changed": "OpenAI 将 GPT-Ada 作为 Voyager 的首个模型提供给合作伙伴，并为有限 GitHub Copilot 客户开启私有预览；同时公开其参与的两项物理研究材料。",
+          "who_can_use": "Voyager 面向受邀企业与研究机构；Copilot 公告所说的是有限客户私有预览，普通用户尚无普遍开放入口。",
+          "unverified": "两项物理工作仍处预印本阶段；独立复现、全规模硬件模拟、普遍可用时间和常规生产效果尚未确认。"
+        },
+        "brief_event_ids": [
+          "nvidia-nemotron-dory2-4b-release-20261222",
+          "moonshot-kimi-k32-flash-launch-20261222",
+          "zai-glm54-weights-release-20261223"
+        ]
+      },
+      "event_ids": [
+        "openai-voyager-gpt-ada-physics-preview-20261221",
+        "nvidia-nemotron-dory2-4b-release-20261222",
+        "moonshot-kimi-k32-flash-launch-20261222",
+        "zai-glm54-weights-release-20261223"
+      ],
+      "number": "041",
+      "published_at": "2026-12-24T01:13:29.244215+00:00",
+      "updated_at": "2026-12-24T01:13:29.244215+00:00",
+      "kind": "每日精选",
+      "metric_snapshot": "data/issues/2026-12-24.json"
     }
   ],
-  "updated_at": "2026-12-20T01:17:12.261557+00:00"
+  "updated_at": "2026-12-24T01:13:29.244215+00:00"
 }
