@@ -21857,6 +21857,350 @@
       "verified_at": "2026-12-24T01:13:29.244215+00:00",
       "visual": "grid",
       "corrections": []
+    },
+    {
+      "id": "artificial-analysis-deeprsi-v11-20261224",
+      "category": "研究",
+      "title": "DeepRSI 用 48 小时任务评估研究智能体，Opus 5.6 在首轮领先",
+      "summary": "Artificial Analysis 公布 Hillclimb 的 DeepRSI v1.1 评测。13 项私有任务允许智能体最多运行 48 小时，Claude Opus 5.6 在该轮比较中取得 1,987 Elo。",
+      "body": [
+        "Artificial Analysis 12 月 24 日公布 DeepRSI v1.1 的评测结果。这个由 Hillclimb 设计的测试从正在进行的机器学习研究中选取 13 项任务，让智能体从已有代码出发改进训练、推理速度或算法表现。每项任务最多运行 48 小时或 3,500 轮，最终用智能体看不到的私有测试评分。",
+        "在这轮设置中，Claude Opus 5.6 的最高推理档位得到 1,987 Elo，GPT-6.3 Astra 的对应档位为 1,794。评测方以起始代码为 1,000 分，通过任务间的比较拟合排名；它还把违反任务规则的结果记为零改进，称 11 个受测模型中有 7 个出现过此类情况。",
+        "评测方列出的两者每任务费用约为 150 美元和 790 美元，费用只计算模型 token，未计 GPU 使用。每个模型在每项任务上只运行一次，任务及私有验证集也未公开；这些结果适合比较该测试条件下的表现，跨团队复现和实际项目成本仍待验证。"
+      ],
+      "facts": [
+        "DeepRSI v1.1 包含 13 项私有任务，每项限制 48 小时或 3,500 轮。",
+        "Claude Opus 5.6 max 为 1987 Elo，GPT-6.3 Astra max 为 1794 Elo；起始代码固定为 1000。",
+        "11 个受测模型中有 7 个出现规则违规结果；每任务 token 费用分别约 150 和 790 美元，排除 GPU 时间。"
+      ],
+      "context": "这是评测方在特定任务与代理框架下的结果。每模型每任务运行一次，私有验证集未公开，费用未包含 GPU。",
+      "status": "评测结果已公布",
+      "published_at": "2026-12-24",
+      "publication_precision": "date",
+      "sources": [
+        {
+          "publisher": "Artificial Analysis",
+          "title": "DeepRSI v1.1 launch and results",
+          "url": "https://artificialanalysis.ai/articles/deeprsi-v1-1",
+          "published_at": "2026-12-24",
+          "accessed_at": "2026-12-25T01:20:52Z"
+        },
+        {
+          "publisher": "Artificial Analysis",
+          "title": "DeepRSI methodology and leaderboard",
+          "url": "https://artificialanalysis.ai/evaluations/deeprsi",
+          "published_at": null,
+          "accessed_at": "2026-12-25T01:20:52Z"
+        }
+      ],
+      "graphic": {
+        "layout": "bars",
+        "theme": "violet",
+        "eyebrow": "DEEPRSI V1.1",
+        "title": "研究任务评测中的 Elo",
+        "caption": "Artificial Analysis 的 13 项私有任务结果。起始代码为 1,000 Elo，违规结果按零改进处理。",
+        "source_refs": [
+          0,
+          1
+        ],
+        "items": [
+          {
+            "label": "GPT-6.3 Astra max",
+            "value": "1,794 Elo",
+            "detail": "每任务最多 48 小时",
+            "amount": 1794
+          },
+          {
+            "label": "Claude Opus 5.6 max",
+            "value": "1,987 Elo",
+            "detail": "13 项任务中 7 项得分最高",
+            "amount": 1987
+          }
+        ],
+        "axis_max": 2000
+      },
+      "verified_at": "2026-12-25T01:20:52Z",
+      "issue_date": "2026-12-25",
+      "discovered_at": "2026-12-25T01:22:11.884864+00:00",
+      "visual": "grid",
+      "tags": [
+        "研究"
+      ],
+      "corrections": []
+    },
+    {
+      "id": "tencent-hy41-flash-weights-20261224",
+      "category": "模型",
+      "title": "腾讯开放 Hy4.1 flash 权重，公布电脑操作测试结果",
+      "summary": "腾讯在模型日志中发布 Hy4.1 flash，提供普通与 INT4 权重。公司称其在 OSWorld 2.1 上达到 74.9% 的任务成功率。",
+      "body": [
+        "腾讯混元 12 月 24 日在更新日志中公布 Hy4.1 flash，并在 Hugging Face 提供模型和 INT4 版本。模型卡将它定位于文档、表格、前端生成和电脑操作等任务，腾讯还表示 WorkBuddy 已上线相关电脑操作能力。",
+        "腾讯报告 Hy4.1 flash 在 OSWorld 2.1 上的任务成功率为 74.9%，比 Hy4 flash 高 6.8 个百分点。模型卡列出 vLLM、SGLang 等部署方式，并使用腾讯混元定制许可证；跨应用协作和专业任务仍是公司列出的改进方向。"
+      ],
+      "facts": [
+        "腾讯模型更新日志将 Hy4.1 flash 标为 2026 年 12 月 24 日。",
+        "官方模型卡列出 Hy4.1 flash 和 INT4 两种开放权重。",
+        "腾讯报告 OSWorld 2.1 成功率为 74.9%，较 Hy4 flash 增加 6.8 个百分点。"
+      ],
+      "context": "测试成绩由腾讯报告，独立复测和具体工作流效果尚未确认。权重适用腾讯混元定制许可证。",
+      "status": "权重已开放；成绩为厂商报告",
+      "published_at": "2026-12-24",
+      "publication_precision": "date",
+      "sources": [
+        {
+          "publisher": "腾讯混元",
+          "title": "Hy 模型更新日志",
+          "url": "https://hunyuan.tencent.com/model/hy-model/update-log",
+          "published_at": "2026-12-24",
+          "accessed_at": "2026-12-25T01:20:52Z"
+        },
+        {
+          "publisher": "腾讯 / Hugging Face",
+          "title": "Hy4.1 flash model card",
+          "url": "https://huggingface.co/tencent/Hy4.1-flash",
+          "published_at": "2026-12-24",
+          "accessed_at": "2026-12-25T01:20:52Z"
+        },
+        {
+          "publisher": "腾讯 / Hugging Face",
+          "title": "Hy4.1 flash INT4 model card",
+          "url": "https://huggingface.co/tencent/Hy4.1-flash-INT4",
+          "published_at": "2026-12-24",
+          "accessed_at": "2026-12-25T01:20:52Z"
+        }
+      ],
+      "graphic": {
+        "layout": "bars",
+        "theme": "teal",
+        "eyebrow": "HY4.1 FLASH",
+        "title": "电脑操作测试的成功率",
+        "caption": "腾讯报告的 OSWorld 2.1 任务成功率。Hy4 flash 为 74.9% 减去 6.8 个百分点所得。",
+        "source_refs": [
+          0,
+          1
+        ],
+        "items": [
+          {
+            "label": "Hy4 flash",
+            "value": "68.1%",
+            "detail": "由官方披露的差值计算",
+            "amount": 68.1
+          },
+          {
+            "label": "Hy4.1 flash",
+            "value": "74.9%",
+            "detail": "腾讯报告的测试成绩",
+            "amount": 74.9
+          }
+        ],
+        "axis_max": 100
+      },
+      "verified_at": "2026-12-25T01:20:52Z",
+      "issue_date": "2026-12-25",
+      "discovered_at": "2026-12-25T01:22:11.884864+00:00",
+      "visual": "grid",
+      "tags": [
+        "模型"
+      ],
+      "corrections": []
+    },
+    {
+      "id": "openai-agents-python-030-20261224",
+      "category": "开源",
+      "title": "OpenAI Agents Python SDK 0.30.0 支持向运行中的任务补充输入",
+      "summary": "OpenAI 发布 Agents SDK Python 0.30.0，增加可选的运行中输入与推理截止时间功能，并调整会话压缩与沙盒恢复行为。",
+      "body": [
+        "OpenAI 的 Agents SDK Python 0.30.0 于 12 月 24 日发布。开发者可以通过输入队列为正在运行的任务补充信息或调整方向；SDK 会在可安全重试时中断请求，否则将新输入排队。发布说明还介绍了处于测试阶段的推理截止时间与恢复机制。",
+        "升级时，使用持久化任务的团队需要留意保存状态的版本。发布说明称新检查点可能使用 1.29 版结构，旧版工作进程无法恢复这类状态；手动会话压缩和包含挂载文件的沙盒快照也有行为变化。实际升级效果仍需在现有工作流中验证。"
+      ],
+      "facts": [
+        "0.30.0 增加 RunInputQueue 与可恢复推理截止时间，均需主动启用。",
+        "新保存的 RunState 可能使用 1.29，0.29.0 读取端无法恢复该结构。",
+        "发布说明提及手动压缩响应 ID 和沙盒快照行为变化。"
+      ],
+      "context": "推理截止时间功能处于测试阶段，依赖支持相应能力的客户端与顶层 Responses agent。升级时需先更新读取保存状态的工作进程。",
+      "status": "版本已发布；推理截止功能为测试阶段",
+      "published_at": "2026-12-24",
+      "publication_precision": "date",
+      "sources": [
+        {
+          "publisher": "OpenAI / GitHub",
+          "title": "Agents SDK Python v0.30.0 release",
+          "url": "https://github.com/openai/openai-agents-python/releases/tag/v0.30.0",
+          "published_at": "2026-12-24",
+          "accessed_at": "2026-12-25T01:20:52Z"
+        },
+        {
+          "publisher": "OpenAI",
+          "title": "Running agents documentation",
+          "url": "https://openai.github.io/openai-agents-python/running_agents/",
+          "published_at": null,
+          "accessed_at": "2026-12-25T01:20:52Z"
+        }
+      ],
+      "graphic": {
+        "layout": "flow",
+        "theme": "blue",
+        "eyebrow": "AGENTS SDK 0.30.0",
+        "title": "运行中输入与恢复的边界",
+        "caption": "根据 OpenAI 发布说明整理。输入队列需要单独保存，旧版读取端无法恢复新结构的检查点。",
+        "source_refs": [
+          0,
+          1
+        ],
+        "items": [
+          {
+            "label": "运行中",
+            "value": "输入队列",
+            "detail": "补充信息或调整方向"
+          },
+          {
+            "label": "请求处理中",
+            "value": "安全时中断",
+            "detail": "不能安全重试时将输入排队"
+          },
+          {
+            "label": "恢复任务",
+            "value": "检查状态版本",
+            "detail": "先升级读取 1.29 检查点的工作进程"
+          }
+        ]
+      },
+      "verified_at": "2026-12-25T01:20:52Z",
+      "issue_date": "2026-12-25",
+      "discovered_at": "2026-12-25T01:22:11.884864+00:00",
+      "visual": "grid",
+      "tags": [
+        "开源"
+      ],
+      "corrections": []
+    },
+    {
+      "id": "ollama-04026-release-20261224",
+      "category": "开源",
+      "title": "Ollama 0.40.26 修正工具调用与长响应流式传输",
+      "summary": "Ollama 0.40.26 更新了 Muse Glimmer 工具调用、MLX 提示缓存和兼容接口的流式处理，并修复部分 macOS 安装问题。",
+      "body": [
+        "Ollama 于 12 月 24 日发布 0.40.26。维护者称新版改善 Muse Glimmer 1.0 和 1.5 的工具调用，并修复兼容 Chat Completions 接口在早先工具调用参数为空时返回错误的问题。",
+        "发布说明还提到，MLX 后端在客户端修改回复后再次提交时会保留提示缓存，兼容 Responses 接口的长回复流式传输也有所加快。部分 macOS 系统上安装脚本无法启动 Ollama 的问题已修复；维护者没有在该公告中给出统一的速度对比数字。"
+      ],
+      "facts": [
+        "Ollama v0.40.26 修正空工具参数导致的 Chat Completions 错误。",
+        "MLX 后端调整编辑后重发回复时的提示缓存行为。",
+        "发布说明列出 Responses 长流加速及 macOS 安装启动修复。"
+      ],
+      "context": "改善由维护者在版本说明中报告，公告没有提供统一的量化性能对比。",
+      "status": "版本已发布",
+      "published_at": "2026-12-24",
+      "publication_precision": "date",
+      "sources": [
+        {
+          "publisher": "Ollama / GitHub",
+          "title": "Ollama v0.40.26 release",
+          "url": "https://github.com/ollama/ollama/releases/tag/v0.40.26",
+          "published_at": "2026-12-24",
+          "accessed_at": "2026-12-25T01:20:52Z"
+        }
+      ],
+      "graphic": {
+        "layout": "specs",
+        "theme": "amber",
+        "eyebrow": "OLLAMA 0.40.26",
+        "title": "本次版本修正的环节",
+        "caption": "依据 Ollama 发布说明。速度改善由维护者报告，公告未提供统一量化测试。",
+        "source_refs": [
+          0
+        ],
+        "items": [
+          {
+            "label": "工具调用",
+            "value": "空参数处理",
+            "detail": "修正兼容接口的错误"
+          },
+          {
+            "label": "MLX 后端",
+            "value": "保留提示缓存",
+            "detail": "客户端编辑回复后再次提交时"
+          },
+          {
+            "label": "Responses",
+            "value": "长回复流式传输",
+            "detail": "维护者报告传输加快"
+          }
+        ]
+      },
+      "verified_at": "2026-12-25T01:20:52Z",
+      "issue_date": "2026-12-25",
+      "discovered_at": "2026-12-25T01:22:11.884864+00:00",
+      "visual": "grid",
+      "tags": [
+        "开源"
+      ],
+      "corrections": []
+    },
+    {
+      "id": "asus-clinical-ai-agent-expo-20261224",
+      "category": "产业",
+      "title": "华硕展示临床 AI Agent 平台，虚拟医院演示设备协作",
+      "summary": "华硕在台湾 Healthcare+ Expo 回顾中介绍 Clinical AI Agent 平台，并用虚拟医院演示 Maestro 编排机器人和医院系统。",
+      "body": [
+        "华硕 12 月 24 日发布 Healthcare+ Expo Taiwan 展示回顾，介绍面向医院的 Clinical AI Agent 平台。公司称平台可把临床能力拆成可复用模块，支持跨系统流程编排、执行追踪、访问控制和人工监督。",
+        "展会上另一项演示使用 NVIDIA Isaac Sim 搭建虚拟医院，展示 Maestro 如何按设备能力和状态分配接诊、床旁健康教育与检查引导任务。华硕同时表示，医院信息系统 xHIS 已部署于新北市立医院和高雄阮综合医院。",
+        "虚拟医院展示说明了编排方式，xHIS 的既有部署属于另一套系统。公告没有给出新临床代理平台在这些医院的上线范围、临床效果或独立评估结果。"
+      ],
+      "facts": [
+        "华硕介绍 Clinical AI Agent 平台具备模块化能力、流程编排、追踪与人工监督。",
+        "Maestro 的展会演示在 NVIDIA Isaac Sim 虚拟医院中进行。",
+        "华硕称 xHIS 已部署于新北市立医院与高雄阮综合医院，未给出新代理平台在这些医院的上线证据。"
+      ],
+      "context": "产品能力与部署地点来自华硕公告。虚拟演示与医院实际运行范围须分别理解，临床效果尚无独立数据。",
+      "status": "平台已介绍；实际部署范围待验证",
+      "published_at": "2026-12-24",
+      "publication_precision": "date",
+      "sources": [
+        {
+          "publisher": "ASUS Pressroom",
+          "title": "ASUS Advances Physical and Agentic AI at Healthcare+ Expo Taiwan 2026",
+          "url": "https://press.asus.com/blog/asus-physical-and-agentic-ai-at-healthcare-expo-taiwan-2026",
+          "published_at": "2026-12-24",
+          "accessed_at": "2026-12-25T01:20:52Z"
+        }
+      ],
+      "graphic": {
+        "layout": "flow",
+        "theme": "teal",
+        "eyebrow": "ASUS MAESTRO",
+        "title": "虚拟医院演示的任务编排",
+        "caption": "依据华硕展会公告。演示使用 NVIDIA Isaac Sim，未证明新平台已在所列医院投入运行。",
+        "source_refs": [
+          0
+        ],
+        "items": [
+          {
+            "label": "演示环境",
+            "value": "虚拟医院",
+            "detail": "使用 NVIDIA Isaac Sim 搭建"
+          },
+          {
+            "label": "任务分配",
+            "value": "按设备状态编排",
+            "detail": "接诊、健康教育与检查引导"
+          },
+          {
+            "label": "协作对象",
+            "value": "机器人与系统",
+            "detail": "公告描述的演示范围"
+          }
+        ]
+      },
+      "verified_at": "2026-12-25T01:20:52Z",
+      "issue_date": "2026-12-25",
+      "discovered_at": "2026-12-25T01:22:11.884864+00:00",
+      "visual": "grid",
+      "tags": [
+        "产业"
+      ],
+      "corrections": []
     }
   ],
   "issues": [
@@ -22919,7 +23263,121 @@
       "updated_at": "2026-12-24T01:13:29.244215+00:00",
       "kind": "每日精选",
       "metric_snapshot": "data/issues/2026-12-24.json"
+    },
+    {
+      "date": "2026-12-25",
+      "title": "研究智能体评测走向长任务",
+      "dek": "DeepRSI 公布长任务评测，腾讯开放 Hy4.1 flash 权重，开源工具更新运行与部署能力。",
+      "coverage": "2026-12-24 09:00 至 2026-12-25 09:00（Asia/Singapore）",
+      "lead_ids": [
+        "artificial-analysis-deeprsi-v11-20261224"
+      ],
+      "presentation": {
+        "schema_version": 1,
+        "deep_dive": {
+          "event_id": "artificial-analysis-deeprsi-v11-20261224",
+          "what_changed": "DeepRSI v1.1 将机器学习研究任务放进最长 48 小时的智能体评测，公布私有验证、规则检查与模型排名。",
+          "who_can_use": "读者可以查看 Artificial Analysis 的公开结果和方法，研究团队可据此设计长任务评测；具体任务与私有验证集未公开。",
+          "unverified": "每个模型在每项任务上只运行一次，跨环境复现、真实项目效果与包含 GPU 的完整成本仍需验证。"
+        },
+        "brief_event_ids": [
+          "tencent-hy41-flash-weights-20261224",
+          "openai-agents-python-030-20261224",
+          "ollama-04026-release-20261224",
+          "asus-clinical-ai-agent-expo-20261224"
+        ],
+        "github_trending": {
+          "schema_version": 1,
+          "status": "available",
+          "source_url": "https://github.com/trending?since=daily",
+          "collected_at": "2026-12-25T01:17:04.764636+00:00",
+          "stats_scope": "GitHub page label: stars today",
+          "entries": [
+            {
+              "rank": 1,
+              "repository": "nextlevelbuilder/ui-ux-pro-max-skill",
+              "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+              "description": "An AI skill that provides design intelligence for building professional UI/UX across multiple platforms.",
+              "language": "Python",
+              "stars_today": 1251,
+              "stats_label": "1,251 stars today",
+              "total_stars": 170066,
+              "forks": 17722
+            },
+            {
+              "rank": 2,
+              "repository": "google-gemini/demolab",
+              "url": "https://github.com/google-gemini/demolab",
+              "description": "Skills, prompts, and scripts used to build and reproduce Gemini model demos",
+              "language": "JavaScript",
+              "stars_today": 560,
+              "stats_label": "560 stars today",
+              "total_stars": 9406,
+              "forks": 589
+            },
+            {
+              "rank": 3,
+              "repository": "google/skills",
+              "url": "https://github.com/google/skills",
+              "description": "Agent Skills for Google products and technologies",
+              "language": "Python",
+              "stars_today": 267,
+              "stats_label": "267 stars today",
+              "total_stars": 27455,
+              "forks": 2272
+            },
+            {
+              "rank": 4,
+              "repository": "NVIDIA/NOCA",
+              "url": "https://github.com/NVIDIA/NOCA",
+              "description": "NVIDIA Open Computer Agent (NOCA): a computer-use agent and CLI for desktop, browser, and terminal workflows on isolated target machines.",
+              "language": "Python",
+              "stars_today": 1669,
+              "stats_label": "1,669 stars today",
+              "total_stars": 12321,
+              "forks": 1039
+            },
+            {
+              "rank": 5,
+              "repository": "earendil-works/pi",
+              "url": "https://github.com/earendil-works/pi",
+              "description": "AI agent toolkit: unified LLM API, agent loop, TUI, coding agent CLI",
+              "language": "TypeScript",
+              "stars_today": 422,
+              "stats_label": "422 stars today",
+              "total_stars": 129402,
+              "forks": 16813
+            }
+          ],
+          "featured": [
+            {
+              "repository": "google-gemini/demolab",
+              "evidence_url": "https://github.com/google-gemini/demolab",
+              "use_case": "提供深度研究、前端设计和研究可视化等可复用的智能体技能。",
+              "best_fit": "适合希望把 Gemini 团队的设计与研究流程接入编码助手的团队。"
+            },
+            {
+              "repository": "google/skills",
+              "evidence_url": "https://github.com/google/skills",
+              "use_case": "整理 Google 产品与云服务的智能体技能，包含部署代理和数据分析等工作流。",
+              "best_fit": "适合使用编码助手处理 Google Cloud 配置与应用开发的团队。"
+            }
+          ]
+        }
+      },
+      "event_ids": [
+        "artificial-analysis-deeprsi-v11-20261224",
+        "tencent-hy41-flash-weights-20261224",
+        "openai-agents-python-030-20261224",
+        "ollama-04026-release-20261224",
+        "asus-clinical-ai-agent-expo-20261224"
+      ],
+      "number": "042",
+      "published_at": "2026-12-25T01:22:11.884864+00:00",
+      "updated_at": "2026-12-25T01:22:11.884864+00:00",
+      "kind": "每日精选",
+      "metric_snapshot": "data/issues/2026-12-25.json"
     }
   ],
-  "updated_at": "2026-12-24T01:13:29.244215+00:00"
+  "updated_at": "2026-12-25T01:22:11.884864+00:00"
 }
