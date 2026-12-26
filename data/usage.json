@@ -2,76 +2,76 @@
   "source_url": "https://openrouter.ai/rankings?view=day",
   "source_title": "OpenRouter — Top models today, as text",
   "collection_method": "OpenRouter public daily ranking, manually transcribed from Top models today, as text and checked against the public page. The page defines Today as the last 24 complete hours.",
-  "observed_at": "2026-12-25T01:17:59.463666Z",
-  "period_start": "2026-12-24T01:00:00Z",
-  "period_end": "2026-12-25T01:00:00Z",
-  "source_as_of": "2026-12-24",
+  "observed_at": "2026-12-26T01:10:09.233154+00:00",
+  "period_start": "2026-12-25T01:00:00Z",
+  "period_end": "2026-12-26T01:00:00Z",
+  "source_as_of": "2026-12-25",
   "unit": "trillion_tokens",
   "precision": "Source display is rounded; B values converted to T.",
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
-  "attribution": "Source: OpenRouter, https://openrouter.ai/rankings?view=day, usage data through 2026-12-24. Values are transcribed from the rounded display; B values converted to T. Licensed under CC BY 4.0: https://creativecommons.org/licenses/by/4.0/.",
-  "scope": "Tokens processed through OpenRouter over the latest 24 complete hours, 2026-12-24 01:00–2026-12-25 01:00 UTC. The page label Usage data through is 2026-12-24 and does not define the interval boundary. Not users or global market share.",
+  "attribution": "Source: OpenRouter, https://openrouter.ai/rankings?view=day, usage data through 2026-12-25. Values are transcribed from the rounded display; B values converted to T. Licensed under CC BY 4.0: https://creativecommons.org/licenses/by/4.0/.",
+  "scope": "Tokens processed through OpenRouter over the latest 24 complete hours, 2026-12-25 01:00–2026-12-26 01:00 UTC. The page label Usage data through is 2026-12-25 and does not define the interval boundary. Not users or global market share.",
   "rows": [
     {
       "rank": 1,
       "name": "DeepSeek V4.1 Flash 1214",
-      "tokens_trillion": 14.7,
-      "change_label": "-6%"
+      "tokens_trillion": 18,
+      "change_label": "+22%"
     },
     {
       "rank": 2,
-      "name": "DeepSeek V4.1 Flash 1017",
-      "tokens_trillion": 4.24,
-      "change_label": "-8%"
+      "name": "Hy4.1 flash",
+      "tokens_trillion": 3.6,
+      "change_label": "+89%"
     },
     {
       "rank": 3,
-      "name": "Hy4.1 flash",
-      "tokens_trillion": 1.9,
-      "change_label": "new"
+      "name": "DeepSeek V4.1 Flash 1017",
+      "tokens_trillion": 3.58,
+      "change_label": "-16%"
     },
     {
       "rank": 4,
       "name": "DeepSeek V4.1 Flash",
-      "tokens_trillion": 1.55,
-      "change_label": "-8%"
+      "tokens_trillion": 1.38,
+      "change_label": "-11%"
     },
     {
       "rank": 5,
-      "name": "GPT-6 Luna",
-      "tokens_trillion": 1.03,
-      "change_label": "-14%"
+      "name": "Muse Ember 1.1",
+      "tokens_trillion": 0.878,
+      "change_label": "-8%"
     },
     {
       "rank": 6,
-      "name": "Muse Ember 1.1",
-      "tokens_trillion": 0.952,
-      "change_label": "-1%"
+      "name": "GLM 5.3 Flash",
+      "tokens_trillion": 0.875,
+      "change_label": "-2%"
     },
     {
       "rank": 7,
-      "name": "Kimi K3.1 Pro",
-      "tokens_trillion": 0.919,
-      "change_label": "+11%"
-    },
-    {
-      "rank": 8,
-      "name": "GLM 5.3 Flash",
-      "tokens_trillion": 0.894,
+      "name": "GPT-6 Luna",
+      "tokens_trillion": 0.857,
       "change_label": "-17%"
     },
     {
+      "rank": 8,
+      "name": "Kimi K3.1 Pro",
+      "tokens_trillion": 0.741,
+      "change_label": "-19%"
+    },
+    {
       "rank": 9,
-      "name": "Claude Opus 5.5",
-      "tokens_trillion": 0.607,
-      "change_label": "-26%"
+      "name": "Mistral 5 Flash",
+      "tokens_trillion": 0.734,
+      "change_label": "+70%"
     },
     {
       "rank": 10,
-      "name": "Nemotron 3.5 Super VL (free)",
-      "tokens_trillion": 0.491,
-      "change_label": "+15%"
+      "name": "Decider V1.3 (free)",
+      "tokens_trillion": 0.537,
+      "change_label": "+27%"
     }
   ]
 }

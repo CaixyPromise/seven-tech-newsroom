@@ -22201,6 +22201,411 @@
         "产业"
       ],
       "corrections": []
+    },
+    {
+      "id": "dify-1211-agent-plugin-20261225",
+      "category": "开源",
+      "title": "Dify 1.21.1 测试让编程智能体操作工作流草稿",
+      "summary": "Dify 1.21.1 增加测试版插件和命令行工具，允许本地编程智能体连接自托管工作区，并提示暂停任务的升级顺序。",
+      "body": [
+        "Dify 12 月 25 日发布 1.21.1，提供测试版 Dify 插件和配套的 difyctl 命令行工具。本地 Claude Code、Codex 等编程智能体可以通过浏览器登录自托管工作区，描述、审查、测试并批准 Workflow 或 Chatflow 草稿。发布说明将这一接入方式标为测试版。",
+        "这次更新也扩展了 MCP 的 OAuth 权限设置。用户可以按客户端选择只读或读写，并限定到当前工作区或已授权工作区，实际操作仍受用户权限约束。画布的 Point and Talk 功能支持语音输入，使用时需要配置语音转文字服务。",
+        "自托管团队升级时还需留意暂停任务的恢复路径。Graphon 0.10 会写入 v4 检查点，1.21.0 的工作进程无法读取。维护者建议先升级负责恢复任务的工作进程，回滚时最后处理它们，并先排空旧消费者。插件在实际项目中的测试覆盖率、延迟和既有自定义工作流兼容性仍需团队自行验证。"
+      ],
+      "facts": [
+        "1.21.1 的测试版插件与 difyctl 支持连接自托管工作区并处理工作流草稿。",
+        "MCP OAuth 可按客户端设置只读或读写及工作区范围。",
+        "Graphon 0.10 写入 v4 检查点，1.21.0 工作进程不能读取。"
+      ],
+      "context": "升级顺序来自维护者的发布说明。测试版功能在实际部署中的表现尚未经过独立验证。",
+      "status": "版本已发布，智能体插件为测试版",
+      "published_at": "2026-12-25",
+      "publication_precision": "date",
+      "sources": [
+        {
+          "publisher": "Dify",
+          "title": "Dify 1.21.1 release",
+          "url": "https://github.com/langgenius/dify/releases/tag/1.21.1",
+          "published_at": "2026-12-25",
+          "accessed_at": "2026-12-26T01:32:21.648169+00:00"
+        }
+      ],
+      "graphic": {
+        "layout": "flow",
+        "theme": "blue",
+        "eyebrow": "DIFY 1.21.1",
+        "title": "工作流接入与升级边界",
+        "caption": "来源为 Dify 1.21.1 发布说明，插件为测试版。",
+        "source_refs": [
+          0
+        ],
+        "items": [
+          {
+            "label": "接入",
+            "value": "插件 + difyctl",
+            "detail": "浏览器登录自托管工作区"
+          },
+          {
+            "label": "授权",
+            "value": "MCP OAuth",
+            "detail": "按客户端限定读写与工作区"
+          },
+          {
+            "label": "升级",
+            "value": "v4 检查点",
+            "detail": "优先升级恢复任务的工作进程"
+          }
+        ]
+      },
+      "issue_date": "2026-12-26",
+      "discovered_at": "2026-12-26T01:32:57.912219+00:00",
+      "verified_at": "2026-12-26T01:32:57.912219+00:00",
+      "visual": "grid",
+      "tags": [
+        "开源"
+      ],
+      "corrections": []
+    },
+    {
+      "id": "inclusionai-ling33-flash-card-20261225",
+      "category": "模型",
+      "title": "Ling-3.3-flash 模型卡披露百万上下文与多模态输入",
+      "summary": "12 月 25 日更新的模型卡介绍 Ling-3.3-flash 的稀疏参数和输入范围，独立评测提供了另一组测量结果。",
+      "body": [
+        "inclusionAI 12 月 25 日更新的 Ling-3.3-flash 模型卡称，模型采用混合专家架构，总参数约 5,600 亿，每个 token 激活约 250 亿。卡片标注 100 万 token 上下文，支持文本、图像和视频输入，输出为文本，模型以 MIT 许可证提供。",
+        "模型卡给出了使用 SGLang 和 vLLM 运行的示例。Artificial Analysis 的公开页面将该模型的智能指数列为 41，并记录 AA-Omniscience 准确率约 34%。这些数值来自该机构的评测设置，不能直接代表具体业务数据上的表现。部署前仍需按硬件、输入长度和并发量测量资源需求。"
+      ],
+      "facts": [
+        "模型卡列出约 560B 总参数、25B 激活参数和 1M 上下文。",
+        "模型卡列出文本、图像、视频输入和文本输出，许可证为 MIT。",
+        "Artificial Analysis 公开页面列出智能指数 41、AA-Omniscience 准确率约 34%。"
+      ],
+      "context": "参数与能力来自模型卡，评测指标来自 Artificial Analysis 的观察页面。百万上下文在具体部署中的吞吐和成本未独立核实。",
+      "status": "模型卡已更新",
+      "published_at": "2026-12-25",
+      "publication_precision": "date",
+      "sources": [
+        {
+          "publisher": "inclusionAI",
+          "title": "Ling-3.3-flash model card",
+          "url": "https://huggingface.co/inclusionAI/Ling-3.3-flash",
+          "published_at": "2026-12-25",
+          "accessed_at": "2026-12-26T01:32:21.648169+00:00"
+        },
+        {
+          "publisher": "Artificial Analysis",
+          "title": "Ling-3.3-flash independent evaluation",
+          "url": "https://artificialanalysis.ai/models/ling-3-3-flash",
+          "published_at": null,
+          "accessed_at": "2026-12-26T01:32:21.648169+00:00"
+        }
+      ],
+      "graphic": {
+        "layout": "specs",
+        "theme": "violet",
+        "eyebrow": "LING-3.3-FLASH",
+        "title": "模型卡列出的规模",
+        "caption": "参数为模型卡的近似值，实际部署资源需单独测量。",
+        "source_refs": [
+          0
+        ],
+        "items": [
+          {
+            "label": "总参数",
+            "value": "约 560B",
+            "detail": "混合专家架构"
+          },
+          {
+            "label": "激活参数",
+            "value": "约 25B",
+            "detail": "每个 token 激活"
+          },
+          {
+            "label": "上下文",
+            "value": "1M token",
+            "detail": "文本、图像和视频输入"
+          }
+        ]
+      },
+      "issue_date": "2026-12-26",
+      "discovered_at": "2026-12-26T01:32:57.912219+00:00",
+      "verified_at": "2026-12-26T01:32:57.912219+00:00",
+      "visual": "grid",
+      "tags": [
+        "模型"
+      ],
+      "corrections": []
+    },
+    {
+      "id": "nii-llm-jp-42-8b-20261225",
+      "category": "研究",
+      "title": "日本 NII 发布 LLM-jp-4.2 8B 思考模型",
+      "summary": "日本国立情报学研究所公布 LLM-jp-4.2 8B，在延续基础模型的同时加入强化学习。",
+      "body": [
+        "日本国立情报学研究所 12 月 25 日公布 LLM-jp-4.2 8B thinking。公告称，模型沿用 4.1 的预训练基础，扩充训练数据并加入强化学习，规模约 86 亿参数。研究所提供模型权重和运行说明，便于开发者在自己的环境中测试。",
+        "按研究所公布的五个领域平均成绩，4.1 8B 为 55.45，4.2 8B 为 67.14，4.1 33B 为 65.16。研究所还提到后续计划中的 32B-A3B 和 33B 版本，这些版本此次尚未发布。现有分数来自研究所的测试，跨机构复现和实际业务效果仍待验证。"
+      ],
+      "facts": [
+        "研究所公布 4.2 8B thinking，约 8.6B 参数，加入强化学习。",
+        "研究所五领域平均分为 4.1 8B 55.45、4.2 8B 67.14、4.1 33B 65.16。",
+        "32B-A3B 和 33B 版本属于后续计划。"
+      ],
+      "context": "成绩来自 NII 的内部评测，无法替代第三方复现。",
+      "status": "权重已公开",
+      "published_at": "2026-12-25",
+      "publication_precision": "date",
+      "sources": [
+        {
+          "publisher": "NII",
+          "title": "LLM-jp-4.2 8B announcement",
+          "url": "https://llmc.nii.ac.jp/topics/llm-jp-4-2-8b/",
+          "published_at": "2026-12-25",
+          "accessed_at": "2026-12-26T01:32:21.648169+00:00"
+        },
+        {
+          "publisher": "LLM-jp",
+          "title": "LLM-jp-4.2 8B thinking model",
+          "url": "https://huggingface.co/llm-jp/llm-jp-4.2-8b-thinking",
+          "published_at": null,
+          "accessed_at": "2026-12-26T01:32:21.648169+00:00"
+        }
+      ],
+      "graphic": {
+        "layout": "bars",
+        "theme": "teal",
+        "eyebrow": "LLM-JP-4.2",
+        "title": "NII 公布的五领域平均分",
+        "caption": "同一公告中的机构自测平均分，横轴从零开始。",
+        "source_refs": [
+          0
+        ],
+        "items": [
+          {
+            "label": "4.1 8B",
+            "value": "55.45",
+            "detail": "原有 8B 模型",
+            "amount": 55.45
+          },
+          {
+            "label": "4.1 33B",
+            "value": "65.16",
+            "detail": "原有 33B 模型",
+            "amount": 65.16
+          },
+          {
+            "label": "4.2 8B",
+            "value": "67.14",
+            "detail": "加入强化学习",
+            "amount": 67.14
+          }
+        ],
+        "axis_max": 100
+      },
+      "issue_date": "2026-12-26",
+      "discovered_at": "2026-12-26T01:32:57.912219+00:00",
+      "verified_at": "2026-12-26T01:32:57.912219+00:00",
+      "visual": "grid",
+      "tags": [
+        "研究"
+      ],
+      "corrections": []
+    },
+    {
+      "id": "vllm-0360-release-20261225",
+      "category": "基础设施",
+      "title": "vLLM 0.36.0 更新 Qwen4 MoE 和多种硬件支持",
+      "summary": "vLLM 0.36.0 更新模型和推理后端支持，并说明不同硬件的安装渠道。",
+      "body": [
+        "vLLM 12 月 25 日发布 0.36.0。维护者称，Qwen4 MoE 的支持覆盖 NVIDIA CUDA、AMD ROCm 和 Intel XPU，版本也增加了 Molmo3、Cohere Transcribe 2.0 和 Sirocco-ASR-v1 等模型支持。不同硬件和量化组合的可用功能以发布说明为准。",
+        "该版本还列出 Hopper SM90 上通过 FlashAttention 4 使用 FP8 KV 注意力的改动。安装时默认 CUDA 渠道为 13.2，ROCm 10.1 和 XPU 使用各自的 wheel 索引。发布说明没有给出所有硬件组合的统一性能结论，部署者仍需结合现有驱动和模型测试。"
+      ],
+      "facts": [
+        "0.36.0 列出 Qwen4 MoE 在 CUDA、ROCm 和 XPU 上的支持。",
+        "Hopper SM90 的 FP8 KV 注意力使用 FlashAttention 4。",
+        "默认 CUDA 渠道为 13.2，ROCm 10.1 和 XPU 使用独立 wheel 索引。"
+      ],
+      "context": "硬件、量化和模型组合的支持范围依发布说明。未核实各组合的实际吞吐。",
+      "status": "版本已发布",
+      "published_at": "2026-12-25",
+      "publication_precision": "date",
+      "sources": [
+        {
+          "publisher": "vLLM",
+          "title": "vLLM v0.36.0 release",
+          "url": "https://github.com/vllm-project/vllm/releases/tag/v0.36.0",
+          "published_at": "2026-12-25",
+          "accessed_at": "2026-12-26T01:32:21.648169+00:00"
+        }
+      ],
+      "graphic": {
+        "layout": "specs",
+        "theme": "blue",
+        "eyebrow": "VLLM 0.36.0",
+        "title": "Qwen4 MoE 的后端范围",
+        "caption": "发布说明列出的后端，具体量化组合需核对。",
+        "source_refs": [
+          0
+        ],
+        "items": [
+          {
+            "label": "NVIDIA",
+            "value": "CUDA",
+            "detail": "默认安装渠道为 CUDA 13.2"
+          },
+          {
+            "label": "AMD",
+            "value": "ROCm",
+            "detail": "ROCm 10.1 使用独立索引"
+          },
+          {
+            "label": "Intel",
+            "value": "XPU",
+            "detail": "使用独立 wheel 索引"
+          }
+        ]
+      },
+      "issue_date": "2026-12-26",
+      "discovered_at": "2026-12-26T01:32:57.912219+00:00",
+      "verified_at": "2026-12-26T01:32:57.912219+00:00",
+      "visual": "grid",
+      "tags": [
+        "基础设施"
+      ],
+      "corrections": []
+    },
+    {
+      "id": "litellm-1151-release-20261225",
+      "category": "开源",
+      "title": "LiteLLM 1.115.1 修复工具调用签名与管理页面",
+      "summary": "LiteLLM 1.115.1 修复部分 Claude 工具调用的签名错误，并提醒使用内置 PgBouncer 的部署检查数据库密码。",
+      "body": [
+        "LiteLLM 12 月 25 日发布 1.115.1。维护者修复了 Claude 在输出文本后再次思考并调用工具时，部分请求返回 400 和无效签名的问题。发布说明列出 AWS Bedrock Converse 和 /v1/responses 等受影响路径。",
+        "版本也修复了通过 pip 安装后 Admin UI 返回 404 的问题。内置 PgBouncer 更新到 1.26.2 后会拒绝空密码，使用相关 spend-log collector 与内置 PgBouncer 的部署需要检查 DATABASE_URL 是否包含密码。维护者称未启用该功能的默认部署不受这一项影响。"
+      ],
+      "facts": [
+        "修复部分 Claude 工具调用路径的无效签名 400 错误。",
+        "修复 pip 安装后 Admin UI 404。",
+        "内置 PgBouncer 1.26.2 拒绝空密码，特定部署需检查 DATABASE_URL。"
+      ],
+      "context": "修复范围与升级提醒来自维护者发布说明，未对实际生产配置复测。",
+      "status": "版本已发布",
+      "published_at": "2026-12-25",
+      "publication_precision": "date",
+      "sources": [
+        {
+          "publisher": "LiteLLM",
+          "title": "LiteLLM v1.115.1 release",
+          "url": "https://github.com/BerriAI/litellm/releases/tag/v1.115.1",
+          "published_at": "2026-12-25",
+          "accessed_at": "2026-12-26T01:32:21.648169+00:00"
+        }
+      ],
+      "graphic": {
+        "layout": "specs",
+        "theme": "amber",
+        "eyebrow": "LITELLM 1.115.1",
+        "title": "修复与部署检查",
+        "caption": "按 LiteLLM 发布说明整理，数据库提醒仅涉及相关配置。",
+        "source_refs": [
+          0
+        ],
+        "items": [
+          {
+            "label": "工具调用",
+            "value": "签名修复",
+            "detail": "部分请求此前返回 400"
+          },
+          {
+            "label": "管理页面",
+            "value": "修复 404",
+            "detail": "适用于 pip 安装场景"
+          },
+          {
+            "label": "数据库",
+            "value": "检查密码",
+            "detail": "内置 PgBouncer 拒绝空密码"
+          }
+        ]
+      },
+      "issue_date": "2026-12-26",
+      "discovered_at": "2026-12-26T01:32:57.912219+00:00",
+      "verified_at": "2026-12-26T01:32:57.912219+00:00",
+      "visual": "grid",
+      "tags": [
+        "开源"
+      ],
+      "corrections": []
+    },
+    {
+      "id": "alibaba-open-code-review-1152-20261225",
+      "category": "开源",
+      "title": "Open Code Review 1.15.2 修复评审任务取消与预算检查",
+      "summary": "阿里巴巴开源代码评审工具 1.15.2 更新了 PR 关闭后的任务处理和工作进程预算检查。",
+      "body": [
+        "阿里巴巴开源的 Open Code Review 12 月 25 日发布 1.15.2。维护者修复了 PR 关闭或合并后仍排队的检查与评审任务，并在工作进程等待结束后重新检查 token 预算。版本还加入 SDK 重试上限配置，以及包含 OCR 健康检查的 DeepSeek Harness 支持。",
+        "项目 README 将其介绍为源自阿里巴巴内部的代码评审助手，使用 Git 差异与文件搜索生成行级评审意见。内部使用背景来自项目维护者的说明，无法据此判断新版本已在所有团队部署。接入团队仍需用自己的代码库验证误报、漏报和运行开销。"
+      ],
+      "facts": [
+        "1.15.2 修复 PR 关闭或合并后的待处理检查与评审取消。",
+        "工作进程等待后重新检查 token 预算，并支持配置 SDK 重试上限。",
+        "README 说明工具面向 Git 差异生成行级评审意见。"
+      ],
+      "context": "内部使用背景来自项目 README。该版本的实际覆盖范围和评审准确率未独立核实。",
+      "status": "版本已发布",
+      "published_at": "2026-12-25",
+      "publication_precision": "date",
+      "sources": [
+        {
+          "publisher": "Alibaba Open Code Review",
+          "title": "Open Code Review v1.15.2 release",
+          "url": "https://github.com/alibaba/open-code-review/releases/tag/v1.15.2",
+          "published_at": "2026-12-25",
+          "accessed_at": "2026-12-26T01:32:21.648169+00:00"
+        },
+        {
+          "publisher": "Alibaba Open Code Review",
+          "title": "Project README",
+          "url": "https://github.com/alibaba/open-code-review",
+          "published_at": null,
+          "accessed_at": "2026-12-26T01:32:21.648169+00:00"
+        }
+      ],
+      "graphic": {
+        "layout": "specs",
+        "theme": "teal",
+        "eyebrow": "OPEN CODE REVIEW 1.15.2",
+        "title": "评审任务的三项变化",
+        "caption": "来源为项目发布说明和 README。",
+        "source_refs": [
+          0,
+          1
+        ],
+        "items": [
+          {
+            "label": "PR 状态",
+            "value": "取消待处理任务",
+            "detail": "关闭或合并后取消检查与评审"
+          },
+          {
+            "label": "预算",
+            "value": "等待后复查",
+            "detail": "重新检查 token 预算"
+          },
+          {
+            "label": "SDK",
+            "value": "重试上限",
+            "detail": "可配置重试次数"
+          }
+        ]
+      },
+      "issue_date": "2026-12-26",
+      "discovered_at": "2026-12-26T01:32:57.912219+00:00",
+      "verified_at": "2026-12-26T01:32:57.912219+00:00",
+      "visual": "grid",
+      "tags": [
+        "开源"
+      ],
+      "corrections": []
     }
   ],
   "issues": [
@@ -23377,7 +23782,123 @@
       "updated_at": "2026-12-25T01:22:11.884864+00:00",
       "kind": "每日精选",
       "metric_snapshot": "data/issues/2026-12-25.json"
+    },
+    {
+      "date": "2026-12-26",
+      "title": "Dify 测试智能体接入工作流草稿",
+      "dek": "Dify 1.21.1 更新工作流接入与升级说明，NII 公布 8B 模型，推理和代码评审工具同步更新。",
+      "coverage": "2026-12-25 09:00 至 2026-12-26 09:00（Asia/Singapore）",
+      "lead_ids": [
+        "dify-1211-agent-plugin-20261225"
+      ],
+      "presentation": {
+        "schema_version": 1,
+        "deep_dive": {
+          "event_id": "dify-1211-agent-plugin-20261225",
+          "what_changed": "1.21.1 提供测试版插件和 difyctl，让本地编程智能体连接自托管工作区处理工作流草稿，并更新 MCP 授权方式。",
+          "who_can_use": "已部署 Dify 的团队可以按权限试用插件；升级维护者需按发布说明处理暂停任务的恢复进程。",
+          "unverified": "插件仍处于测试阶段，真实项目的兼容性、延迟与测试覆盖率尚需在具体环境验证。"
+        },
+        "brief_event_ids": [
+          "inclusionai-ling33-flash-card-20261225",
+          "nii-llm-jp-42-8b-20261225",
+          "vllm-0360-release-20261225",
+          "litellm-1151-release-20261225",
+          "alibaba-open-code-review-1152-20261225"
+        ],
+        "github_trending": {
+          "schema_version": 1,
+          "status": "available",
+          "source_url": "https://github.com/trending?since=daily",
+          "collected_at": "2026-12-26T01:05:38.524082+00:00",
+          "stats_scope": "GitHub page label: stars today",
+          "entries": [
+            {
+              "rank": 1,
+              "repository": "Thysrael/Horizon",
+              "url": "https://github.com/Thysrael/Horizon",
+              "description": "📡 Your own AI-powered news radar. Generates daily briefings in English & Chinese. | 用 AI 构建你专属的新闻雷达",
+              "language": "Python",
+              "stars_today": 950,
+              "stats_label": "950 stars today",
+              "total_stars": 18075,
+              "forks": 2564
+            },
+            {
+              "rank": 2,
+              "repository": "ccch1mneyyy/dsh-Go",
+              "url": "https://github.com/ccch1mneyyy/dsh-Go",
+              "description": "dsh-go — DeepSeek Harness Claude Code Codex Antigravity等Agent装进口袋：手机本机运行，也能遥控你的电脑。",
+              "language": "Dart",
+              "stars_today": 2375,
+              "stats_label": "2,375 stars today",
+              "total_stars": 77660,
+              "forks": 3225
+            },
+            {
+              "rank": 3,
+              "repository": "google-gemini/demolab",
+              "url": "https://github.com/google-gemini/demolab",
+              "description": "Skills, prompts, and scripts used to build and reproduce Gemini model demos",
+              "language": "JavaScript",
+              "stars_today": 870,
+              "stats_label": "870 stars today",
+              "total_stars": 10205,
+              "forks": 637
+            },
+            {
+              "rank": 4,
+              "repository": "alibaba/open-code-review",
+              "url": "https://github.com/alibaba/open-code-review",
+              "description": "Secure, fast, efficient, battle-tested at Alibaba's scale. Hybrid architecture code review tool: deterministic pipelines + LLM Agent, precise line-level comments, built-in multi-language ruleset (NPE, thread-safety, XSS, SQL injection), OpenAI & Anthropic compatible.",
+              "language": "Go",
+              "stars_today": 469,
+              "stats_label": "469 stars today",
+              "total_stars": 61272,
+              "forks": 4738
+            },
+            {
+              "rank": 5,
+              "repository": "mlflow/mlflow",
+              "url": "https://github.com/mlflow/mlflow",
+              "description": "The open source AI engineering platform for agents, LLMs, and ML models. MLflow enables teams of all sizes to debug, evaluate, monitor, and optimize production-quality AI applications while controlling costs and managing access to models and data.",
+              "language": "Python",
+              "stars_today": 69,
+              "stats_label": "69 stars today",
+              "total_stars": 30312,
+              "forks": 6845
+            }
+          ],
+          "featured": [
+            {
+              "repository": "Thysrael/Horizon",
+              "evidence_url": "https://github.com/Thysrael/Horizon",
+              "use_case": "按项目说明，收集新闻并生成中英文每日简报。",
+              "best_fit": "适合希望自行部署新闻汇总流程的读者，来源质量仍需人工核对。"
+            },
+            {
+              "repository": "alibaba/open-code-review",
+              "evidence_url": "https://github.com/alibaba/open-code-review",
+              "use_case": "读取 Git 差异并结合代码搜索生成行级评审意见。",
+              "best_fit": "适合需要在代码评审中试用自动化建议的团队。"
+            }
+          ]
+        }
+      },
+      "event_ids": [
+        "dify-1211-agent-plugin-20261225",
+        "inclusionai-ling33-flash-card-20261225",
+        "nii-llm-jp-42-8b-20261225",
+        "vllm-0360-release-20261225",
+        "litellm-1151-release-20261225",
+        "alibaba-open-code-review-1152-20261225"
+      ],
+      "number": "043",
+      "published_at": "2026-12-26T01:32:57.912219+00:00",
+      "updated_at": "2026-12-26T01:32:57.912219+00:00",
+      "kind": "每日精选",
+      "metric_snapshot": "data/issues/2026-12-26.json"
     }
   ],
-  "updated_at": "2026-12-25T01:22:11.884864+00:00"
+  "updated_at": "2026-12-26T01:32:57.912219+00:00"
 }
