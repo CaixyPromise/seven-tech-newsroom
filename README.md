@@ -4,157 +4,157 @@
 
 [访问网站](https://caixypromise.github.io/seven-tech-newsroom/) · [RSS](https://caixypromise.github.io/seven-tech-newsroom/feed.xml) · [源码仓库](https://github.com/CaixyPromise/seven-tech-newsroom) · [作者主页](https://github.com/CaixyPromise) · [运行说明](OPERATIONS.md)
 
-最近一期：2026-12-26。共 43 期、321 条独立记录；按实际发布状态与来源标时。
+最近一期：2026-12-27。共 44 期、327 条独立记录；按实际发布状态与来源标时。
 
-**最新数据快照**：2026-12-26 09:05 UTC+8；OpenRouter 页面标记 Usage data through 2026-12-25，最近 24 个完整小时为 2026-12-25 01:00 至 2026-12-26 01:00 UTC。
+**最新数据快照**：2026-12-27 08:59 UTC+8；OpenRouter 日榜另截至 2026-12-26 UTC。
 
 | 观察项 | 最新观测 | 范围 |
 | --- | --- | --- |
-| 模型基本费估算 | $0.00095 · DeepSeek V4.1 Flash 1017 | 7 个选定模型，10K 输入 + 2K 输出 Token |
-| 平台单日用量 | 约 18T Token · DeepSeek V4.1 Flash 1214 | OpenRouter 公开日榜，页面标记 2026-12-25 |
-| 开源关注 | 191,405 Stars · ollama/ollama | 本站固定跟踪的 6 个项目 |
-| 文本模型下载 | 26,812,058 · openai-community/gpt2 | HF 文本生成类，近 30 日滚动量 |
+| 模型基本费估算 | $0.001 · DeepSeek V4.1 Flash 1017 | 7 个选定模型，10K 输入 + 2K 输出 Token |
+| 平台单日用量 | 约 16.7T Token · DeepSeek V4.1 Flash 1214 | OpenRouter 2026-12-26 UTC 公开日榜 |
+| 开源关注 | 191,525 Stars · ollama/ollama | 本站固定跟踪的 6 个项目 |
+| 文本模型下载 | 26,549,700 · openai-community/gpt2 | HF 文本生成类，近 30 日滚动量 |
 
 来源：[OpenRouter 模型目录](https://openrouter.ai/api/v1/models)、[OpenRouter 日榜](https://openrouter.ai/rankings)、[GitHub Repository API](https://docs.github.com/en/rest/repos/repos#get-a-repository)、[Hugging Face Hub](https://huggingface.co/docs/hub/en/api)。OpenRouter 日榜数据按 CC BY 4.0 署名。
 
-## 最新一期 · 2026-12-26
+## 最新一期 · 2026-12-27
 
-**Dify 测试智能体接入工作流草稿**
+**机器人智能体公开强化学习权重，评测工具扩展配对比较**
 
-Dify 1.21.1 更新工作流接入与升级说明，NII 公布 8B 模型，推理和代码评审工具同步更新。
+OpenMOSS 公布机器人智能体权重与模拟成绩，gBench 更新评测工具，开源项目和安全平台也有新发布。
 
-每日精选，第 043 期。收录范围：2026-12-25 09:00 至 2026-12-26 09:00（Asia/Singapore）。
-实际首次整理：2026-12-26 09:32 UTC+8。
+每日精选，第 044 期。收录范围：2026-12-26 09:00 至 2026-12-27 09:00（Asia/Singapore）。
+实际首次整理：2026-12-27 09:08 UTC+8。
 
 ## 本期讲透
 
-### Dify 1.21.1 测试让编程智能体操作工作流草稿
+### OpenMOSS 释出 ETA-RL-27B，公开机器人任务强化学习权重
 
-![工作流接入与升级边界。接入：插件 + difyctl，浏览器登录自托管工作区；授权：MCP OAuth，按客户端限定读写与工作区；升级：v4 检查点，优先升级恢复任务的工作进程](https://caixypromise.github.io/seven-tech-newsroom/assets/visuals/dify-1211-agent-plugin-20261225.svg)
+![VLABench 五赛道未见任务成功率。基座 Step 0：23.89%，59 / 247 次有效试验；RL 436：76.00%，190 / 250 次有效试验](https://caixypromise.github.io/seven-tech-newsroom/assets/visuals/openmoss-eta-rl-27b-20261226.svg)
 
-来源为 Dify 1.21.1 发布说明，插件为测试版。
+OpenMOSS 报告的 BF16 Clean MCP 结果，基座 59/247，检查点 190/250。有效试验数不同。
 
-Dify 1.21.1 增加测试版插件和命令行工具，允许本地编程智能体连接自托管工作区，并提示暂停任务的升级顺序。
+OpenMOSS 发布 27B 多模态机器人智能体的 BF16 检查点，并披露模拟任务成绩及真实机器人部署限制。
 
-Dify 12 月 25 日发布 1.21.1，提供测试版 Dify 插件和配套的 difyctl 命令行工具。本地 Claude Code、Codex 等编程智能体可以通过浏览器登录自托管工作区，描述、审查、测试并批准 Workflow 或 Chatflow 草稿。发布说明将这一接入方式标为测试版。
+OpenMOSS 12 月 26 日在 Hugging Face 发布 ETA-RL-27B 的完整 BF16 权重。模型从 Qwen3.8-27B 微调而来，使用可验证奖励的端到端强化学习，发布的是第 436 步检查点。它接收多视角 RGB 或 RGB-D 图像和机器人本体状态，通过 Clean MCP 接口与任务环境交互。
 
-这次更新也扩展了 MCP 的 OAuth 权限设置。用户可以按客户端选择只读或读写，并限定到当前工作区或已授权工作区，实际操作仍受用户权限约束。画布的 Point and Talk 功能支持语音输入，使用时需要配置语音转文字服务。
+团队在模型卡中披露了六个模拟基准、438 项任务的结果，2,190 次有效试验中有 1,736 次成功，约为 79.27%。在另列的 VLABench 官方五赛道未见任务测试中，基座模型为 59/247，检查点为 190/250。两组有效试验数不同，成绩由团队在 BF16 和统一接口下测得。
 
-自托管团队升级时还需留意暂停任务的恢复路径。Graphon 0.10 会写入 v4 检查点，1.21.0 的工作进程无法读取。维护者建议先升级负责恢复任务的工作进程，回滚时最后处理它们，并先排空旧消费者。插件在实际项目中的测试覆盖率、延迟和既有自定义工作流兼容性仍需团队自行验证。
+有能力运行 BF16 多模态模型、并能接入 Clean MCP 的机器人研究团队现在可以下载八个分片进行模拟验证。模型卡指出，长程、密集接触和高精度操作仍有困难。公开结果尚不能保证实机或量化版本的表现，真实机器人部署仍需独立安全边界和人工监督。
 
-**相较之前，变化在哪里？** 1.21.1 提供测试版插件和 difyctl，让本地编程智能体连接自托管工作区处理工作流草稿，并更新 MCP 授权方式。
+**相较之前，变化在哪里？** OpenMOSS 公开从 Qwen3.8-27B 微调的 BF16 第 436 步检查点及模拟评估结果。
 
-**现在谁能用？** 已部署 Dify 的团队可以按权限试用插件；升级维护者需按发布说明处理暂停任务的恢复进程。
+**现在谁能用？** 具备 BF16 推理资源并能通过 Clean MCP 连接模拟环境的机器人研究团队可下载权重验证。
 
-**还有什么没验证？** 插件仍处于测试阶段，真实项目的兼容性、延迟与测试覆盖率尚需在具体环境验证。
+**还有什么没验证？** 公开数字来自团队模拟评估，基座和检查点的有效试验数不同。实机和量化版本的表现仍需单独验证。
 
-分类：开源；状态：版本已发布，智能体插件为测试版；原文日期：2026-12-25。
+分类：模型；状态：权重已公开，成绩为团队模拟评估；原文日期：2026-12-26。
 
-来源：[Dify](https://github.com/langgenius/dify/releases/tag/1.21.1)
+来源：[OpenMOSS Team](https://huggingface.co/OpenMOSS-Team/ETA-RL-27B)
+来源：[OpenMOSS Team](https://github.com/OpenMOSS/OpenETA)
 
 ## 精选快讯
 
-### 1. Ling-3.3-flash 模型卡披露百万上下文与多模态输入
+### 1. Google DeepMind gBench 0.8.0 加入配对比较与评测恢复
 
-![模型卡列出的规模。总参数：约 560B，混合专家架构；激活参数：约 25B，每个 token 激活；上下文：1M token，文本、图像和视频输入](https://caixypromise.github.io/seven-tech-newsroom/assets/visuals/inclusionai-ling33-flash-card-20261225.svg)
+![评测记录与比较工具。配对比较：McNemar，二元得分使用精确检验；区间估计：95% Wilson，写入运行摘要和 CSV；断点恢复：逐样本记录，从保存的 traces 恢复](https://caixypromise.github.io/seven-tech-newsroom/assets/visuals/gbench-080-20261226.svg)
 
-参数为模型卡的近似值，实际部署资源需单独测量。
+以 0.8.0 发布说明为准。部分新增套件仅列名。
 
-12 月 25 日更新的模型卡介绍 Ling-3.3-flash 的稀疏参数和输入范围，独立评测提供了另一组测量结果。
+gBench 新版提供配对运行比较、断点恢复和只读 MCP 接口，同时扩展评测目录。
 
-inclusionAI 12 月 25 日更新的 Ling-3.3-flash 模型卡称，模型采用混合专家架构，总参数约 5,600 亿，每个 token 激活约 250 亿。卡片标注 100 万 token 上下文，支持文本、图像和视频输入，输出为文本，模型以 MIT 许可证提供。
+Google DeepMind 12 月 26 日发布 gBench 0.8.0。新版的运行比较支持对二元得分使用精确 McNemar 检验，汇总结果增加 95% Wilson 区间。被中断的评测可以从已保存的逐样本记录恢复。
 
-模型卡给出了使用 SGLang 和 vLLM 运行的示例。Artificial Analysis 的公开页面将该模型的智能指数列为 41，并记录 AA-Omniscience 准确率约 34%。这些数值来自该机构的评测设置，不能直接代表具体业务数据上的表现。部署前仍需按硬件、输入长度和并发量测量资源需求。
+版本还加入 BBEH、FACTS Grounding v2 等评测入口，并把 TruthfulQA 切换为作者提供的 790 道双选题。发布说明将 Perception Test 和 TruthfulQA MC 标为仅列名的套件，接入前需查看各自说明。只读 MCP 服务可向客户端提供已完成的运行与比较结果。
 
-分类：模型；状态：模型卡已更新；原文日期：2026-12-25。
+分类：研究；状态：版本已发布，部分套件仅列名；原文日期：2026-12-26。
 
-来源：[inclusionAI](https://huggingface.co/inclusionAI/Ling-3.3-flash)
-来源：[Artificial Analysis](https://artificialanalysis.ai/models/ling-3-3-flash)
+来源：[Google DeepMind](https://github.com/google-deepmind/gbench/releases/tag/v0.8.0)
 
-### 2. 日本 NII 发布 LLM-jp-4.2 8B 思考模型
+### 2. zerolang 0.18.2 扩充跨架构例程与 ELF 工具
 
-![NII 公布的五领域平均分。4.1 8B：55.45，原有 8B 模型；4.1 33B：65.16，原有 33B 模型；4.2 8B：67.14，加入强化学习](https://caixypromise.github.io/seven-tech-newsroom/assets/visuals/nii-llm-jp-42-8b-20261225.svg)
+![例程目录与验证入口。wasm32：GEMM 等，新增 RMSNorm、softmax 和 Q4_K 点积；原生架构：x86-64 / AArch64，目录分别扩充原生例程；验证工具：verify-elf，验证独立 ELF 与 .hex 镜像](https://caixypromise.github.io/seven-tech-newsroom/assets/visuals/zerolang-0182-20261226.svg)
 
-同一公告中的机构自测平均分，横轴从零开始。
+条目来自 0.18.2 发布说明，例程支持范围按架构区分。
 
-日本国立情报学研究所公布 LLM-jp-4.2 8B，在延续基础模型的同时加入强化学习。
+zerolang 更新 x86-64、AArch64 和 wasm32 例程目录，并加入反汇编、跟踪和 ELF 验证工具。
 
-日本国立情报学研究所 12 月 25 日公布 LLM-jp-4.2 8B thinking。公告称，模型沿用 4.1 的预训练基础，扩充训练数据并加入强化学习，规模约 86 亿参数。研究所提供模型权重和运行说明，便于开发者在自己的环境中测试。
+Vercel Labs 的 zerolang 12 月 26 日发布 0.18.2，扩展 x86-64、AArch64 和 wasm32 的例程目录。发布说明列出的 wasm32 新增内容包括 GEMM、RMSNorm、softmax、flash attention 和 Q4_K 点积。
 
-按研究所公布的五个领域平均成绩，4.1 8B 为 55.45，4.2 8B 为 67.14，4.1 33B 为 65.16。研究所还提到后续计划中的 32B-A3B 和 33B 版本，这些版本此次尚未发布。现有分数来自研究所的测试，跨机构复现和实际业务效果仍待验证。
+开发者还可以使用新增的反汇编、ELF 跟踪和差异测试命令，或通过 verify-elf 验证独立 ELF 与十六进制镜像。各架构支持的例程不同，目录中的验证状态也应按具体例程查看。
 
-分类：研究；状态：权重已公开；原文日期：2026-12-25。
+分类：开源；状态：版本已发布；原文日期：2026-12-26。
 
-来源：[NII](https://llmc.nii.ac.jp/topics/llm-jp-4-2-8b/)
-来源：[LLM-jp](https://huggingface.co/llm-jp/llm-jp-4.2-8b-thinking)
+来源：[Vercel Labs](https://github.com/vercel-labs/zerolang/releases/tag/v0.18.2)
 
-### 3. vLLM 0.36.0 更新 Qwen4 MoE 和多种硬件支持
+### 3. LobeHub 2.3.12 切换 Hono 服务并开放 MCP 入口
 
-![Qwen4 MoE 的后端范围。NVIDIA：CUDA，默认安装渠道为 CUDA 13.2；AMD：ROCm，ROCm 10.1 使用独立索引；Intel：XPU，使用独立 wheel 索引](https://caixypromise.github.io/seven-tech-newsroom/assets/visuals/vllm-0360-release-20261225.svg)
+![服务与智能体管理变化。应用服务：Hono，移除 Next.js 服务；客户端接入：/mcp，支持 API Key 或 OAuth；技能版本：最近 100 版，每次写入发布一个版本](https://caixypromise.github.io/seven-tech-newsroom/assets/visuals/lobehub-2312-20261226.svg)
 
-发布说明列出的后端，具体量化组合需核对。
+数据来自 2.3.12 官方发布说明。
 
-vLLM 0.36.0 更新模型和推理后端支持，并说明不同硬件的安装渠道。
+LobeHub 2.3.12 由 Hono 提供应用服务，增加 MCP 入口和记忆、技能管理控制。
 
-vLLM 12 月 25 日发布 0.36.0。维护者称，Qwen4 MoE 的支持覆盖 NVIDIA CUDA、AMD ROCm 和 Intel XPU，版本也增加了 Molmo3、Cohere Transcribe 2.0 和 Sirocco-ASR-v1 等模型支持。不同硬件和量化组合的可用功能以发布说明为准。
+LobeHub 12 月 26 日发布 2.3.12，应用改由 Hono 服务提供，移除了 Next.js。部署的 MCP 客户端可以连接 /mcp，使用 API Key 或通过 OAuth 登录用户账户。
 
-该版本还列出 Hopper SM90 上通过 FlashAttention 4 使用 FP8 KV 注意力的改动。安装时默认 CUDA 渠道为 13.2，ROCm 10.1 和 XPU 使用各自的 wheel 索引。发布说明没有给出所有硬件组合的统一性能结论，部署者仍需结合现有驱动和模型测试。
+新版允许显式添加、更新和删除上下文、偏好与活动记忆。技能库每次写入都会发布版本，保留最新 100 个版本。需要远程查看设备的用户还可按发布说明连接另一台 Mac、iOS 模拟器或 Android 手机。
 
-分类：基础设施；状态：版本已发布；原文日期：2026-12-25。
+分类：产品；状态：版本已发布；原文日期：2026-12-26。
 
-来源：[vLLM](https://github.com/vllm-project/vllm/releases/tag/v0.36.0)
+来源：[LobeHub](https://github.com/lobehub/lobehub/releases/tag/v2.3.12)
 
-### 4. LiteLLM 1.115.1 修复工具调用签名与管理页面
+### 4. GitHub 扩展密钥扫描，加入 Anthropic 与 Baseten 类型
 
-![修复与部署检查。工具调用：签名修复，部分请求此前返回 400；管理页面：修复 404，适用于 pip 安装场景；数据库：检查密码，内置 PgBouncer 拒绝空密码](https://caixypromise.github.io/seven-tech-newsroom/assets/visuals/litellm-1151-release-20261225.svg)
+![检测与保护的适用范围。检测：Anthropic / Baseten，新增凭据类型进入扫描范围；推送保护：Anthropic OAuth，启用后默认阻止三类凭据；伙伴通知：Baseten，公开仓库发现密钥时通知合作方](https://caixypromise.github.io/seven-tech-newsroom/assets/visuals/github-secret-scanning-anthropic-baseten-20261226.svg)
 
-按 LiteLLM 发布说明整理，数据库提醒仅涉及相关配置。
+来源为 GitHub 更新日志，推送拦截要求先启用 push protection。
 
-LiteLLM 1.115.1 修复部分 Claude 工具调用的签名错误，并提醒使用内置 PgBouncer 的部署检查数据库密码。
+GitHub 增加 Anthropic OAuth 凭据和 Baseten API Key 等检测，启用推送保护的仓库可默认拦截指定 Anthropic 凭据。
 
-LiteLLM 12 月 25 日发布 1.115.1。维护者修复了 Claude 在输出文本后再次思考并调用工具时，部分请求返回 400 和无效签名的问题。发布说明列出 AWS Bedrock Converse 和 /v1/responses 等受影响路径。
+GitHub 12 月 26 日宣布扩展 Secret scanning 检测范围，新增 Anthropic OAuth 令牌和客户端密钥、Baseten API Key，以及 LogicMonitor 和 Stone Pagamentos 的凭据类型。公开仓库发现 Baseten API Key 时，GitHub 会通过合作伙伴计划通知 Baseten。
 
-版本也修复了通过 pip 安装后 Admin UI 返回 404 的问题。内置 PgBouncer 更新到 1.26.2 后会拒绝空密码，使用相关 spend-log collector 与内置 PgBouncer 的部署需要检查 DATABASE_URL 是否包含密码。维护者称未启用该功能的默认部署不受这一项影响。
+对于已经启用 push protection 的仓库，Anthropic OAuth 访问令牌、刷新令牌和客户端密钥进入默认阻止范围。更新对公开仓库免费提供，组织拥有的私有和内部仓库需使用 GitHub Secret Protection。
 
-分类：开源；状态：版本已发布；原文日期：2026-12-25。
+分类：治理；状态：检测更新已推出；原文日期：2026-12-26。
 
-来源：[LiteLLM](https://github.com/BerriAI/litellm/releases/tag/v1.115.1)
+来源：[GitHub](https://github.blog/changelog/2026-12-26-secret-scanning-adds-anthropic-and-baseten-detectors/)
 
-### 5. Open Code Review 1.15.2 修复评审任务取消与预算检查
+### 5. PR Arena 更新公开 PR 样本，合并率仍受选择偏差影响
 
-![评审任务的三项变化。PR 状态：取消待处理任务，关闭或合并后取消检查与评审；预算：等待后复查，重新检查 token 预算；SDK：重试上限，可配置重试次数](https://caixypromise.github.io/seven-tech-newsroom/assets/visuals/alibaba-open-code-review-1152-20261225.svg)
+![公开 PR 快照的统计口径。Codex：91.26%，9,260,710 / 10,147,807 已合并；Copilot：95.75%，1,593,201 / 1,663,946 已合并；统计范围：非草稿 PR，不含草稿，按 GitHub 搜索条件统计](https://caixypromise.github.io/seven-tech-newsroom/assets/visuals/prarena-public-pr-snapshot-20261226.svg)
 
-来源为项目发布说明和 README。
+项目公开搜索快照，合并比例受任务与人工选择影响。
 
-阿里巴巴开源代码评审工具 1.15.2 更新了 PR 关闭后的任务处理和工作进程预算检查。
+PR Arena 12 月 26 日刷新公开 GitHub PR 统计，展示编程智能体关联的待审与已合并数量。
 
-阿里巴巴开源的 Open Code Review 12 月 25 日发布 1.15.2。维护者修复了 PR 关闭或合并后仍排队的检查与评审任务，并在工作进程等待结束后重新检查 token 预算。版本还加入 SDK 重试上限配置，以及包含 OCR 健康检查的 DeepSeek Harness 支持。
+PR Arena 12 月 26 日更新公开 PR 统计快照。项目记录的 Codex 关联非草稿 PR 为 10,147,807 条，其中 9,260,710 条已合并，合并比例为 91.26%。同一快照中，Copilot 为 1,663,201 条已合并，占 1,663,946 条非草稿 PR 的 95.75%。
 
-项目 README 将其介绍为源自阿里巴巴内部的代码评审助手，使用 Git 差异与文件搜索生成行级评审意见。内部使用背景来自项目维护者的说明，无法据此判断新版本已在所有团队部署。接入团队仍需用自己的代码库验证误报、漏报和运行开销。
+这些数字来自项目按 GitHub 搜索条件统计的公开 PR。不同智能体创建草稿和正式 PR 的习惯不同，项目因此只对非草稿 PR 计算合并比例。仓库筛选、人工审查和任务难度都可能影响结果，不能把合并比例直接当作受控评测的任务成功率。
 
-分类：开源；状态：版本已发布；原文日期：2026-12-25。
+分类：研究；状态：公开统计快照已更新；原文日期：2026-12-26。
 
-来源：[Alibaba Open Code Review](https://github.com/alibaba/open-code-review/releases/tag/v1.15.2)
-来源：[Alibaba Open Code Review](https://github.com/alibaba/open-code-review)
+来源：[PR Arena](https://github.com/aavetis/PRarena/commit/7a244f74bafc3521a2bccf92ed8cd637390ea891)
+来源：[PR Arena](https://github.com/aavetis/PRarena/commit/59b2e919956a11227eae86fb069cd617f21be556)
 
 ## GitHub 今日关注
 
-采集时间：2026-12-26 09:05 UTC+8。数值沿用 GitHub 页面原样显示的 “stars today” 标签，不宣称为北京时间滚动 24 小时数据。
+采集时间：2026-12-27 09:00 UTC+8。数值沿用 GitHub 页面原样显示的 “stars today” 标签，不宣称为北京时间滚动 24 小时数据。
 
-1. [Thysrael/Horizon](https://github.com/Thysrael/Horizon) · 950 stars today · 18,075 total Stars · 2,564 forks
-2. [ccch1mneyyy/dsh-Go](https://github.com/ccch1mneyyy/dsh-Go) · 2,375 stars today · 77,660 total Stars · 3,225 forks
-3. [google-gemini/demolab](https://github.com/google-gemini/demolab) · 870 stars today · 10,205 total Stars · 637 forks
-4. [alibaba/open-code-review](https://github.com/alibaba/open-code-review) · 469 stars today · 61,272 total Stars · 4,738 forks
-5. [mlflow/mlflow](https://github.com/mlflow/mlflow) · 69 stars today · 30,312 total Stars · 6,845 forks
+1. [Thysrael/Horizon](https://github.com/Thysrael/Horizon) · 1,276 stars today · 19,618 total Stars · 2,706 forks
+2. [0x0funky/agent-sprite-forge](https://github.com/0x0funky/agent-sprite-forge) · 512 stars today · 8,047 total Stars · 771 forks
+3. [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) · 1,299 stars today · 173,010 total Stars · 17,954 forks
+4. [google/or-tools](https://github.com/google/or-tools) · 207 stars today · 15,320 total Stars · 2,677 forks
+5. [kalil0321/reverse-api-engineer](https://github.com/kalil0321/reverse-api-engineer) · 1,380 stars today · 12,914 total Stars · 1,188 forks
 
 榜单来源：[https://github.com/trending?since=daily](https://github.com/trending?since=daily)。
 
-**Thysrael/Horizon**：按项目说明，收集新闻并生成中英文每日简报。 适合：适合希望自行部署新闻汇总流程的读者，来源质量仍需人工核对。 项目原始资料：[项目文档](https://github.com/Thysrael/Horizon)。
+**Thysrael/Horizon**：聚合并筛选 RSS、Hacker News 和 GitHub 等来源，生成中英文每日简报。 适合：适合需要自托管新闻聚合与双语简报的团队。 项目原始资料：[项目文档](https://github.com/Thysrael/Horizon)。
 
-**alibaba/open-code-review**：读取 Git 差异并结合代码搜索生成行级评审意见。 适合：适合需要在代码评审中试用自动化建议的团队。 项目原始资料：[项目文档](https://github.com/alibaba/open-code-review)。
+**nextlevelbuilder/ui-ux-pro-max-skill**：为编程助手提供跨平台界面设计和设计系统建议。 适合：适合在多端界面设计与实现时复用设计指导。 项目原始资料：[项目文档](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill)。
 
 **历史归档**
 
+- [2026-12-27 · 机器人智能体公开强化学习权重，评测工具扩展配对比较](archive/2026-12-27.md)
 - [2026-12-26 · Dify 测试智能体接入工作流草稿](archive/2026-12-26.md)
 - [2026-12-25 · 研究智能体评测走向长任务](archive/2026-12-25.md)
 - [2026-12-24 · 模型走向协作、开放与实测](archive/2026-12-24.md)

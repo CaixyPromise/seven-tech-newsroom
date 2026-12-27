@@ -22606,6 +22606,403 @@
         "开源"
       ],
       "corrections": []
+    },
+    {
+      "id": "openmoss-eta-rl-27b-20261226",
+      "category": "模型",
+      "title": "OpenMOSS 释出 ETA-RL-27B，公开机器人任务强化学习权重",
+      "summary": "OpenMOSS 发布 27B 多模态机器人智能体的 BF16 检查点，并披露模拟任务成绩及真实机器人部署限制。",
+      "body": [
+        "OpenMOSS 12 月 26 日在 Hugging Face 发布 ETA-RL-27B 的完整 BF16 权重。模型从 Qwen3.8-27B 微调而来，使用可验证奖励的端到端强化学习，发布的是第 436 步检查点。它接收多视角 RGB 或 RGB-D 图像和机器人本体状态，通过 Clean MCP 接口与任务环境交互。",
+        "团队在模型卡中披露了六个模拟基准、438 项任务的结果，2,190 次有效试验中有 1,736 次成功，约为 79.27%。在另列的 VLABench 官方五赛道未见任务测试中，基座模型为 59/247，检查点为 190/250。两组有效试验数不同，成绩由团队在 BF16 和统一接口下测得。",
+        "有能力运行 BF16 多模态模型、并能接入 Clean MCP 的机器人研究团队现在可以下载八个分片进行模拟验证。模型卡指出，长程、密集接触和高精度操作仍有困难。公开结果尚不能保证实机或量化版本的表现，真实机器人部署仍需独立安全边界和人工监督。"
+      ],
+      "facts": [
+        "权重为 Qwen3.8-27B 微调后的 BF16 第 436 步检查点，分八个 Safetensors 分片。",
+        "团队报告六个模拟基准总体为 1,736/2,190 次成功。",
+        "VLABench 五赛道未见测试中基座 59/247、检查点 190/250，分母不同。"
+      ],
+      "context": "成绩来自团队公开模型卡，使用 BF16 和 Clean MCP。物理机器人及量化导出表现没有由这些数字证明。",
+      "status": "权重已公开，成绩为团队模拟评估",
+      "published_at": "2026-12-26",
+      "publication_precision": "date",
+      "sources": [
+        {
+          "publisher": "OpenMOSS Team",
+          "title": "ETA-RL-27B 模型卡",
+          "url": "https://huggingface.co/OpenMOSS-Team/ETA-RL-27B",
+          "published_at": "2026-12-26",
+          "accessed_at": "2026-12-27T01:08:33.762137+00:00",
+          "published_at_utc": "2026-12-26T05:41:41Z"
+        },
+        {
+          "publisher": "OpenMOSS Team",
+          "title": "OpenETA 项目与训练评估框架",
+          "url": "https://github.com/OpenMOSS/OpenETA",
+          "published_at": "2026-12-25",
+          "accessed_at": "2026-12-27T01:08:33.762137+00:00"
+        }
+      ],
+      "graphic": {
+        "layout": "bars",
+        "theme": "blue",
+        "eyebrow": "ETA-RL-27B · 模拟评估",
+        "title": "VLABench 五赛道未见任务成功率",
+        "caption": "OpenMOSS 报告的 BF16 Clean MCP 结果，基座 59/247，检查点 190/250。有效试验数不同。",
+        "source_refs": [
+          0
+        ],
+        "axis_max": 100,
+        "items": [
+          {
+            "label": "基座 Step 0",
+            "value": "23.89%",
+            "detail": "59 / 247 次有效试验",
+            "amount": 23.89
+          },
+          {
+            "label": "RL 436",
+            "value": "76.00%",
+            "detail": "190 / 250 次有效试验",
+            "amount": 76
+          }
+        ]
+      },
+      "issue_date": "2026-12-27",
+      "discovered_at": "2026-12-27T01:08:59.590034+00:00",
+      "verified_at": "2026-12-27T01:08:59.590034+00:00",
+      "visual": "grid",
+      "tags": [
+        "模型"
+      ],
+      "corrections": []
+    },
+    {
+      "id": "gbench-080-20261226",
+      "category": "研究",
+      "title": "Google DeepMind gBench 0.8.0 加入配对比较与评测恢复",
+      "summary": "gBench 新版提供配对运行比较、断点恢复和只读 MCP 接口，同时扩展评测目录。",
+      "body": [
+        "Google DeepMind 12 月 26 日发布 gBench 0.8.0。新版的运行比较支持对二元得分使用精确 McNemar 检验，汇总结果增加 95% Wilson 区间。被中断的评测可以从已保存的逐样本记录恢复。",
+        "版本还加入 BBEH、FACTS Grounding v2 等评测入口，并把 TruthfulQA 切换为作者提供的 790 道双选题。发布说明将 Perception Test 和 TruthfulQA MC 标为仅列名的套件，接入前需查看各自说明。只读 MCP 服务可向客户端提供已完成的运行与比较结果。"
+      ],
+      "facts": [
+        "支持二元得分的配对精确 McNemar 检验，摘要加入 95% Wilson 区间。",
+        "TruthfulQA 改用作者的 790 道双选题。",
+        "Perception Test 和 TruthfulQA MC 在本版标为仅列名。"
+      ],
+      "context": "新版本提供评测工具与统计方法，发布说明没有给出可直接代表模型能力的新排行榜。",
+      "status": "版本已发布，部分套件仅列名",
+      "published_at": "2026-12-26",
+      "publication_precision": "date",
+      "sources": [
+        {
+          "publisher": "Google DeepMind",
+          "title": "gBench v0.8.0 release",
+          "url": "https://github.com/google-deepmind/gbench/releases/tag/v0.8.0",
+          "published_at": "2026-12-26",
+          "accessed_at": "2026-12-27T01:08:33.762137+00:00",
+          "published_at_utc": "2026-12-26T16:29:53Z"
+        }
+      ],
+      "graphic": {
+        "layout": "specs",
+        "theme": "violet",
+        "eyebrow": "gBench 0.8.0",
+        "title": "评测记录与比较工具",
+        "caption": "以 0.8.0 发布说明为准。部分新增套件仅列名。",
+        "source_refs": [
+          0
+        ],
+        "items": [
+          {
+            "label": "配对比较",
+            "value": "McNemar",
+            "detail": "二元得分使用精确检验"
+          },
+          {
+            "label": "区间估计",
+            "value": "95% Wilson",
+            "detail": "写入运行摘要和 CSV"
+          },
+          {
+            "label": "断点恢复",
+            "value": "逐样本记录",
+            "detail": "从保存的 traces 恢复"
+          }
+        ]
+      },
+      "issue_date": "2026-12-27",
+      "discovered_at": "2026-12-27T01:08:59.590034+00:00",
+      "verified_at": "2026-12-27T01:08:59.590034+00:00",
+      "visual": "grid",
+      "tags": [
+        "研究"
+      ],
+      "corrections": []
+    },
+    {
+      "id": "zerolang-0182-20261226",
+      "category": "开源",
+      "title": "zerolang 0.18.2 扩充跨架构例程与 ELF 工具",
+      "summary": "zerolang 更新 x86-64、AArch64 和 wasm32 例程目录，并加入反汇编、跟踪和 ELF 验证工具。",
+      "body": [
+        "Vercel Labs 的 zerolang 12 月 26 日发布 0.18.2，扩展 x86-64、AArch64 和 wasm32 的例程目录。发布说明列出的 wasm32 新增内容包括 GEMM、RMSNorm、softmax、flash attention 和 Q4_K 点积。",
+        "开发者还可以使用新增的反汇编、ELF 跟踪和差异测试命令，或通过 verify-elf 验证独立 ELF 与十六进制镜像。各架构支持的例程不同，目录中的验证状态也应按具体例程查看。"
+      ],
+      "facts": [
+        "wasm32 目录增加 GEMM、RMSNorm、softmax、flash attention 等例程。",
+        "新增 disassemble、trace-elf、test --diff 和 verify-elf 等工具入口。"
+      ],
+      "context": "发布说明列出的是各架构的具体例程与验证工具，不能据此推断所有模型的端到端性能。",
+      "status": "版本已发布",
+      "published_at": "2026-12-26",
+      "publication_precision": "date",
+      "sources": [
+        {
+          "publisher": "Vercel Labs",
+          "title": "zerolang v0.18.2 release",
+          "url": "https://github.com/vercel-labs/zerolang/releases/tag/v0.18.2",
+          "published_at": "2026-12-26",
+          "accessed_at": "2026-12-27T01:08:33.762137+00:00",
+          "published_at_utc": "2026-12-26T19:46:06Z"
+        }
+      ],
+      "graphic": {
+        "layout": "specs",
+        "theme": "teal",
+        "eyebrow": "zerolang 0.18.2",
+        "title": "例程目录与验证入口",
+        "caption": "条目来自 0.18.2 发布说明，例程支持范围按架构区分。",
+        "source_refs": [
+          0
+        ],
+        "items": [
+          {
+            "label": "wasm32",
+            "value": "GEMM 等",
+            "detail": "新增 RMSNorm、softmax 和 Q4_K 点积"
+          },
+          {
+            "label": "原生架构",
+            "value": "x86-64 / AArch64",
+            "detail": "目录分别扩充原生例程"
+          },
+          {
+            "label": "验证工具",
+            "value": "verify-elf",
+            "detail": "验证独立 ELF 与 .hex 镜像"
+          }
+        ]
+      },
+      "issue_date": "2026-12-27",
+      "discovered_at": "2026-12-27T01:08:59.590034+00:00",
+      "verified_at": "2026-12-27T01:08:59.590034+00:00",
+      "visual": "grid",
+      "tags": [
+        "开源"
+      ],
+      "corrections": []
+    },
+    {
+      "id": "lobehub-2312-20261226",
+      "category": "产品",
+      "title": "LobeHub 2.3.12 切换 Hono 服务并开放 MCP 入口",
+      "summary": "LobeHub 2.3.12 由 Hono 提供应用服务，增加 MCP 入口和记忆、技能管理控制。",
+      "body": [
+        "LobeHub 12 月 26 日发布 2.3.12，应用改由 Hono 服务提供，移除了 Next.js。部署的 MCP 客户端可以连接 /mcp，使用 API Key 或通过 OAuth 登录用户账户。",
+        "新版允许显式添加、更新和删除上下文、偏好与活动记忆。技能库每次写入都会发布版本，保留最新 100 个版本。需要远程查看设备的用户还可按发布说明连接另一台 Mac、iOS 模拟器或 Android 手机。"
+      ],
+      "facts": [
+        "应用由 Hono 服务提供，移除 Next.js。",
+        "MCP 客户端可通过 /mcp 使用 API Key 或 OAuth 接入。",
+        "技能库写入产生版本，保留最近 100 个。"
+      ],
+      "context": "功能与兼容范围来自项目发布说明，具体部署仍取决于配置和设备环境。",
+      "status": "版本已发布",
+      "published_at": "2026-12-26",
+      "publication_precision": "date",
+      "sources": [
+        {
+          "publisher": "LobeHub",
+          "title": "LobeHub v2.3.12 release",
+          "url": "https://github.com/lobehub/lobehub/releases/tag/v2.3.12",
+          "published_at": "2026-12-26",
+          "accessed_at": "2026-12-27T01:08:33.762137+00:00",
+          "published_at_utc": "2026-12-26T04:31:02Z"
+        }
+      ],
+      "graphic": {
+        "layout": "specs",
+        "theme": "amber",
+        "eyebrow": "LobeHub 2.3.12",
+        "title": "服务与智能体管理变化",
+        "caption": "数据来自 2.3.12 官方发布说明。",
+        "source_refs": [
+          0
+        ],
+        "items": [
+          {
+            "label": "应用服务",
+            "value": "Hono",
+            "detail": "移除 Next.js 服务"
+          },
+          {
+            "label": "客户端接入",
+            "value": "/mcp",
+            "detail": "支持 API Key 或 OAuth"
+          },
+          {
+            "label": "技能版本",
+            "value": "最近 100 版",
+            "detail": "每次写入发布一个版本"
+          }
+        ]
+      },
+      "issue_date": "2026-12-27",
+      "discovered_at": "2026-12-27T01:08:59.590034+00:00",
+      "verified_at": "2026-12-27T01:08:59.590034+00:00",
+      "visual": "grid",
+      "tags": [
+        "产品"
+      ],
+      "corrections": []
+    },
+    {
+      "id": "github-secret-scanning-anthropic-baseten-20261226",
+      "category": "治理",
+      "title": "GitHub 扩展密钥扫描，加入 Anthropic 与 Baseten 类型",
+      "summary": "GitHub 增加 Anthropic OAuth 凭据和 Baseten API Key 等检测，启用推送保护的仓库可默认拦截指定 Anthropic 凭据。",
+      "body": [
+        "GitHub 12 月 26 日宣布扩展 Secret scanning 检测范围，新增 Anthropic OAuth 令牌和客户端密钥、Baseten API Key，以及 LogicMonitor 和 Stone Pagamentos 的凭据类型。公开仓库发现 Baseten API Key 时，GitHub 会通过合作伙伴计划通知 Baseten。",
+        "对于已经启用 push protection 的仓库，Anthropic OAuth 访问令牌、刷新令牌和客户端密钥进入默认阻止范围。更新对公开仓库免费提供，组织拥有的私有和内部仓库需使用 GitHub Secret Protection。"
+      ],
+      "facts": [
+        "新增 Anthropic OAuth、Baseten API Key 等检测类型。",
+        "启用推送保护时，默认阻止三类 Anthropic OAuth 凭据。",
+        "公开仓库免费，组织私有及内部仓库需 GitHub Secret Protection。"
+      ],
+      "context": "推送保护的默认检测范围扩展以已启用该功能为前提。Baseten 公共泄漏通过伙伴计划通报。",
+      "status": "检测更新已推出",
+      "published_at": "2026-12-26",
+      "publication_precision": "date",
+      "sources": [
+        {
+          "publisher": "GitHub",
+          "title": "Secret scanning adds Anthropic and Baseten detectors",
+          "url": "https://github.blog/changelog/2026-12-26-secret-scanning-adds-anthropic-and-baseten-detectors/",
+          "published_at": "2026-12-26",
+          "accessed_at": "2026-12-27T01:08:33.762137+00:00",
+          "published_at_utc": "2026-12-26T20:43:11Z"
+        }
+      ],
+      "graphic": {
+        "layout": "layers",
+        "theme": "teal",
+        "eyebrow": "GitHub Secret scanning",
+        "title": "检测与保护的适用范围",
+        "caption": "来源为 GitHub 更新日志，推送拦截要求先启用 push protection。",
+        "source_refs": [
+          0
+        ],
+        "items": [
+          {
+            "label": "检测",
+            "value": "Anthropic / Baseten",
+            "detail": "新增凭据类型进入扫描范围"
+          },
+          {
+            "label": "推送保护",
+            "value": "Anthropic OAuth",
+            "detail": "启用后默认阻止三类凭据"
+          },
+          {
+            "label": "伙伴通知",
+            "value": "Baseten",
+            "detail": "公开仓库发现密钥时通知合作方"
+          }
+        ]
+      },
+      "issue_date": "2026-12-27",
+      "discovered_at": "2026-12-27T01:08:59.590034+00:00",
+      "verified_at": "2026-12-27T01:08:59.590034+00:00",
+      "visual": "grid",
+      "tags": [
+        "治理"
+      ],
+      "corrections": []
+    },
+    {
+      "id": "prarena-public-pr-snapshot-20261226",
+      "category": "研究",
+      "title": "PR Arena 更新公开 PR 样本，合并率仍受选择偏差影响",
+      "summary": "PR Arena 12 月 26 日刷新公开 GitHub PR 统计，展示编程智能体关联的待审与已合并数量。",
+      "body": [
+        "PR Arena 12 月 26 日更新公开 PR 统计快照。项目记录的 Codex 关联非草稿 PR 为 10,147,807 条，其中 9,260,710 条已合并，合并比例为 91.26%。同一快照中，Copilot 为 1,663,201 条已合并，占 1,663,946 条非草稿 PR 的 95.75%。",
+        "这些数字来自项目按 GitHub 搜索条件统计的公开 PR。不同智能体创建草稿和正式 PR 的习惯不同，项目因此只对非草稿 PR 计算合并比例。仓库筛选、人工审查和任务难度都可能影响结果，不能把合并比例直接当作受控评测的任务成功率。"
+      ],
+      "facts": [
+        "12 月 26 日快照中 Codex 非草稿 PR 为 10,147,807 条，已合并 9,260,710 条。",
+        "Copilot 快照中 1,593,201/1,663,946 条非草稿 PR 已合并。",
+        "项目通过 GitHub 搜索条件统计，草稿不进入合并比例分母。"
+      ],
+      "context": "这是第三方对公开部署痕迹的观察，搜索匹配与人工选择会影响统计，无法据此直接比较模型能力。",
+      "status": "公开统计快照已更新",
+      "published_at": "2026-12-26",
+      "publication_precision": "date",
+      "sources": [
+        {
+          "publisher": "PR Arena",
+          "title": "12 月 26 日公开 PR 统计更新",
+          "url": "https://github.com/aavetis/PRarena/commit/7a244f74bafc3521a2bccf92ed8cd637390ea891",
+          "published_at": "2026-12-26",
+          "accessed_at": "2026-12-27T01:08:33.762137+00:00",
+          "published_at_utc": "2026-12-26T17:38:49Z"
+        },
+        {
+          "publisher": "PR Arena",
+          "title": "同日较早的统计快照",
+          "url": "https://github.com/aavetis/PRarena/commit/59b2e919956a11227eae86fb069cd617f21be556",
+          "published_at": "2026-12-26",
+          "accessed_at": "2026-12-27T01:08:33.762137+00:00",
+          "published_at_utc": "2026-12-26T05:37:06Z"
+        }
+      ],
+      "graphic": {
+        "layout": "specs",
+        "theme": "violet",
+        "eyebrow": "PR Arena · 12 月 26 日",
+        "title": "公开 PR 快照的统计口径",
+        "caption": "项目公开搜索快照，合并比例受任务与人工选择影响。",
+        "source_refs": [
+          0
+        ],
+        "items": [
+          {
+            "label": "Codex",
+            "value": "91.26%",
+            "detail": "9,260,710 / 10,147,807 已合并"
+          },
+          {
+            "label": "Copilot",
+            "value": "95.75%",
+            "detail": "1,593,201 / 1,663,946 已合并"
+          },
+          {
+            "label": "统计范围",
+            "value": "非草稿 PR",
+            "detail": "不含草稿，按 GitHub 搜索条件统计"
+          }
+        ]
+      },
+      "issue_date": "2026-12-27",
+      "discovered_at": "2026-12-27T01:08:59.590034+00:00",
+      "verified_at": "2026-12-27T01:08:59.590034+00:00",
+      "visual": "grid",
+      "tags": [
+        "研究"
+      ],
+      "corrections": []
     }
   ],
   "issues": [
@@ -23898,7 +24295,123 @@
       "updated_at": "2026-12-26T01:32:57.912219+00:00",
       "kind": "每日精选",
       "metric_snapshot": "data/issues/2026-12-26.json"
+    },
+    {
+      "date": "2026-12-27",
+      "title": "机器人智能体公开强化学习权重，评测工具扩展配对比较",
+      "dek": "OpenMOSS 公布机器人智能体权重与模拟成绩，gBench 更新评测工具，开源项目和安全平台也有新发布。",
+      "coverage": "2026-12-26 09:00 至 2026-12-27 09:00（Asia/Singapore）",
+      "lead_ids": [
+        "openmoss-eta-rl-27b-20261226"
+      ],
+      "presentation": {
+        "schema_version": 1,
+        "deep_dive": {
+          "event_id": "openmoss-eta-rl-27b-20261226",
+          "what_changed": "OpenMOSS 公开从 Qwen3.8-27B 微调的 BF16 第 436 步检查点及模拟评估结果。",
+          "who_can_use": "具备 BF16 推理资源并能通过 Clean MCP 连接模拟环境的机器人研究团队可下载权重验证。",
+          "unverified": "公开数字来自团队模拟评估，基座和检查点的有效试验数不同。实机和量化版本的表现仍需单独验证。"
+        },
+        "brief_event_ids": [
+          "gbench-080-20261226",
+          "zerolang-0182-20261226",
+          "lobehub-2312-20261226",
+          "github-secret-scanning-anthropic-baseten-20261226",
+          "prarena-public-pr-snapshot-20261226"
+        ],
+        "github_trending": {
+          "schema_version": 1,
+          "status": "available",
+          "source_url": "https://github.com/trending?since=daily",
+          "collected_at": "2026-12-27T01:00:22.807841+00:00",
+          "stats_scope": "GitHub page label: stars today",
+          "entries": [
+            {
+              "rank": 1,
+              "repository": "Thysrael/Horizon",
+              "url": "https://github.com/Thysrael/Horizon",
+              "description": "📡 Your own AI-powered news radar. Generates daily briefings in English & Chinese. | 用 AI 构建你专属的新闻雷达",
+              "language": "Python",
+              "stars_today": 1276,
+              "stats_label": "1,276 stars today",
+              "total_stars": 19618,
+              "forks": 2706
+            },
+            {
+              "rank": 2,
+              "repository": "0x0funky/agent-sprite-forge",
+              "url": "https://github.com/0x0funky/agent-sprite-forge",
+              "description": "Agent skills that turn a request into 2D game art: characters, moves, maps, and now whole games you can play in the browser.",
+              "language": "Python",
+              "stars_today": 512,
+              "stats_label": "512 stars today",
+              "total_stars": 8047,
+              "forks": 771
+            },
+            {
+              "rank": 3,
+              "repository": "nextlevelbuilder/ui-ux-pro-max-skill",
+              "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+              "description": "An AI skill that provides design intelligence for building professional UI/UX across multiple platforms.",
+              "language": "Python",
+              "stars_today": 1299,
+              "stats_label": "1,299 stars today",
+              "total_stars": 173010,
+              "forks": 17954
+            },
+            {
+              "rank": 4,
+              "repository": "google/or-tools",
+              "url": "https://github.com/google/or-tools",
+              "description": "Google's Operations Research tools:",
+              "language": "C++",
+              "stars_today": 207,
+              "stats_label": "207 stars today",
+              "total_stars": 15320,
+              "forks": 2677
+            },
+            {
+              "rank": 5,
+              "repository": "kalil0321/reverse-api-engineer",
+              "url": "https://github.com/kalil0321/reverse-api-engineer",
+              "description": "Reverse engineer any website into a typed API client. Works with Claude Code, Codex, Cursor and OpenCode.",
+              "language": "Python",
+              "stars_today": 1380,
+              "stats_label": "1,380 stars today",
+              "total_stars": 12914,
+              "forks": 1188
+            }
+          ],
+          "featured": [
+            {
+              "repository": "Thysrael/Horizon",
+              "evidence_url": "https://github.com/Thysrael/Horizon",
+              "use_case": "聚合并筛选 RSS、Hacker News 和 GitHub 等来源，生成中英文每日简报。",
+              "best_fit": "适合需要自托管新闻聚合与双语简报的团队。"
+            },
+            {
+              "repository": "nextlevelbuilder/ui-ux-pro-max-skill",
+              "evidence_url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+              "use_case": "为编程助手提供跨平台界面设计和设计系统建议。",
+              "best_fit": "适合在多端界面设计与实现时复用设计指导。"
+            }
+          ]
+        }
+      },
+      "event_ids": [
+        "openmoss-eta-rl-27b-20261226",
+        "gbench-080-20261226",
+        "zerolang-0182-20261226",
+        "lobehub-2312-20261226",
+        "github-secret-scanning-anthropic-baseten-20261226",
+        "prarena-public-pr-snapshot-20261226"
+      ],
+      "number": "044",
+      "published_at": "2026-12-27T01:08:59.590034+00:00",
+      "updated_at": "2026-12-27T01:08:59.590034+00:00",
+      "kind": "每日精选",
+      "metric_snapshot": "data/issues/2026-12-27.json"
     }
   ],
-  "updated_at": "2026-12-26T01:32:57.912219+00:00"
+  "updated_at": "2026-12-27T01:08:59.590034+00:00"
 }
