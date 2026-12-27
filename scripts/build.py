@@ -201,11 +201,13 @@ class Publisher:
 
     def daily_home(self,issue):
         presentation=issue['presentation'];deep=presentation['deep_dive'];event=self.events[deep['event_id']]
+        def correction_notes(item):
+            return ''.join(f'<p class="notice-inline">更正：{E(c["at"])} · {E(c["note"])}</p>' for c in item.get('corrections',[]))
         prose=''.join(f'<p>{E(paragraph)}</p>' for paragraph in news_paragraphs(event))
         answers=''.join(f'<div><h3>{label}</h3><p>{E(deep[key])}</p></div>' for key,label in [
             ('what_changed','相较之前，变化在哪里？'),('who_can_use','现在谁能用？'),('unverified','还有什么没验证？')])
-        hero=f'''<section class="deep-dive" aria-labelledby="deep-dive-heading"><div class="deep-dive-copy"><div class="eyebrow"><span class="dot"></span>本期讲透 · ONE STORY</div><h2 id="deep-dive-heading">{self.link(self.event_url(event),E(event['title']))}</h2><p class="deep-summary">{E(event['summary'])}</p><div class="deep-body">{prose}</div><div class="deep-answers">{answers}</div>{self.source_meta(event)}<p class="deep-detail-link">{self.link(self.event_url(event),'查看完整原文与核实记录 →','text-link')}</p></div><a class="deep-art" href="{self.url(self.event_url(event))}" aria-label="阅读：{E(event['title'])}">{self.image_markup(event,lazy=False)}</a></section>'''
-        briefs=''.join(f'''<article class="brief-card"><div class="brief-topline"><span class="brief-number">0{index}</span><span class="pill">{E(self.events[key]['category'])}</span><span class="status-tag">{E(self.events[key]['status'])}</span></div><h3>{self.link(self.event_url(self.events[key]),E(self.events[key]['title']))}</h3><p class="brief-summary">{E(self.events[key]['summary'])}</p><div class="brief-body">{''.join(f'<p>{E(paragraph)}</p>' for paragraph in news_paragraphs(self.events[key]))}</div>{self.source_meta(self.events[key])}<p class="brief-detail-link">{self.link(self.event_url(self.events[key]),'来源与完整核实记录 →','text-link')}</p></article>''' for index,key in enumerate(presentation['brief_event_ids'],1))
+        hero=f'''<section class="deep-dive" aria-labelledby="deep-dive-heading"><div class="deep-dive-copy"><div class="eyebrow"><span class="dot"></span>本期讲透 · ONE STORY</div><h2 id="deep-dive-heading">{self.link(self.event_url(event),E(event['title']))}</h2><p class="deep-summary">{E(event['summary'])}</p><div class="deep-body">{prose}</div><div class="deep-answers">{answers}</div>{correction_notes(event)}{self.source_meta(event)}<p class="deep-detail-link">{self.link(self.event_url(event),'查看完整原文与核实记录 →','text-link')}</p></div><a class="deep-art" href="{self.url(self.event_url(event))}" aria-label="阅读：{E(event['title'])}">{self.image_markup(event,lazy=False)}</a></section>'''
+        briefs=''.join(f'''<article class="brief-card"><div class="brief-topline"><span class="brief-number">0{index}</span><span class="pill">{E(self.events[key]['category'])}</span><span class="status-tag">{E(self.events[key]['status'])}</span></div><h3>{self.link(self.event_url(self.events[key]),E(self.events[key]['title']))}</h3><p class="brief-summary">{E(self.events[key]['summary'])}</p><div class="brief-body">{''.join(f'<p>{E(paragraph)}</p>' for paragraph in news_paragraphs(self.events[key]))}</div>{correction_notes(self.events[key])}{self.source_meta(self.events[key])}<p class="brief-detail-link">{self.link(self.event_url(self.events[key]),'来源与完整核实记录 →','text-link')}</p></article>''' for index,key in enumerate(presentation['brief_event_ids'],1))
         trend=self.github_trending_panel(presentation.get('github_trending'))
         metric_heading=f'<div class="section-head"><h2>本期数据快照</h2><span class="small">观测 {localtime(self.snapshot["collected_at"])} UTC+8</span></div>'+self.metric_cards()
         if issue.get('metric_snapshot'):metric_heading+=self.link('downloads/data/'+issue['date']+'.json','下载本期原始指标 JSON →','panel-link')
@@ -351,6 +353,8 @@ class Publisher:
                 if presentation and key==presentation['deep_dive']['event_id']:
                     deep=presentation['deep_dive']
                     content+=f'<section><h4>相较之前，变化在哪里？</h4><p>{E(deep["what_changed"])}</p><h4>现在谁能用？</h4><p>{E(deep["who_can_use"])}</p><h4>还有什么没验证？</h4><p>{E(deep["unverified"])}</p></section>'
+                if presentation:
+                    for correction in e.get('corrections',[]):content+=f'<p>更正：{E(correction["at"])} · {E(correction["note"])}</p>'
                 content+=f'<p>{sources}</p></li>'
             content+='</ul>'
             trending=presentation.get('github_trending') if presentation else None
@@ -414,6 +418,7 @@ class Publisher:
             s+=brief['summary']+'\n\n'+'\n\n'.join(news_paragraphs(brief))+'\n\n'
             s+=f'分类：{brief["category"]}；状态：{brief["status"]}；原文日期：{brief["published_at"] or "待确认"}。\n\n'
             s+='\n'.join(f'来源：[{source["publisher"]}]({source["url"]})' for source in brief['sources'])+'\n\n'
+            for correction in brief.get('corrections',[]):s+='更正：'+correction['at']+' · '+correction['note']+'\n\n'
         trending=presentation.get('github_trending')
         if trending:
             s+='## GitHub 今日关注\n\n'

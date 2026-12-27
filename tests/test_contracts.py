@@ -385,7 +385,9 @@ class EditorialTests(unittest.TestCase):
             for status_file in (repo/'data/daily-status').glob('*.json'):status_file.unlink()
             baseline_bytes=(repo/'content/edition.json').read_bytes();baseline_issues=json.loads(baseline_bytes)['issues']
             work=repo/'work'/'daily'/TEST_DATE;work.mkdir(parents=True)
-            draft_path=repo/'work'/'daily-draft.json';draft_path.write_text(json.dumps(daily_format_draft(),ensure_ascii=False))
+            preview=daily_format_draft()
+            preview['events'][-1]['corrections']=[{'at':NOW,'note':'快讯测试数字已更正。'}]
+            draft_path=repo/'work'/'daily-draft.json';draft_path.write_text(json.dumps(preview,ensure_ascii=False))
             candidate=work/'metrics-candidate-fixture.json';candidate.write_text((repo/'data/snapshot.json').read_text())
             command=['--draft',str(draft_path),'--snapshot-candidate',str(candidate)]
             check=run_cli_at(repo,'publish_issue.py',NOW,*command,'--check-only')
@@ -417,15 +419,21 @@ class EditorialTests(unittest.TestCase):
             self.assertIn('现在谁能用？',page);self.assertIn('还有什么没验证？',page)
             self.assertIn('GitHub 今日关注',page);self.assertIn('111 stars today',page)
             self.assertEqual(page.count('class="brief-card"'),4)
+            self.assertIn('快讯测试数字已更正。',page)
             old_page=(repo/'dist/daily/2026-12-20/index.html').read_text()
             self.assertIn('NO.040',old_page);self.assertNotIn('class="deep-dive"',old_page)
             markdown=(repo/'archive'/f'{TEST_DATE}.md').read_text()
             self.assertIn('GitHub 今日关注',markdown);self.assertIn('项目原始资料',markdown)
+            self.assertIn('快讯测试数字已更正。',markdown)
             rss=ET.parse(repo/'dist/feed.xml')
             latest=next(item for item in rss.findall('./channel/item') if item.findtext('guid')=='urn:ai-rizhi:daily:'+TEST_DATE)
             description=latest.findtext('description')
             self.assertIn('独立部署结果尚未核实。',description)
             self.assertIn('111 stars today',description);self.assertIn('整理团队中的代码知识。',description)
+            self.assertIn('快讯测试数字已更正。',description)
+            atom=ET.parse(repo/'dist/atom.xml');ns={'a':'http://www.w3.org/2005/Atom'}
+            entry=next(item for item in atom.findall('a:entry',ns) if item.findtext('a:id',namespaces=ns)=='urn:ai-rizhi:daily:'+TEST_DATE)
+            self.assertIn('快讯测试数字已更正。',entry.findtext('a:content',namespaces=ns))
             old=next(item for item in rss.findall('./channel/item') if item.findtext('guid')=='urn:ai-rizhi:daily:2026-12-20')
             self.assertNotIn('本期结构：',old.findtext('description'))
 
