@@ -1,77 +1,77 @@
 {
   "source_url": "https://openrouter.ai/rankings?view=day",
   "source_title": "OpenRouter — Top models today, as text",
-  "collection_method": "OpenRouter public daily ranking, manually transcribed from Top models today, as text and checked against the public page. The page defines Today as the last 24 complete hours.",
-  "observed_at": "2026-12-27T01:03:43.920084+00:00",
-  "period_start": "2026-12-26T01:00:00Z",
-  "period_end": "2026-12-27T01:00:00Z",
-  "source_as_of": "2026-12-26",
+  "collection_method": "OpenRouter public daily ranking, transcribed from Top models today, as text and checked against the public page. The page defines Today as the last 24 complete hours.",
+  "observed_at": "2026-12-28T00:50:05.051937+00:00",
+  "period_start": "2026-12-27T00:00:00Z",
+  "period_end": "2026-12-28T00:00:00Z",
+  "source_as_of": "2026-12-27",
   "unit": "trillion_tokens",
-  "precision": "Source display is rounded; B values converted to T.",
+  "precision": "Source display is rounded; B and M values converted to T.",
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
-  "attribution": "Source: OpenRouter, https://openrouter.ai/rankings?view=day, usage data through 2026-12-26. Values are transcribed from the rounded display; B values converted to T. Licensed under CC BY 4.0: https://creativecommons.org/licenses/by/4.0/.",
-  "scope": "Tokens processed through OpenRouter over the latest 24 complete hours, 2026-12-26 01:00–2026-12-27 01:00 UTC. The page label Usage data through is 2026-12-26 and does not define the interval boundary. Not users or global market share.",
+  "attribution": "Source: OpenRouter, https://openrouter.ai/rankings?view=day, usage data through 2026-12-27. Values are transcribed from the rounded display; B and M values converted to T. Licensed under CC BY 4.0: https://creativecommons.org/licenses/by/4.0/.",
+  "scope": "Tokens processed through OpenRouter over the latest 24 complete hours, 2026-12-27 00:00–2026-12-28 00:00 UTC. The page label Usage data through is 2026-12-27 and does not define the interval boundary. Not users or global market share.",
   "rows": [
     {
       "rank": 1,
       "name": "DeepSeek V4.1 Flash 1214",
-      "tokens_trillion": 16.7,
-      "change_label": "-7%"
+      "tokens_trillion": 19.3,
+      "change_label": "+16%"
     },
     {
       "rank": 2,
       "name": "Hy4.1 flash",
-      "tokens_trillion": 4.14,
-      "change_label": "+15%"
+      "tokens_trillion": 4.26,
+      "change_label": "+3%"
     },
     {
       "rank": 3,
       "name": "DeepSeek V4.1 Flash 1017",
-      "tokens_trillion": 2.86,
-      "change_label": "-20%"
+      "tokens_trillion": 3.47,
+      "change_label": "+22%"
     },
     {
       "rank": 4,
-      "name": "DeepSeek V4.1 Flash",
-      "tokens_trillion": 1.2,
-      "change_label": "-13%"
+      "name": "GPT-6 Luna",
+      "tokens_trillion": 1.15,
+      "change_label": "+17%"
     },
     {
       "rank": 5,
-      "name": "GPT-6 Luna",
-      "tokens_trillion": 0.979,
-      "change_label": "+14%"
+      "name": "DeepSeek V4.1 Flash",
+      "tokens_trillion": 1.09,
+      "change_label": "-9%"
     },
     {
       "rank": 6,
       "name": "Muse Ember 1.1",
-      "tokens_trillion": 0.932,
-      "change_label": "+6%"
+      "tokens_trillion": 0.882,
+      "change_label": "-5%"
     },
     {
       "rank": 7,
       "name": "GLM 5.3 Flash",
-      "tokens_trillion": 0.756,
-      "change_label": "-14%"
+      "tokens_trillion": 0.78,
+      "change_label": "+3%"
     },
     {
       "rank": 8,
       "name": "Kimi K3.1 Pro",
-      "tokens_trillion": 0.73,
-      "change_label": "-2%"
+      "tokens_trillion": 0.738,
+      "change_label": "+1%"
     },
     {
       "rank": 9,
-      "name": "MiniMax M4",
-      "tokens_trillion": 0.505,
-      "change_label": "+18%"
+      "name": "Kimi K3.2 Flash",
+      "tokens_trillion": 0.507,
+      "change_label": "+26%"
     },
     {
       "rank": 10,
       "name": "Claude Opus 5.5",
-      "tokens_trillion": 0.474,
-      "change_label": "-4%"
+      "tokens_trillion": 0.494,
+      "change_label": "+4%"
     }
   ]
 }

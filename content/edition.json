@@ -23008,6 +23008,387 @@
           "note": "第5条快讯原将 Copilot 已合并 PR 数误写为 1,663,201，现更正为 1,593,201。分母与合并比例不变。"
         }
       ]
+    },
+    {
+      "id": "openai-bsd-formalizations-20261227",
+      "category": "研究",
+      "title": "OpenAI 数学仓库公开八篇 BSD 相关手稿，完整证明仍待独立核验",
+      "summary": "OpenAI 合并一批涉及 BSD 公式的手稿和 Lean 形式化材料。作者声称覆盖数域上的阿贝尔簇，外部数学家仍需核验。",
+      "body": [
+        "OpenAI 的公开数学仓库在 12 月 27 日合并第 11 号合并请求，加入八篇在仓库中标注日期为 12 月 25 日的数学手稿及 Lean 形式化材料。作者称主要结果给出了数域上阿贝尔簇的 Birch–Swinnerton-Dyer 公式，包括 L 函数在 1 处的消失阶数与首项系数。",
+        "仓库中标注 12 月 19 日的椭圆曲线秩结果，并未一般性确定首项系数。这次合并请求还列出 11 个 Comparator 陈述的索引，并提到对旧手稿中一处生成元计数的修订。",
+        "研究人员现在可以查看手稿、形式化陈述和证明文件。相关证明是否完整、形式化陈述与原数学问题是否完全对应，仍需独立检查。仓库也说明，部分比较结果在 Lean 之外使用。"
+      ],
+      "facts": [
+        "12 月 27 日合并请求 #11，包含八篇手稿及 Lean 材料。",
+        "作者称主结果覆盖数域上的阿贝尔簇及 L 函数首项系数。",
+        "仓库此前的秩结果未一般性确定首项系数。",
+        "合并请求列出 11 个 Comparator 陈述，外部核验仍待完成。"
+      ],
+      "context": "数学证明的主张来自作者；代码和形式化文件公开不等同于独立验证完成。",
+      "status": "手稿已公开，证明待独立核验",
+      "published_at": "2026-12-27",
+      "publication_precision": "date",
+      "source_event_time": "2026-12-27T07:10:01Z",
+      "discovered_at": "2026-12-28T00:50:35.520829+00:00",
+      "verified_at": "2026-12-28T00:08:04.228847+00:00",
+      "sources": [
+        {
+          "publisher": "OpenAI math 合并请求",
+          "url": "https://github.com/openai/math/pull/11",
+          "published_at": "2026-12-27",
+          "accessed_at": "2026-12-28T00:08:04.228847+00:00",
+          "title": "OpenAI 数学仓库公开八篇 BSD 相关手稿，完整证明仍待独立核验"
+        },
+        {
+          "publisher": "OpenAI math 历史记录",
+          "url": "https://github.com/openai/math/blob/5fb5af031f96140e0879663415a68e2969072960/history.md",
+          "published_at": null,
+          "accessed_at": "2026-12-28T00:08:04.228847+00:00",
+          "revision_at": "2026-12-27T06:53:23Z",
+          "title": "OpenAI 数学仓库公开八篇 BSD 相关手稿，完整证明仍待独立核验"
+        },
+        {
+          "publisher": "The Decoder",
+          "url": "https://the-decoder.com/openai-says-its-ai-has-now-solved-the-stronger-version-of-a-millennium-prize-problem/",
+          "published_at": "2026-12-27",
+          "accessed_at": "2026-12-28T00:08:04.228847+00:00",
+          "title": "OpenAI 数学仓库公开八篇 BSD 相关手稿，完整证明仍待独立核验"
+        }
+      ],
+      "graphic": {
+        "layout": "timeline",
+        "theme": "violet",
+        "eyebrow": "OpenAI math",
+        "title": "从秩结果到完整公式主张",
+        "caption": "来源为 OpenAI 仓库记录；完整公式的证明尚待独立核验。",
+        "source_refs": [
+          0,
+          1,
+          2
+        ],
+        "items": [
+          {
+            "label": "标注 12 月 19 日",
+            "value": "秩结果",
+            "detail": "作者称尚未一般性确定首项系数"
+          },
+          {
+            "label": "12 月 27 日",
+            "value": "合并八篇手稿",
+            "detail": "请求 #11 附 Lean 形式化材料"
+          },
+          {
+            "label": "后续核验",
+            "value": "独立审查",
+            "detail": "核对证明与形式化陈述是否对应"
+          }
+        ]
+      },
+      "issue_date": "2026-12-28",
+      "visual": "grid",
+      "tags": [
+        "研究"
+      ],
+      "corrections": []
+    },
+    {
+      "id": "autogpt-platform-01226-20261227",
+      "category": "产品",
+      "title": "AutoGPT 平台更新连接器，Otto 可搜索较大的 MCP 工具列表",
+      "summary": "AutoGPT Platform v0.12.26 更新 Outlook、Xero 等连接块，并改进 Otto 对大型 MCP 工具列表的检索。",
+      "body": [
+        "AutoGPT 在 12 月 27 日发布 Platform v0.12.26 测试版。发布说明列出 15 个 Outlook 邮件和日历连接块，还增加了 Xero 发票与账单查询等操作，相关功能需要先配置各自的连接。",
+        "项目称 Otto 现在可搜索已连接 MCP 服务的全部工具，先前只搜索前 100 个。新版也修复了工作流等待审核时未通知、部分已答复流程未继续的问题。",
+        "自托管部署者需要为部分新连接器配置客户端信息。Windows 本地电脑预览仍只在已开启的账户中出现，发布说明没有把它列为所有用户均可用的功能。"
+      ],
+      "facts": [
+        "Platform v0.12.26 测试版列出 15 个 Outlook 连接块。",
+        "Otto 的 MCP 工具搜索范围扩展到已连接服务的全部工具。",
+        "部分连接器需配置客户端信息，本地电脑预览有开启条件。"
+      ],
+      "context": "连接器是否可用取决于相应服务的配置；本地电脑功能处于受限预览。",
+      "status": "测试版已发布",
+      "published_at": "2026-12-27",
+      "publication_precision": "date",
+      "source_event_time": "2026-12-27T07:39:09Z",
+      "discovered_at": "2026-12-28T00:50:35.520829+00:00",
+      "verified_at": "2026-12-28T00:08:04.228847+00:00",
+      "sources": [
+        {
+          "publisher": "AutoGPT 发布说明",
+          "url": "https://github.com/Significant-Gravitas/AutoGPT/releases/tag/autogpt-platform-beta-v0.12.26",
+          "published_at": "2026-12-27",
+          "accessed_at": "2026-12-28T00:08:04.228847+00:00",
+          "title": "AutoGPT 平台更新连接器，Otto 可搜索较大的 MCP 工具列表"
+        }
+      ],
+      "graphic": {
+        "layout": "specs",
+        "theme": "blue",
+        "eyebrow": "AutoGPT Platform",
+        "title": "连接与工具功能更新",
+        "caption": "来源为项目发布说明；连接器需配置账户，电脑功能为受限预览。",
+        "source_refs": [
+          0
+        ],
+        "items": [
+          {
+            "label": "连接块",
+            "value": "Outlook 与 Xero",
+            "detail": "配置对应服务后使用连接块"
+          },
+          {
+            "label": "工具搜索",
+            "value": "MCP 工具列表",
+            "detail": "Otto 搜索已连接服务的全部工具"
+          },
+          {
+            "label": "流程修复",
+            "value": "审核通知与续跑",
+            "detail": "修复等待审核通知与续跑问题"
+          }
+        ]
+      },
+      "issue_date": "2026-12-28",
+      "visual": "grid",
+      "tags": [
+        "产品"
+      ],
+      "corrections": []
+    },
+    {
+      "id": "llama-cpp-b13735-20261227",
+      "category": "开源",
+      "title": "llama.cpp b13735 预发行版为 top-k 采样减少转换开销",
+      "summary": "llama.cpp b13735 预发行版包含 top-k 首先启用时直接处理 logits 的改动，开发者公布了 CPU 采样耗时对比。",
+      "body": [
+        "llama.cpp 于 12 月 27 日 17:59 UTC（新加坡时间 28 日 01:59）发布 b13735 预发行版。该版本在 top-k 是首个启用的采样器时，尝试直接从 logits 选择候选，跳过部分数据结构转换和排序。",
+        "改动的合并请求以 AMD 5800X 纯 CPU 测试 Gemma 3 270M Q8_0。top-k 为 40 时，七次交错运行的采样耗时中位数从每 token 2.48 毫秒降到 0.22 毫秒。",
+        "这些数字来自提交者的特定采样测试，不能直接当作端到端推理加速幅度。其他硬件、模型及采样顺序仍需分别测量。"
+      ],
+      "facts": [
+        "b13735 预发行版包含 top-k 首先启用时的 logits 快速路径。",
+        "提交者的 AMD 5800X CPU 测试使用 Gemma 3 270M Q8_0、top-k 40。",
+        "七次交错运行采样耗时中位数为 2.48 与 0.22 毫秒/token。"
+      ],
+      "context": "比较的是采样耗时，非整体推理延迟；结果来自合并请求作者。",
+      "status": "预发行版已发布，性能数据由提交者报告",
+      "published_at": "2026-12-27",
+      "publication_precision": "date",
+      "source_event_time": "2026-12-27T17:59:20Z",
+      "discovered_at": "2026-12-28T00:50:35.520829+00:00",
+      "verified_at": "2026-12-28T00:08:04.228847+00:00",
+      "sources": [
+        {
+          "publisher": "llama.cpp 发布说明",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13735",
+          "published_at": "2026-12-27",
+          "accessed_at": "2026-12-28T00:08:04.228847+00:00",
+          "title": "llama.cpp b13735 预发行版为 top-k 采样减少转换开销"
+        },
+        {
+          "publisher": "llama.cpp 合并请求",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/32458",
+          "published_at": "2026-11-17",
+          "accessed_at": "2026-12-28T00:08:04.228847+00:00",
+          "title": "llama.cpp b13735 预发行版为 top-k 采样减少转换开销"
+        }
+      ],
+      "graphic": {
+        "layout": "bars",
+        "theme": "teal",
+        "eyebrow": "llama.cpp b13735 预发行版",
+        "title": "top-k 采样耗时",
+        "caption": "提交者测试，AMD 5800X CPU，Gemma 3 270M Q8_0，top-k 40。单位毫秒/token，七次交错运行中位数。",
+        "source_refs": [
+          0,
+          1
+        ],
+        "items": [
+          {
+            "label": "原实现",
+            "value": "2.48 ms/token",
+            "detail": "提交者测试的采样耗时",
+            "amount": 2.48
+          },
+          {
+            "label": "新路径",
+            "value": "0.22 ms/token",
+            "detail": "top-k 首先启用时",
+            "amount": 0.22
+          }
+        ],
+        "axis_max": 3
+      },
+      "issue_date": "2026-12-28",
+      "visual": "grid",
+      "tags": [
+        "开源"
+      ],
+      "corrections": []
+    },
+    {
+      "id": "claude-mem-17210-20261227",
+      "category": "开源",
+      "title": "claude-mem 17.21.0 为长会话增加可选的工具结果压缩",
+      "summary": "claude-mem 17.21.0 增加默认关闭的 Endless Mode，并提供面向 Codex 等智能体的 Wire Gateway。",
+      "body": [
+        "claude-mem 在 12 月 27 日发布 17.21.0。项目称新加入的 Endless Mode 会在工具调用及结果形成观察记录后，用一行时间线记录替代已完成的工具内容，保留用户和模型的发言。该模式默认关闭。",
+        "在 Claude Code 中，项目要求交互会话使用 2.1.347 或更高版本。Codex 等客户端可通过新 Wire Gateway 连接本地中继；项目说明中继会转发请求，并使用客户端自己的密钥。",
+        "发布者表示节省幅度随会话而变，部分短 Codex 会话反而更贵。连接不会随安装或更新自动启用，订阅登录的智能体也需要明确允许后才可连接。"
+      ],
+      "facts": [
+        "17.21.0 引入默认关闭的 Endless Mode。",
+        "工具结果形成观察记录后，保留一行时间线记录。",
+        "Wire Gateway 可连接 Codex 等客户端，连接需要主动启用。"
+      ],
+      "context": "节省是项目报告的结果，取决于会话；连接中继时需评估请求转发与密钥边界。",
+      "status": "版本已发布，功能需主动启用",
+      "published_at": "2026-12-27",
+      "publication_precision": "date",
+      "source_event_time": "2026-12-27T05:03:43Z",
+      "discovered_at": "2026-12-28T00:50:35.520829+00:00",
+      "verified_at": "2026-12-28T00:08:04.228847+00:00",
+      "sources": [
+        {
+          "publisher": "claude-mem 发布说明",
+          "url": "https://github.com/thedotmack/claude-mem/releases/tag/v17.21.0",
+          "published_at": "2026-12-27",
+          "accessed_at": "2026-12-28T00:08:04.228847+00:00",
+          "title": "claude-mem 17.21.0 为长会话增加可选的工具结果压缩"
+        },
+        {
+          "publisher": "claude-mem Endless Mode 文档",
+          "url": "https://docs.claude-mem.ai/endless-mode",
+          "published_at": null,
+          "accessed_at": "2026-12-28T00:08:04.228847+00:00",
+          "title": "claude-mem 17.21.0 为长会话增加可选的工具结果压缩"
+        }
+      ],
+      "graphic": {
+        "layout": "specs",
+        "theme": "violet",
+        "eyebrow": "claude-mem 17.21.0",
+        "title": "工具记录保留方式",
+        "caption": "来源为项目发布说明；模式默认关闭，节省幅度取决于会话。",
+        "source_refs": [
+          0
+        ],
+        "items": [
+          {
+            "label": "前置条件",
+            "value": "已保存观察",
+            "detail": "先生成对应的观察记录"
+          },
+          {
+            "label": "工具内容",
+            "value": "保留时间线",
+            "detail": "仅折叠已完成的工具内容"
+          },
+          {
+            "label": "对话发言",
+            "value": "保留发言",
+            "detail": "用户与模型的发言继续保留"
+          }
+        ]
+      },
+      "issue_date": "2026-12-28",
+      "visual": "grid",
+      "tags": [
+        "开源"
+      ],
+      "corrections": []
+    },
+    {
+      "id": "ultralytics-84263-20261227",
+      "category": "开源",
+      "title": "Ultralytics 8.4.263 更新跟踪流水线，Hailo 后端改用 InferModel",
+      "summary": "Ultralytics 8.4.263 更新跟踪流水线并切换 Hailo 推理接口。项目报告的延迟变化和硬件验证均有特定测试范围。",
+      "body": [
+        "Ultralytics 在 12 月 27 日发布 8.4.263，调整 UltralyticsTracker 与推理流水线，并将 Hailo 后端切换到 HailoRT 的 InferModel API。",
+        "项目在 RTX PRO 6000 Blackwell 上比较 8.4.263 与 8.4.243。187 组视频片段与模型配对、共 140,640 帧的端到端延迟总体配对均值从每帧 8.900 毫秒降至 8.693 毫秒，其中 168 组更快。数字来自项目作者的测试。",
+        "维护者称，贡献者在 Raspberry Pi 5 AI HAT+ 2 上对更新分支完成了一次推理验证。Hailo-8/8L 和部分 NMS 模型仍未做实机验证，其他设备上的表现需要另行测量。"
+      ],
+      "facts": [
+        "8.4.263 更新跟踪流水线并将 Hailo 后端切换到 InferModel。",
+        "项目在 RTX PRO 6000 Blackwell 上报告 187 组配对、140,640 帧的端到端延迟总体均值为 8.900 与 8.693 毫秒/帧。",
+        "项目报告 187 组中有 168 组更快。",
+        "维护者称贡献者在 Raspberry Pi 5 AI HAT+ 2 上验证了更新分支，Hailo-8/8L 尚未实机核验。"
+      ],
+      "context": "延迟来自项目作者的指定硬件测试。维护者报告的实机验证仅涉及一个设备与一次推理，不能推广到所有 Hailo 设备。",
+      "status": "版本已发布，性能数据由项目报告",
+      "published_at": "2026-12-27",
+      "publication_precision": "date",
+      "source_event_time": "2026-12-27T14:51:30Z",
+      "discovered_at": "2026-12-28T00:50:35.520829+00:00",
+      "verified_at": "2026-12-28T00:08:04.228847+00:00",
+      "sources": [
+        {
+          "publisher": "Ultralytics 发布说明",
+          "url": "https://github.com/ultralytics/ultralytics/releases/tag/v8.4.263",
+          "published_at": "2026-12-27",
+          "accessed_at": "2026-12-28T00:08:04.228847+00:00",
+          "title": "Ultralytics 8.4.263 更新跟踪流水线，Hailo 后端改用 InferModel"
+        },
+        {
+          "publisher": "Ultralytics 跟踪优化合并请求",
+          "url": "https://github.com/ultralytics/ultralytics/pull/28010",
+          "published_at": "2026-12-26",
+          "accessed_at": "2026-12-28T00:13:48.107363+00:00",
+          "title": "Ultralytics 8.4.263 更新跟踪流水线，Hailo 后端改用 InferModel"
+        },
+        {
+          "publisher": "Ultralytics Hailo 合并请求",
+          "url": "https://github.com/ultralytics/ultralytics/pull/28017",
+          "published_at": "2026-12-27",
+          "accessed_at": "2026-12-28T00:13:48.107363+00:00",
+          "title": "Ultralytics 8.4.263 更新跟踪流水线，Hailo 后端改用 InferModel"
+        },
+        {
+          "publisher": "Ultralytics 维护者评论",
+          "url": "https://github.com/ultralytics/ultralytics/pull/28017#issuecomment-8120263314",
+          "published_at": "2026-12-27",
+          "accessed_at": "2026-12-28T00:13:48.107363+00:00",
+          "title": "Ultralytics 8.4.263 更新跟踪流水线，Hailo 后端改用 InferModel"
+        }
+      ],
+      "graphic": {
+        "layout": "specs",
+        "theme": "blue",
+        "eyebrow": "Ultralytics 8.4.263",
+        "title": "跟踪与硬件更新",
+        "caption": "延迟为项目在 RTX PRO 6000 Blackwell 的配对总体均值。Hailo 实机验证范围见维护者评论。",
+        "source_refs": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "items": [
+          {
+            "label": "端到端延迟",
+            "value": "8.900 → 8.693 ms/帧",
+            "detail": "187 组配对，项目自测"
+          },
+          {
+            "label": "更快的配对",
+            "value": "168 / 187 组",
+            "detail": "与 8.4.243 的配对比较"
+          },
+          {
+            "label": "Hailo 后端",
+            "value": "InferModel",
+            "detail": "单次实机验证范围见评论"
+          }
+        ]
+      },
+      "issue_date": "2026-12-28",
+      "visual": "grid",
+      "tags": [
+        "开源"
+      ],
+      "corrections": []
     }
   ],
   "issues": [
@@ -24416,7 +24797,121 @@
       "updated_at": "2026-12-27T06:09:59.544424+00:00",
       "kind": "每日精选",
       "metric_snapshot": "data/issues/2026-12-27.json"
+    },
+    {
+      "date": "2026-12-28",
+      "title": "OpenAI 公开 BSD 手稿，智能体与推理工具更新",
+      "dek": "OpenAI 发布一批数学手稿，证明仍待独立核验。AutoGPT、llama.cpp、claude-mem 与 Ultralytics 更新工具和推理流水线。",
+      "coverage": "2026-12-27 09:00 之后至 2026-12-28 08:00（Asia/Singapore）",
+      "lead_ids": [
+        "openai-bsd-formalizations-20261227"
+      ],
+      "presentation": {
+        "schema_version": 1,
+        "deep_dive": {
+          "event_id": "openai-bsd-formalizations-20261227",
+          "what_changed": "12 月 27 日合并的材料把此前秩结果未一般性确定的首项系数纳入作者声称的完整公式，并公开手稿和 Lean 文件。",
+          "who_can_use": "数学研究者现在可以阅读手稿、检查形式化陈述和证明文件，并与旧版本对照。",
+          "unverified": "完整证明和形式化陈述与数学问题的对应关系仍需独立核验。作者注明部分比较结果在 Lean 之外使用。"
+        },
+        "brief_event_ids": [
+          "autogpt-platform-01226-20261227",
+          "llama-cpp-b13735-20261227",
+          "claude-mem-17210-20261227",
+          "ultralytics-84263-20261227"
+        ],
+        "github_trending": {
+          "schema_version": 1,
+          "status": "available",
+          "source_url": "https://github.com/trending?since=daily",
+          "collected_at": "2026-12-28T00:00:26.865299+00:00",
+          "stats_scope": "GitHub page label: stars today",
+          "entries": [
+            {
+              "rank": 1,
+              "repository": "Thysrael/Horizon",
+              "url": "https://github.com/Thysrael/Horizon",
+              "description": "📡 Your own AI-powered news radar. Generates daily briefings in English & Chinese. | 用 AI 构建你专属的新闻雷达",
+              "language": "Python",
+              "stars_today": 1579,
+              "stats_label": "1,579 stars today",
+              "total_stars": 20996,
+              "forks": 2830
+            },
+            {
+              "rank": 2,
+              "repository": "0x0funky/agent-sprite-forge",
+              "url": "https://github.com/0x0funky/agent-sprite-forge",
+              "description": "Agent skills that turn a request into 2D game art: characters, moves, maps, and now whole games you can play in the browser.",
+              "language": "Python",
+              "stars_today": 770,
+              "stats_label": "770 stars today",
+              "total_stars": 8947,
+              "forks": 822
+            },
+            {
+              "rank": 3,
+              "repository": "Panniantong/Agent-Reach",
+              "url": "https://github.com/Panniantong/Agent-Reach",
+              "description": "Give your AI agent eyes to see the entire internet. Read & search Twitter, Reddit, YouTube, GitHub, Bilibili, XiaoHongShu — one CLI, zero API fees.",
+              "language": "Python",
+              "stars_today": 1913,
+              "stats_label": "1,913 stars today",
+              "total_stars": 126639,
+              "forks": 11475
+            },
+            {
+              "rank": 4,
+              "repository": "sergebulaev/linkedin-skills",
+              "url": "https://github.com/sergebulaev/linkedin-skills",
+              "description": "Claude skills for LinkedIn. 12 Claude Code and Codex skills that write human-sounding LinkedIn posts, craft comments that get noticed, analyze your feed, and build a publishing cadence, all from your terminal. Content engineering by Creative Content Crafts. MIT.",
+              "language": "Python",
+              "stars_today": 675,
+              "stats_label": "675 stars today",
+              "total_stars": 8031,
+              "forks": 1151
+            },
+            {
+              "rank": 5,
+              "repository": "google/or-tools",
+              "url": "https://github.com/google/or-tools",
+              "description": "Google's Operations Research tools:",
+              "language": "C++",
+              "stars_today": 649,
+              "stats_label": "649 stars today",
+              "total_stars": 15942,
+              "forks": 2747
+            }
+          ],
+          "featured": [
+            {
+              "repository": "Thysrael/Horizon",
+              "evidence_url": "https://github.com/Thysrael/Horizon",
+              "use_case": "按项目说明生成中英文新闻简报并展示新闻详情。",
+              "best_fit": "希望自行配置新闻来源并定期整理简报的团队可先检查来源与配置。"
+            },
+            {
+              "repository": "google/or-tools",
+              "evidence_url": "https://github.com/google/or-tools",
+              "use_case": "提供 CP-SAT、线性规划和车辆路径等组合优化工具。",
+              "best_fit": "需要求解排班、路径或资源分配问题的开发者可评估相应求解器。"
+            }
+          ]
+        }
+      },
+      "event_ids": [
+        "openai-bsd-formalizations-20261227",
+        "autogpt-platform-01226-20261227",
+        "llama-cpp-b13735-20261227",
+        "claude-mem-17210-20261227",
+        "ultralytics-84263-20261227"
+      ],
+      "number": "045",
+      "published_at": "2026-12-28T00:50:35.520829+00:00",
+      "updated_at": "2026-12-28T00:50:35.520829+00:00",
+      "kind": "每日精选",
+      "metric_snapshot": "data/issues/2026-12-28.json"
     }
   ],
-  "updated_at": "2026-12-27T06:09:59.544424+00:00"
+  "updated_at": "2026-12-28T00:50:35.520829+00:00"
 }

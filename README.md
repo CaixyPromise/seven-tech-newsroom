@@ -4,158 +4,154 @@
 
 [访问网站](https://caixypromise.github.io/seven-tech-newsroom/) · [RSS](https://caixypromise.github.io/seven-tech-newsroom/feed.xml) · [源码仓库](https://github.com/CaixyPromise/seven-tech-newsroom) · [作者主页](https://github.com/CaixyPromise) · [运行说明](OPERATIONS.md)
 
-最近一期：2026-12-27。共 44 期、327 条独立记录；按实际发布状态与来源标时。
+最近一期：2026-12-28。共 45 期、332 条独立记录；按实际发布状态与来源标时。
 
-**最新数据快照**：2026-12-27 08:59 UTC+8；OpenRouter 日榜另截至 2026-12-26 UTC。
+**最新数据快照**：2026-12-28 08:00 UTC+8；OpenRouter 页面标注 Usage data through 2026-12-27，最近 24 个完整小时为 2026-12-27 00:00 至 2026-12-28 00:00 UTC。
 
 | 观察项 | 最新观测 | 范围 |
 | --- | --- | --- |
-| 模型基本费估算 | $0.001 · DeepSeek V4.1 Flash 1017 | 7 个选定模型，10K 输入 + 2K 输出 Token |
-| 平台单日用量 | 约 16.7T Token · DeepSeek V4.1 Flash 1214 | OpenRouter 2026-12-26 UTC 公开日榜 |
-| 开源关注 | 191,525 Stars · ollama/ollama | 本站固定跟踪的 6 个项目 |
-| 文本模型下载 | 26,549,700 · openai-community/gpt2 | HF 文本生成类，近 30 日滚动量 |
+| 模型基本费估算 | $0.00135 · MiniMax M3.1 Flash | 7 个选定模型，10K 输入 + 2K 输出 Token |
+| 平台单日用量 | 约 19.3T Token · DeepSeek V4.1 Flash 1214 | OpenRouter 公开日榜，页面标注截至 2026-12-27 |
+| 开源关注 | 191,625 Stars · ollama/ollama | 本站固定跟踪的 6 个项目 |
+| 文本模型下载 | 26,167,715 · openai-community/gpt2 | HF 文本生成类，近 30 日滚动量 |
 
 来源：[OpenRouter 模型目录](https://openrouter.ai/api/v1/models)、[OpenRouter 日榜](https://openrouter.ai/rankings)、[GitHub Repository API](https://docs.github.com/en/rest/repos/repos#get-a-repository)、[Hugging Face Hub](https://huggingface.co/docs/hub/en/api)。OpenRouter 日榜数据按 CC BY 4.0 署名。
 
-## 最新一期 · 2026-12-27
+## 最新一期 · 2026-12-28
 
-**机器人智能体公开强化学习权重，评测工具扩展配对比较**
+**OpenAI 公开 BSD 手稿，智能体与推理工具更新**
 
-OpenMOSS 公布机器人智能体权重与模拟成绩，gBench 更新评测工具，开源项目和安全平台也有新发布。
+OpenAI 发布一批数学手稿，证明仍待独立核验。AutoGPT、llama.cpp、claude-mem 与 Ultralytics 更新工具和推理流水线。
 
-每日精选，第 044 期。收录范围：2026-12-26 09:00 至 2026-12-27 09:00（Asia/Singapore）。
-实际首次整理：2026-12-27 09:08 UTC+8。
+每日精选，第 045 期。收录范围：2026-12-27 09:00 之后至 2026-12-28 08:00（Asia/Singapore）。
+实际首次整理：2026-12-28 08:50 UTC+8。
 
 ## 本期讲透
 
-### OpenMOSS 释出 ETA-RL-27B，公开机器人任务强化学习权重
+### OpenAI 数学仓库公开八篇 BSD 相关手稿，完整证明仍待独立核验
 
-![VLABench 五赛道未见任务成功率。基座 Step 0：23.89%，59 / 247 次有效试验；RL 436：76.00%，190 / 250 次有效试验](https://caixypromise.github.io/seven-tech-newsroom/assets/visuals/openmoss-eta-rl-27b-20261226.svg)
+![从秩结果到完整公式主张。标注 12 月 19 日：秩结果，作者称尚未一般性确定首项系数；12 月 27 日：合并八篇手稿，请求 #11 附 Lean 形式化材料；后续核验：独立审查，核对证明与形式化陈述是否对应](https://caixypromise.github.io/seven-tech-newsroom/assets/visuals/openai-bsd-formalizations-20261227.svg)
 
-OpenMOSS 报告的 BF16 Clean MCP 结果，基座 59/247，检查点 190/250。有效试验数不同。
+来源为 OpenAI 仓库记录；完整公式的证明尚待独立核验。
 
-OpenMOSS 发布 27B 多模态机器人智能体的 BF16 检查点，并披露模拟任务成绩及真实机器人部署限制。
+OpenAI 合并一批涉及 BSD 公式的手稿和 Lean 形式化材料。作者声称覆盖数域上的阿贝尔簇，外部数学家仍需核验。
 
-OpenMOSS 12 月 26 日在 Hugging Face 发布 ETA-RL-27B 的完整 BF16 权重。模型从 Qwen3.8-27B 微调而来，使用可验证奖励的端到端强化学习，发布的是第 436 步检查点。它接收多视角 RGB 或 RGB-D 图像和机器人本体状态，通过 Clean MCP 接口与任务环境交互。
+OpenAI 的公开数学仓库在 12 月 27 日合并第 11 号合并请求，加入八篇在仓库中标注日期为 12 月 25 日的数学手稿及 Lean 形式化材料。作者称主要结果给出了数域上阿贝尔簇的 Birch–Swinnerton-Dyer 公式，包括 L 函数在 1 处的消失阶数与首项系数。
 
-团队在模型卡中披露了六个模拟基准、438 项任务的结果，2,190 次有效试验中有 1,736 次成功，约为 79.27%。在另列的 VLABench 官方五赛道未见任务测试中，基座模型为 59/247，检查点为 190/250。两组有效试验数不同，成绩由团队在 BF16 和统一接口下测得。
+仓库中标注 12 月 19 日的椭圆曲线秩结果，并未一般性确定首项系数。这次合并请求还列出 11 个 Comparator 陈述的索引，并提到对旧手稿中一处生成元计数的修订。
 
-有能力运行 BF16 多模态模型、并能接入 Clean MCP 的机器人研究团队现在可以下载八个分片进行模拟验证。模型卡指出，长程、密集接触和高精度操作仍有困难。公开结果尚不能保证实机或量化版本的表现，真实机器人部署仍需独立安全边界和人工监督。
+研究人员现在可以查看手稿、形式化陈述和证明文件。相关证明是否完整、形式化陈述与原数学问题是否完全对应，仍需独立检查。仓库也说明，部分比较结果在 Lean 之外使用。
 
-**相较之前，变化在哪里？** OpenMOSS 公开从 Qwen3.8-27B 微调的 BF16 第 436 步检查点及模拟评估结果。
+**相较之前，变化在哪里？** 12 月 27 日合并的材料把此前秩结果未一般性确定的首项系数纳入作者声称的完整公式，并公开手稿和 Lean 文件。
 
-**现在谁能用？** 具备 BF16 推理资源并能通过 Clean MCP 连接模拟环境的机器人研究团队可下载权重验证。
+**现在谁能用？** 数学研究者现在可以阅读手稿、检查形式化陈述和证明文件，并与旧版本对照。
 
-**还有什么没验证？** 公开数字来自团队模拟评估，基座和检查点的有效试验数不同。实机和量化版本的表现仍需单独验证。
+**还有什么没验证？** 完整证明和形式化陈述与数学问题的对应关系仍需独立核验。作者注明部分比较结果在 Lean 之外使用。
 
-分类：模型；状态：权重已公开，成绩为团队模拟评估；原文日期：2026-12-26。
+分类：研究；状态：手稿已公开，证明待独立核验；原文日期：2026-12-27。
 
-来源：[OpenMOSS Team](https://huggingface.co/OpenMOSS-Team/ETA-RL-27B)
-来源：[OpenMOSS Team](https://github.com/OpenMOSS/OpenETA)
+来源：[OpenAI math 合并请求](https://github.com/openai/math/pull/11)
+来源：[OpenAI math 历史记录](https://github.com/openai/math/blob/5fb5af031f96140e0879663415a68e2969072960/history.md)
+来源：[The Decoder](https://the-decoder.com/openai-says-its-ai-has-now-solved-the-stronger-version-of-a-millennium-prize-problem/)
 
 ## 精选快讯
 
-### 1. Google DeepMind gBench 0.8.0 加入配对比较与评测恢复
+### 1. AutoGPT 平台更新连接器，Otto 可搜索较大的 MCP 工具列表
 
-![评测记录与比较工具。配对比较：McNemar，二元得分使用精确检验；区间估计：95% Wilson，写入运行摘要和 CSV；断点恢复：逐样本记录，从保存的 traces 恢复](https://caixypromise.github.io/seven-tech-newsroom/assets/visuals/gbench-080-20261226.svg)
+![连接与工具功能更新。连接块：Outlook 与 Xero，配置对应服务后使用连接块；工具搜索：MCP 工具列表，Otto 搜索已连接服务的全部工具；流程修复：审核通知与续跑，修复等待审核通知与续跑问题](https://caixypromise.github.io/seven-tech-newsroom/assets/visuals/autogpt-platform-01226-20261227.svg)
 
-以 0.8.0 发布说明为准。部分新增套件仅列名。
+来源为项目发布说明；连接器需配置账户，电脑功能为受限预览。
 
-gBench 新版提供配对运行比较、断点恢复和只读 MCP 接口，同时扩展评测目录。
+AutoGPT Platform v0.12.26 更新 Outlook、Xero 等连接块，并改进 Otto 对大型 MCP 工具列表的检索。
 
-Google DeepMind 12 月 26 日发布 gBench 0.8.0。新版的运行比较支持对二元得分使用精确 McNemar 检验，汇总结果增加 95% Wilson 区间。被中断的评测可以从已保存的逐样本记录恢复。
+AutoGPT 在 12 月 27 日发布 Platform v0.12.26 测试版。发布说明列出 15 个 Outlook 邮件和日历连接块，还增加了 Xero 发票与账单查询等操作，相关功能需要先配置各自的连接。
 
-版本还加入 BBEH、FACTS Grounding v2 等评测入口，并把 TruthfulQA 切换为作者提供的 790 道双选题。发布说明将 Perception Test 和 TruthfulQA MC 标为仅列名的套件，接入前需查看各自说明。只读 MCP 服务可向客户端提供已完成的运行与比较结果。
+项目称 Otto 现在可搜索已连接 MCP 服务的全部工具，先前只搜索前 100 个。新版也修复了工作流等待审核时未通知、部分已答复流程未继续的问题。
 
-分类：研究；状态：版本已发布，部分套件仅列名；原文日期：2026-12-26。
+自托管部署者需要为部分新连接器配置客户端信息。Windows 本地电脑预览仍只在已开启的账户中出现，发布说明没有把它列为所有用户均可用的功能。
 
-来源：[Google DeepMind](https://github.com/google-deepmind/gbench/releases/tag/v0.8.0)
+分类：产品；状态：测试版已发布；原文日期：2026-12-27。
 
-### 2. zerolang 0.18.2 扩充跨架构例程与 ELF 工具
+来源：[AutoGPT 发布说明](https://github.com/Significant-Gravitas/AutoGPT/releases/tag/autogpt-platform-beta-v0.12.26)
 
-![例程目录与验证入口。wasm32：GEMM 等，新增 RMSNorm、softmax 和 Q4_K 点积；原生架构：x86-64 / AArch64，目录分别扩充原生例程；验证工具：verify-elf，验证独立 ELF 与 .hex 镜像](https://caixypromise.github.io/seven-tech-newsroom/assets/visuals/zerolang-0182-20261226.svg)
+### 2. llama.cpp b13735 预发行版为 top-k 采样减少转换开销
 
-条目来自 0.18.2 发布说明，例程支持范围按架构区分。
+![top-k 采样耗时。原实现：2.48 ms/token，提交者测试的采样耗时；新路径：0.22 ms/token，top-k 首先启用时](https://caixypromise.github.io/seven-tech-newsroom/assets/visuals/llama-cpp-b13735-20261227.svg)
 
-zerolang 更新 x86-64、AArch64 和 wasm32 例程目录，并加入反汇编、跟踪和 ELF 验证工具。
+提交者测试，AMD 5800X CPU，Gemma 3 270M Q8_0，top-k 40。单位毫秒/token，七次交错运行中位数。
 
-Vercel Labs 的 zerolang 12 月 26 日发布 0.18.2，扩展 x86-64、AArch64 和 wasm32 的例程目录。发布说明列出的 wasm32 新增内容包括 GEMM、RMSNorm、softmax、flash attention 和 Q4_K 点积。
+llama.cpp b13735 预发行版包含 top-k 首先启用时直接处理 logits 的改动，开发者公布了 CPU 采样耗时对比。
 
-开发者还可以使用新增的反汇编、ELF 跟踪和差异测试命令，或通过 verify-elf 验证独立 ELF 与十六进制镜像。各架构支持的例程不同，目录中的验证状态也应按具体例程查看。
+llama.cpp 于 12 月 27 日 17:59 UTC（新加坡时间 28 日 01:59）发布 b13735 预发行版。该版本在 top-k 是首个启用的采样器时，尝试直接从 logits 选择候选，跳过部分数据结构转换和排序。
 
-分类：开源；状态：版本已发布；原文日期：2026-12-26。
+改动的合并请求以 AMD 5800X 纯 CPU 测试 Gemma 3 270M Q8_0。top-k 为 40 时，七次交错运行的采样耗时中位数从每 token 2.48 毫秒降到 0.22 毫秒。
 
-来源：[Vercel Labs](https://github.com/vercel-labs/zerolang/releases/tag/v0.18.2)
+这些数字来自提交者的特定采样测试，不能直接当作端到端推理加速幅度。其他硬件、模型及采样顺序仍需分别测量。
 
-### 3. LobeHub 2.3.12 切换 Hono 服务并开放 MCP 入口
+分类：开源；状态：预发行版已发布，性能数据由提交者报告；原文日期：2026-12-27。
 
-![服务与智能体管理变化。应用服务：Hono，移除 Next.js 服务；客户端接入：/mcp，支持 API Key 或 OAuth；技能版本：最近 100 版，每次写入发布一个版本](https://caixypromise.github.io/seven-tech-newsroom/assets/visuals/lobehub-2312-20261226.svg)
+来源：[llama.cpp 发布说明](https://github.com/ggml-org/llama.cpp/releases/tag/b13735)
+来源：[llama.cpp 合并请求](https://github.com/ggml-org/llama.cpp/pull/32458)
 
-数据来自 2.3.12 官方发布说明。
+### 3. claude-mem 17.21.0 为长会话增加可选的工具结果压缩
 
-LobeHub 2.3.12 由 Hono 提供应用服务，增加 MCP 入口和记忆、技能管理控制。
+![工具记录保留方式。前置条件：已保存观察，先生成对应的观察记录；工具内容：保留时间线，仅折叠已完成的工具内容；对话发言：保留发言，用户与模型的发言继续保留](https://caixypromise.github.io/seven-tech-newsroom/assets/visuals/claude-mem-17210-20261227.svg)
 
-LobeHub 12 月 26 日发布 2.3.12，应用改由 Hono 服务提供，移除了 Next.js。部署的 MCP 客户端可以连接 /mcp，使用 API Key 或通过 OAuth 登录用户账户。
+来源为项目发布说明；模式默认关闭，节省幅度取决于会话。
 
-新版允许显式添加、更新和删除上下文、偏好与活动记忆。技能库每次写入都会发布版本，保留最新 100 个版本。需要远程查看设备的用户还可按发布说明连接另一台 Mac、iOS 模拟器或 Android 手机。
+claude-mem 17.21.0 增加默认关闭的 Endless Mode，并提供面向 Codex 等智能体的 Wire Gateway。
 
-分类：产品；状态：版本已发布；原文日期：2026-12-26。
+claude-mem 在 12 月 27 日发布 17.21.0。项目称新加入的 Endless Mode 会在工具调用及结果形成观察记录后，用一行时间线记录替代已完成的工具内容，保留用户和模型的发言。该模式默认关闭。
 
-来源：[LobeHub](https://github.com/lobehub/lobehub/releases/tag/v2.3.12)
+在 Claude Code 中，项目要求交互会话使用 2.1.347 或更高版本。Codex 等客户端可通过新 Wire Gateway 连接本地中继；项目说明中继会转发请求，并使用客户端自己的密钥。
 
-### 4. GitHub 扩展密钥扫描，加入 Anthropic 与 Baseten 类型
+发布者表示节省幅度随会话而变，部分短 Codex 会话反而更贵。连接不会随安装或更新自动启用，订阅登录的智能体也需要明确允许后才可连接。
 
-![检测与保护的适用范围。检测：Anthropic / Baseten，新增凭据类型进入扫描范围；推送保护：Anthropic OAuth，启用后默认阻止三类凭据；伙伴通知：Baseten，公开仓库发现密钥时通知合作方](https://caixypromise.github.io/seven-tech-newsroom/assets/visuals/github-secret-scanning-anthropic-baseten-20261226.svg)
+分类：开源；状态：版本已发布，功能需主动启用；原文日期：2026-12-27。
 
-来源为 GitHub 更新日志，推送拦截要求先启用 push protection。
+来源：[claude-mem 发布说明](https://github.com/thedotmack/claude-mem/releases/tag/v17.21.0)
+来源：[claude-mem Endless Mode 文档](https://docs.claude-mem.ai/endless-mode)
 
-GitHub 增加 Anthropic OAuth 凭据和 Baseten API Key 等检测，启用推送保护的仓库可默认拦截指定 Anthropic 凭据。
+### 4. Ultralytics 8.4.263 更新跟踪流水线，Hailo 后端改用 InferModel
 
-GitHub 12 月 26 日宣布扩展 Secret scanning 检测范围，新增 Anthropic OAuth 令牌和客户端密钥、Baseten API Key，以及 LogicMonitor 和 Stone Pagamentos 的凭据类型。公开仓库发现 Baseten API Key 时，GitHub 会通过合作伙伴计划通知 Baseten。
+![跟踪与硬件更新。端到端延迟：8.900 → 8.693 ms/帧，187 组配对，项目自测；更快的配对：168 / 187 组，与 8.4.243 的配对比较；Hailo 后端：InferModel，单次实机验证范围见评论](https://caixypromise.github.io/seven-tech-newsroom/assets/visuals/ultralytics-84263-20261227.svg)
 
-对于已经启用 push protection 的仓库，Anthropic OAuth 访问令牌、刷新令牌和客户端密钥进入默认阻止范围。更新对公开仓库免费提供，组织拥有的私有和内部仓库需使用 GitHub Secret Protection。
+延迟为项目在 RTX PRO 6000 Blackwell 的配对总体均值。Hailo 实机验证范围见维护者评论。
 
-分类：治理；状态：检测更新已推出；原文日期：2026-12-26。
+Ultralytics 8.4.263 更新跟踪流水线并切换 Hailo 推理接口。项目报告的延迟变化和硬件验证均有特定测试范围。
 
-来源：[GitHub](https://github.blog/changelog/2026-12-26-secret-scanning-adds-anthropic-and-baseten-detectors/)
+Ultralytics 在 12 月 27 日发布 8.4.263，调整 UltralyticsTracker 与推理流水线，并将 Hailo 后端切换到 HailoRT 的 InferModel API。
 
-### 5. PR Arena 更新公开 PR 样本，合并率仍受选择偏差影响
+项目在 RTX PRO 6000 Blackwell 上比较 8.4.263 与 8.4.243。187 组视频片段与模型配对、共 140,640 帧的端到端延迟总体配对均值从每帧 8.900 毫秒降至 8.693 毫秒，其中 168 组更快。数字来自项目作者的测试。
 
-![公开 PR 快照的统计口径。Codex：91.26%，9,260,710 / 10,147,807 已合并；Copilot：95.75%，1,593,201 / 1,663,946 已合并；统计范围：非草稿 PR，不含草稿，按 GitHub 搜索条件统计](https://caixypromise.github.io/seven-tech-newsroom/assets/visuals/prarena-public-pr-snapshot-20261226.svg)
+维护者称，贡献者在 Raspberry Pi 5 AI HAT+ 2 上对更新分支完成了一次推理验证。Hailo-8/8L 和部分 NMS 模型仍未做实机验证，其他设备上的表现需要另行测量。
 
-项目公开搜索快照，合并比例受任务与人工选择影响。
+分类：开源；状态：版本已发布，性能数据由项目报告；原文日期：2026-12-27。
 
-PR Arena 12 月 26 日刷新公开 GitHub PR 统计，展示编程智能体关联的待审与已合并数量。
-
-PR Arena 12 月 26 日更新公开 PR 统计快照。项目记录的 Codex 关联非草稿 PR 为 10,147,807 条，其中 9,260,710 条已合并，合并比例为 91.26%。同一快照中，Copilot 为 1,593,201 条已合并，占 1,663,946 条非草稿 PR 的 95.75%。
-
-这些数字来自项目按 GitHub 搜索条件统计的公开 PR。不同智能体创建草稿和正式 PR 的习惯不同，项目因此只对非草稿 PR 计算合并比例。仓库筛选、人工审查和任务难度都可能影响结果，不能把合并比例直接当作受控评测的任务成功率。
-
-分类：研究；状态：公开统计快照已更新；原文日期：2026-12-26。
-
-来源：[PR Arena](https://github.com/aavetis/PRarena/commit/7a244f74bafc3521a2bccf92ed8cd637390ea891)
-来源：[PR Arena](https://github.com/aavetis/PRarena/commit/59b2e919956a11227eae86fb069cd617f21be556)
-
-更正：2026-12-27T06:09:59.544424+00:00 · 第5条快讯原将 Copilot 已合并 PR 数误写为 1,663,201，现更正为 1,593,201。分母与合并比例不变。
+来源：[Ultralytics 发布说明](https://github.com/ultralytics/ultralytics/releases/tag/v8.4.263)
+来源：[Ultralytics 跟踪优化合并请求](https://github.com/ultralytics/ultralytics/pull/28010)
+来源：[Ultralytics Hailo 合并请求](https://github.com/ultralytics/ultralytics/pull/28017)
+来源：[Ultralytics 维护者评论](https://github.com/ultralytics/ultralytics/pull/28017#issuecomment-8120263314)
 
 ## GitHub 今日关注
 
-采集时间：2026-12-27 09:00 UTC+8。数值沿用 GitHub 页面原样显示的 “stars today” 标签，不宣称为北京时间滚动 24 小时数据。
+采集时间：2026-12-28 08:00 UTC+8。数值沿用 GitHub 页面原样显示的 “stars today” 标签，不宣称为北京时间滚动 24 小时数据。
 
-1. [Thysrael/Horizon](https://github.com/Thysrael/Horizon) · 1,276 stars today · 19,618 total Stars · 2,706 forks
-2. [0x0funky/agent-sprite-forge](https://github.com/0x0funky/agent-sprite-forge) · 512 stars today · 8,047 total Stars · 771 forks
-3. [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) · 1,299 stars today · 173,010 total Stars · 17,954 forks
-4. [google/or-tools](https://github.com/google/or-tools) · 207 stars today · 15,320 total Stars · 2,677 forks
-5. [kalil0321/reverse-api-engineer](https://github.com/kalil0321/reverse-api-engineer) · 1,380 stars today · 12,914 total Stars · 1,188 forks
+1. [Thysrael/Horizon](https://github.com/Thysrael/Horizon) · 1,579 stars today · 20,996 total Stars · 2,830 forks
+2. [0x0funky/agent-sprite-forge](https://github.com/0x0funky/agent-sprite-forge) · 770 stars today · 8,947 total Stars · 822 forks
+3. [Panniantong/Agent-Reach](https://github.com/Panniantong/Agent-Reach) · 1,913 stars today · 126,639 total Stars · 11,475 forks
+4. [sergebulaev/linkedin-skills](https://github.com/sergebulaev/linkedin-skills) · 675 stars today · 8,031 total Stars · 1,151 forks
+5. [google/or-tools](https://github.com/google/or-tools) · 649 stars today · 15,942 total Stars · 2,747 forks
 
 榜单来源：[https://github.com/trending?since=daily](https://github.com/trending?since=daily)。
 
-**Thysrael/Horizon**：聚合并筛选 RSS、Hacker News 和 GitHub 等来源，生成中英文每日简报。 适合：适合需要自托管新闻聚合与双语简报的团队。 项目原始资料：[项目文档](https://github.com/Thysrael/Horizon)。
+**Thysrael/Horizon**：按项目说明生成中英文新闻简报并展示新闻详情。 适合：希望自行配置新闻来源并定期整理简报的团队可先检查来源与配置。 项目原始资料：[项目文档](https://github.com/Thysrael/Horizon)。
 
-**nextlevelbuilder/ui-ux-pro-max-skill**：为编程助手提供跨平台界面设计和设计系统建议。 适合：适合在多端界面设计与实现时复用设计指导。 项目原始资料：[项目文档](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill)。
+**google/or-tools**：提供 CP-SAT、线性规划和车辆路径等组合优化工具。 适合：需要求解排班、路径或资源分配问题的开发者可评估相应求解器。 项目原始资料：[项目文档](https://github.com/google/or-tools)。
 
 **历史归档**
 
+- [2026-12-28 · OpenAI 公开 BSD 手稿，智能体与推理工具更新](archive/2026-12-28.md)
 - [2026-12-27 · 机器人智能体公开强化学习权重，评测工具扩展配对比较](archive/2026-12-27.md)
 - [2026-12-26 · Dify 测试智能体接入工作流草稿](archive/2026-12-26.md)
 - [2026-12-25 · 研究智能体评测走向长任务](archive/2026-12-25.md)
