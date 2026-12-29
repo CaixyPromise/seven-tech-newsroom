@@ -4,153 +4,176 @@
 
 [访问网站](https://caixypromise.github.io/seven-tech-newsroom/) · [RSS](https://caixypromise.github.io/seven-tech-newsroom/feed.xml) · [源码仓库](https://github.com/CaixyPromise/seven-tech-newsroom) · [作者主页](https://github.com/CaixyPromise) · [运行说明](OPERATIONS.md)
 
-最近一期：2026-12-28。共 45 期、332 条独立记录；按实际发布状态与来源标时。
+最近一期：2026-12-29。共 46 期、339 条独立记录；按实际发布状态与来源标时。
 
-**最新数据快照**：2026-12-28 08:00 UTC+8；OpenRouter 页面标注 Usage data through 2026-12-27，最近 24 个完整小时为 2026-12-27 00:00 至 2026-12-28 00:00 UTC。
+**最新数据快照**：2026-12-29 08:00 UTC+8；OpenRouter 页面标注 Usage data through 2026-12-28，最近 24 个完整小时为 2026-12-28 00:00 至 2026-12-29 00:00 UTC。
 
 | 观察项 | 最新观测 | 范围 |
 | --- | --- | --- |
-| 模型基本费估算 | $0.00135 · MiniMax M3.1 Flash | 7 个选定模型，10K 输入 + 2K 输出 Token |
-| 平台单日用量 | 约 19.3T Token · DeepSeek V4.1 Flash 1214 | OpenRouter 公开日榜，页面标注截至 2026-12-27 |
-| 开源关注 | 191,625 Stars · ollama/ollama | 本站固定跟踪的 6 个项目 |
-| 文本模型下载 | 26,167,715 · openai-community/gpt2 | HF 文本生成类，近 30 日滚动量 |
+| 模型基本费估算 | $0.001 · DeepSeek V4.1 Flash 1017 | 7 个选定模型，10K 输入 + 2K 输出 Token |
+| 平台单日用量 | 约 19.4T Token · DeepSeek V4.1 Flash 1214 | OpenRouter 日榜，页面标注 2026-12-28，窗口见上 |
+| 开源关注 | 191,752 Stars · ollama/ollama | 本站固定跟踪的 6 个项目 |
+| 文本模型下载 | 25,868,547 · openai-community/gpt2 | HF 文本生成类，近 30 日滚动量 |
 
 来源：[OpenRouter 模型目录](https://openrouter.ai/api/v1/models)、[OpenRouter 日榜](https://openrouter.ai/rankings)、[GitHub Repository API](https://docs.github.com/en/rest/repos/repos#get-a-repository)、[Hugging Face Hub](https://huggingface.co/docs/hub/en/api)。OpenRouter 日榜数据按 CC BY 4.0 署名。
 
-## 最新一期 · 2026-12-28
+## 最新一期 · 2026-12-29
 
-**OpenAI 公开 BSD 手稿，智能体与推理工具更新**
+**WEX 公开智能体网关实践，AI 法草案进入初审**
 
-OpenAI 发布一批数学手稿，证明仍待独立核验。AutoGPT、llama.cpp、claude-mem 与 Ultralytics 更新工具和推理流水线。
+WEX 披露共享 MCP 网关的生产数据与权限设计。中国 AI 法草案进入初审，Codex Cloud、文档识别模型与开源工具更新。
 
-每日精选，第 045 期。收录范围：2026-12-27 09:00 之后至 2026-12-28 08:00（Asia/Singapore）。
-实际首次整理：2026-12-28 08:50 UTC+8。
+每日精选，第 046 期。收录范围：2026-12-28 08:00 之后至 2026-12-29 08:00（Asia/Singapore）。
+实际首次整理：2026-12-29 08:52 UTC+8。
 
 ## 本期讲透
 
-### OpenAI 数学仓库公开八篇 BSD 相关手稿，完整证明仍待独立核验
+### WEX 公开 AgentCore 网关案例，90 天处理约 1420 万次 MCP 请求
 
-![从秩结果到完整公式主张。标注 12 月 19 日：秩结果，作者称尚未一般性确定首项系数；12 月 27 日：合并八篇手稿，请求 #11 附 Lean 形式化材料；后续核验：独立审查，核对证明与形式化陈述是否对应](https://caixypromise.github.io/seven-tech-newsroom/assets/visuals/openai-bsd-formalizations-20261227.svg)
+![共享网关的运行规模。MCP 请求：约 1420 万次，90 天生产网关请求；工具调用：约 99.4 万次，包含在 MCP 请求中；生产网关：超过 20 个，覆盖多个企业系统](https://caixypromise.github.io/seven-tech-newsroom/assets/visuals/wex-agentcore-mcp-gateway-case-20261228.svg)
 
-来源为 OpenAI 仓库记录；完整公式的证明尚待独立核验。
+WEX 与 AWS 自报。请求及工具调用统计截至 12 月 1 日的 90 天，网关数为案例披露的规模。
 
-OpenAI 合并一批涉及 BSD 公式的手稿和 Lean 形式化材料。作者声称覆盖数域上的阿贝尔簇，外部数学家仍需核验。
+WEX 与 AWS 公开共享 MCP 网关的生产数据和身份设计。案例称网关已运行数月，Cedar 策略仍在分域启用强制执行。
 
-OpenAI 的公开数学仓库在 12 月 27 日合并第 11 号合并请求，加入八篇在仓库中标注日期为 12 月 25 日的数学手稿及 Lean 形式化材料。作者称主要结果给出了数域上阿贝尔簇的 Birch–Swinnerton-Dyer 公式，包括 L 函数在 1 处的消失阶数与首项系数。
+WEX 与 AWS 在美国太平洋时间 12 月 28 日发表案例，介绍公司如何用 Amazon Bedrock AgentCore 搭建共享 MCP 网关。此前各团队分别连接 Jira、GitHub 等系统，认证方式不一。案例称生产网关自 2026 年 5 月运行，这次公开了架构和使用数据。
 
-仓库中标注 12 月 19 日的椭圆曲线秩结果，并未一般性确定首项系数。这次合并请求还列出 11 个 Comparator 陈述的索引，并提到对旧手稿中一处生成元计数的修订。
+按双方披露，截至 12 月 1 日的 90 天里，生产网关处理约 1420 万次 MCP 请求，其中约 99.4 万次是工具调用。超过 20 个生产网关覆盖多个系统，接入者包括近 6500 名员工和团队构建的智能体。请求数和工具调用数是不同口径。
 
-研究人员现在可以查看手稿、形式化陈述和证明文件。相关证明是否完整、形式化陈述与原数学问题是否完全对应，仍需独立检查。仓库也说明，部分比较结果在 Lean 之外使用。
+案例称，网关先验证 Okta 身份，再为下游系统获取相应凭证。WEX 当时仍以仅记录模式运行 Cedar 策略，并逐个服务域启用强制执行。上述运行数字来自参与方，案例未提供独立审计结果。
 
-**相较之前，变化在哪里？** 12 月 27 日合并的材料把此前秩结果未一般性确定的首项系数纳入作者声称的完整公式，并公开手稿和 Lean 文件。
+**相较之前，变化在哪里？** WEX 和 AWS 公开了此前分散集成转向共享 MCP 网关的设计，以及已运行数月的生产使用数据。
 
-**现在谁能用？** 数学研究者现在可以阅读手稿、检查形式化陈述和证明文件，并与旧版本对照。
+**现在谁能用？** 需要为员工和智能体统一接入企业工具的团队，可以参考案例中的身份、下游凭证和分域网关设计。
 
-**还有什么没验证？** 完整证明和形式化陈述与数学问题的对应关系仍需独立核验。作者注明部分比较结果在 Lean 之外使用。
+**还有什么没验证？** 数字来自 WEX 与 AWS，该案例未提供独立审计结果。Cedar 策略当时以仅记录模式运行，强制执行仍在分域推进。
 
-分类：研究；状态：手稿已公开，证明待独立核验；原文日期：2026-12-27。
+分类：产业；状态：案例已公开，运行数据由参与方披露；原文日期：2026-12-28。
 
-来源：[OpenAI math 合并请求](https://github.com/openai/math/pull/11)
-来源：[OpenAI math 历史记录](https://github.com/openai/math/blob/5fb5af031f96140e0879663415a68e2969072960/history.md)
-来源：[The Decoder](https://the-decoder.com/openai-says-its-ai-has-now-solved-the-stronger-version-of-a-millennium-prize-problem/)
+来源：[AWS 与 WEX 案例](https://aws.amazon.com/blogs/machine-learning/how-wex-built-a-shared-identity-aware-mcp-gateway-for-people-and-agents-with-amazon-bedrock-agentcore/)
 
 ## 精选快讯
 
-### 1. AutoGPT 平台更新连接器，Otto 可搜索较大的 MCP 工具列表
+### 1. 中国人工智能法草案提请初次审议，共六章 81 条
 
-![连接与工具功能更新。连接块：Outlook 与 Xero，配置对应服务后使用连接块；工具搜索：MCP 工具列表，Otto 搜索已连接服务的全部工具；流程修复：审核通知与续跑，修复等待审核通知与续跑问题](https://caixypromise.github.io/seven-tech-newsroom/assets/visuals/autogpt-platform-01226-20261227.svg)
+![初次审议的草案范围。草案规模：六章 81 条，涉及发展、治理与国际合作；治理安排：分级分类，提出全生命周期安全风险防治；立法进度：初次审议，12 月 28 日提请常委会会议](https://caixypromise.github.io/seven-tech-newsroom/assets/visuals/china-ai-law-first-reading-20261228.svg)
 
-来源为项目发布说明；连接器需配置账户，电脑功能为受限预览。
+来源为新华社对草案的介绍。初次审议不代表已经通过或生效。
 
-AutoGPT Platform v0.12.26 更新 Outlook、Xero 等连接块，并改进 Otto 对大型 MCP 工具列表的检索。
+新华社报道，人工智能法草案于 12 月 28 日提请全国人大常委会会议初次审议，涉及发展、治理和国际合作。
 
-AutoGPT 在 12 月 27 日发布 Platform v0.12.26 测试版。发布说明列出 15 个 Outlook 邮件和日历连接块，还增加了 Xero 发票与账单查询等操作，相关功能需要先配置各自的连接。
+《中华人民共和国人工智能法（草案）》于 12 月 28 日提请十四届全国人大常委会第二十六次会议初次审议。新华社报道称，草案共六章 81 条，涉及人工智能发展、治理和国际合作。
 
-项目称 Otto 现在可搜索已连接 MCP 服务的全部工具，先前只搜索前 100 个。新版也修复了工作流等待审核时未通知、部分已答复流程未继续的问题。
+草案提出建立国家层面的协调机制、覆盖全生命周期的安全风险防治体系，并设置分级分类治理安排。报道还提到关键人工智能的治理和相关法律责任。本次处于初次审议阶段，报道没有宣布草案通过或给出生效日期。
 
-自托管部署者需要为部分新连接器配置客户端信息。Windows 本地电脑预览仍只在已开启的账户中出现，发布说明没有把它列为所有用户均可用的功能。
+分类：治理；状态：草案已提请初次审议；原文日期：2026-12-28。
 
-分类：产品；状态：测试版已发布；原文日期：2026-12-27。
+来源：[新华社](https://www.news.cn/20261228/f895464153e04f6c82c9b9446caace8a/c.html)
 
-来源：[AutoGPT 发布说明](https://github.com/Significant-Gravitas/AutoGPT/releases/tag/autogpt-platform-beta-v0.12.26)
+### 2. Codex Cloud 支持在浏览器预览 iPhone 和 iPad 应用
 
-### 2. llama.cpp b13735 预发行版为 top-k 采样减少转换开销
+![从云端任务到应用预览。选择环境：Codex Cloud，使用有访问权限的云环境；提出请求：展示应用预览，在聊天旁试用支持的控件；继续修改：反馈给 Codex，手机用环境拥有者账号打开链接](https://caixypromise.github.io/seven-tech-newsroom/assets/visuals/codex-cloud-ios-preview-20261228.svg)
 
-![top-k 采样耗时。原实现：2.48 ms/token，提交者测试的采样耗时；新路径：0.22 ms/token，top-k 首先启用时](https://caixypromise.github.io/seven-tech-newsroom/assets/visuals/llama-cpp-b13735-20261227.svg)
+来源为 OpenAI 社区与帮助文档。预览在浏览器打开，原生安装仍需 Xcode。
 
-提交者测试，AMD 5800X CPU，Gemma 3 270M Q8_0，top-k 40。单位毫秒/token，七次交错运行中位数。
+OpenAI 介绍 Codex Cloud 的 iOS 应用预览。拥有相应云端访问权限的 Plus、Pro 和 Business 用户可在浏览器中试用。
 
-llama.cpp b13735 预发行版包含 top-k 首先启用时直接处理 logits 的改动，开发者公布了 CPU 采样耗时对比。
+OpenAI 在 12 月 28 日 20:16 UTC（新加坡时间 29 日 04:16）的开发者社区帖子中介绍了 Codex Cloud 的 iPhone 和 iPad 应用预览。用户在云端任务中描述应用并要求展示预览，就能在聊天旁试用控件，再让 Codex 继续修改。
 
-llama.cpp 于 12 月 27 日 17:59 UTC（新加坡时间 28 日 01:59）发布 b13735 预发行版。该版本在 top-k 是首个启用的采样器时，尝试直接从 logits 选择候选，跳过部分数据结构转换和排序。
+OpenAI 的帮助文档称，手机可用拥有该云环境的账号打开聊天中的私密链接。预览不会安装原生应用，构建、签名和安装仍需要配有 Xcode 的 Mac。
 
-改动的合并请求以 AMD 5800X 纯 CPU 测试 Gemma 3 270M Q8_0。top-k 为 40 时，七次交错运行的采样耗时中位数从每 token 2.48 毫秒降到 0.22 毫秒。
+分类：产品；状态：浏览器预览已介绍；原文日期：2026-12-28。
 
-这些数字来自提交者的特定采样测试，不能直接当作端到端推理加速幅度。其他硬件、模型及采样顺序仍需分别测量。
+来源：[OpenAI 开发者社区](https://community.openai.com/t/build-and-preview-iphone-apps-from-your-iphone/1450446)
+来源：[OpenAI 帮助文档](https://help.openai.com/en/articles/20001545-using-codex-cloud)
 
-分类：开源；状态：预发行版已发布，性能数据由提交者报告；原文日期：2026-12-27。
+### 3. AutoGPT 平台 0.12.27加入团队专家的定时研究流程
 
-来源：[llama.cpp 发布说明](https://github.com/ggml-org/llama.cpp/releases/tag/b13735)
-来源：[llama.cpp 合并请求](https://github.com/ggml-org/llama.cpp/pull/32458)
+![团队定时任务的范围。任务设置：选择团队连接，团队专家管理者选择可用连接；执行范围：读取与研究，可写任务结果，不发送或修改外部内容；结果访问：通过 API，项目称独立页面尚未推出](https://caixypromise.github.io/seven-tech-newsroom/assets/visuals/autogpt-platform-01227-20261228.svg)
 
-### 3. claude-mem 17.21.0 为长会话增加可选的工具结果压缩
+来源为项目发布说明。相关功能要求启用组织。
 
-![工具记录保留方式。前置条件：已保存观察，先生成对应的观察记录；工具内容：保留时间线，仅折叠已完成的工具内容；对话发言：保留发言，用户与模型的发言继续保留](https://caixypromise.github.io/seven-tech-newsroom/assets/visuals/claude-mem-17210-20261227.svg)
+AutoGPT 发布 Platform v0.12.27，介绍组织内专家的定时流程、连接权限与额度控制。
 
-来源为项目发布说明；模式默认关闭，节省幅度取决于会话。
+AutoGPT 在 12 月 28 日发布 Platform v0.12.27。对启用组织功能的账户，负责管理团队专家的人可为其设置定时任务，并选择任务能使用的团队连接。
 
-claude-mem 17.21.0 增加默认关闭的 Endless Mode，并提供面向 Codex 等智能体的 Wire Gateway。
+发布说明称，定时任务可以读取资料、研究并写下结果，不能发送、发布或修改外部内容。任务读取团队账户后会关闭网页访问。团队成员目前可通过 API 查看例行任务结果，独立页面尚未推出。发布说明还称，团队专家的额度限制也会限制其付费工具。
 
-claude-mem 在 12 月 27 日发布 17.21.0。项目称新加入的 Endless Mode 会在工具调用及结果形成观察记录后，用一行时间线记录替代已完成的工具内容，保留用户和模型的发言。该模式默认关闭。
+分类：开源；状态：版本已发布；原文日期：2026-12-28。
 
-在 Claude Code 中，项目要求交互会话使用 2.1.347 或更高版本。Codex 等客户端可通过新 Wire Gateway 连接本地中继；项目说明中继会转发请求，并使用客户端自己的密钥。
+来源：[AutoGPT 发布说明](https://github.com/Significant-Gravitas/AutoGPT/releases/tag/autogpt-platform-beta-v0.12.27)
 
-发布者表示节省幅度随会话而变，部分短 Codex 会话反而更贵。连接不会随安装或更新自动启用，订阅登录的智能体也需要明确允许后才可连接。
+### 4. 阿里 Open Code Review 1.15.4 调整代码评审分组
 
-分类：开源；状态：版本已发布，功能需主动启用；原文日期：2026-12-27。
+![评审分组如何确定。模型建议：允许集合重叠，模型提出可能相关的文件；本地规划：结合文件关系，优先考虑源码与测试等关联；分组归属：每个目标一组，没有模型建议时规划器也可运行](https://caixypromise.github.io/seven-tech-newsroom/assets/visuals/alibaba-open-code-review-1154-20261228.svg)
 
-来源：[claude-mem 发布说明](https://github.com/thedotmack/claude-mem/releases/tag/v17.21.0)
-来源：[claude-mem Endless Mode 文档](https://docs.claude-mem.ai/endless-mode)
+来源为发布说明与合并请求。文件关联使用词法线索，可能受模型建议影响。
 
-### 4. Ultralytics 8.4.263 更新跟踪流水线，Hailo 后端改用 InferModel
+Open Code Review 1.15.4 将评审分组交给本地规划器结合文件关系处理，并修复部分评论提交问题。
 
-![跟踪与硬件更新。端到端延迟：8.900 → 8.693 ms/帧，187 组配对，项目自测；更快的配对：168 / 187 组，与 8.4.243 的配对比较；Hailo 后端：InferModel，单次实机验证范围见评论](https://caixypromise.github.io/seven-tech-newsroom/assets/visuals/ultralytics-84263-20261227.svg)
+阿里开源的 Open Code Review 在 12 月 28 日发布 v1.15.4。新版本允许模型提出可能重叠的分组，再由本地规划器结合源码与测试、声明与调用等关系，为每个目标文件确定归属。
 
-延迟为项目在 RTX PRO 6000 Blackwell 的配对总体均值。Hailo 实机验证范围见维护者评论。
+对应合并请求称，规划器也能在没有模型建议时工作，并可为评审提示加入有限的相关文件只读内容。发布说明还列出对未包装代码评论提交的修复。声明与调用关系使用词法线索，无法代替完整的符号解析。
 
-Ultralytics 8.4.263 更新跟踪流水线并切换 Hailo 推理接口。项目报告的延迟变化和硬件验证均有特定测试范围。
+分类：开源；状态：版本已发布；原文日期：2026-12-28。
 
-Ultralytics 在 12 月 27 日发布 8.4.263，调整 UltralyticsTracker 与推理流水线，并将 Hailo 后端切换到 HailoRT 的 InferModel API。
+来源：[Open Code Review 发布说明](https://github.com/alibaba/open-code-review/releases/tag/v1.15.4)
+来源：[分组合并请求](https://github.com/alibaba/open-code-review/pull/2468)
 
-项目在 RTX PRO 6000 Blackwell 上比较 8.4.263 与 8.4.243。187 组视频片段与模型配对、共 140,640 帧的端到端延迟总体配对均值从每帧 8.900 毫秒降至 8.693 毫秒，其中 168 组更快。数字来自项目作者的测试。
+### 5. Ultralytics 8.4.265 修复 NumPy 2.6 下的 TensorFlow 导出
 
-维护者称，贡献者在 Raspberry Pi 5 AI HAT+ 2 上对更新分支完成了一次推理验证。Hailo-8/8L 和部分 NMS 模型仍未做实机验证，其他设备上的表现需要另行测量。
+![TensorFlow 导出兼容修复。触发条件：NumPy 2.6，内置 issubdtype 无法附加属性；兼容处理：Python 包装，需要时包装调用以便 TensorFlow 导入；项目测试：两种导出格式，SavedModel 与 GraphDef 对照 PyTorch](https://caixypromise.github.io/seven-tech-newsroom/assets/visuals/ultralytics-84265-20261228.svg)
 
-分类：开源；状态：版本已发布，性能数据由项目报告；原文日期：2026-12-27。
+来源为项目发布说明与修复请求。检测对照使用 YOLO26n 和 bus.jpg。
 
-来源：[Ultralytics 发布说明](https://github.com/ultralytics/ultralytics/releases/tag/v8.4.263)
-来源：[Ultralytics 跟踪优化合并请求](https://github.com/ultralytics/ultralytics/pull/28010)
-来源：[Ultralytics Hailo 合并请求](https://github.com/ultralytics/ultralytics/pull/28017)
-来源：[Ultralytics 维护者评论](https://github.com/ultralytics/ultralytics/pull/28017#issuecomment-8120263314)
+Ultralytics 8.4.265 针对 NumPy 2.6 与 TensorFlow 2.22.1 的导入兼容问题提供包装处理。
+
+Ultralytics 在 12 月 28 日 19:50 UTC（新加坡时间 29 日 03:50）发布 8.4.265，修复 NumPy 2.6 与 TensorFlow 2.22.1 搭配时的导入问题。项目称，NumPy 将 issubdtype 变为内置函数后，TensorFlow 导入时无法为它设置属性，影响 SavedModel 和 GraphDef 导出与推理。
+
+新版在需要时用 Python 函数包装该调用，旧版 NumPy 不受这一改动影响。项目在 YOLO26n 和 bus.jpg 的测试中报告，两种导出格式与 PyTorch 得到相同检测结果。其他模型和环境仍需分别验证。
+
+分类：开源；状态：版本已发布，测试由项目报告；原文日期：2026-12-28。
+
+来源：[Ultralytics 发布说明](https://github.com/ultralytics/ultralytics/releases/tag/v8.4.265)
+来源：[Ultralytics 修复请求](https://github.com/ultralytics/ultralytics/pull/28065)
+
+### 6. Ant Digital 开放 DT-OCR-1.0 权重与文档解析代码
+
+![从页面区域到文档内容。页面布局：PP-DocLayoutV4，定位区域并确定阅读顺序；内容识别：DT-OCR 0.8B，读取文本、表格与公式；文档输出：Markdown / JSON，表格用 HTML，公式用 LaTeX](https://caixypromise.github.io/seven-tech-newsroom/assets/visuals/ant-dt-ocr-10-weights-20261228.svg)
+
+来源为模型卡与代码仓库。整页解析使用布局模型和识别模型两个环节。
+
+DT-OCR-1.0 的 0.8B 识别模型权重与配套代码公开，可识别文本、表格和公式，整页解析还需布局模型。
+
+Ant Digital Technologies 在 12 月 28 日上传 DT-OCR-1.0 权重，并公开配套代码。模型卡称，这个 0.8B 识别模型在 Qwen3.5 基础上微调，用于读取印刷文本、表格和数学公式。
+
+处理整页 PDF 或图片时，项目先用 PP-DocLayoutV4 定位并排列区域，再由 DT-OCR 识别内容，输出 Markdown 或结构化 JSON。模型卡标注 Apache 2.0 许可证；项目报告的评测成绩仍需结合具体文档和部署环境验证。
+
+分类：模型；状态：权重与代码已公开；原文日期：2026-12-28。
+
+来源：[Hugging Face 权重提交](https://huggingface.co/inclusionAI/DT-OCR-1.0/commit/cee6d9c16fba1ee81d8701832f0c7605fcf469ef)
+来源：[DT-OCR 初始代码提交](https://github.com/ant-research/DT-OCR/commit/5db57dcbd0fc528e10313095201b1d38239555b6)
+来源：[DT-OCR 模型卡](https://huggingface.co/inclusionAI/DT-OCR-1.0/blob/ce2355bc1e68d85fe3af6368055f263f4b7ba647/README.md)
 
 ## GitHub 今日关注
 
-采集时间：2026-12-28 08:00 UTC+8。数值沿用 GitHub 页面原样显示的 “stars today” 标签，不宣称为北京时间滚动 24 小时数据。
+采集时间：2026-12-29 08:01 UTC+8。数值沿用 GitHub 页面原样显示的 “stars today” 标签，不宣称为北京时间滚动 24 小时数据。
 
-1. [Thysrael/Horizon](https://github.com/Thysrael/Horizon) · 1,579 stars today · 20,996 total Stars · 2,830 forks
-2. [0x0funky/agent-sprite-forge](https://github.com/0x0funky/agent-sprite-forge) · 770 stars today · 8,947 total Stars · 822 forks
-3. [Panniantong/Agent-Reach](https://github.com/Panniantong/Agent-Reach) · 1,913 stars today · 126,639 total Stars · 11,475 forks
-4. [sergebulaev/linkedin-skills](https://github.com/sergebulaev/linkedin-skills) · 675 stars today · 8,031 total Stars · 1,151 forks
-5. [google/or-tools](https://github.com/google/or-tools) · 649 stars today · 15,942 total Stars · 2,747 forks
+1. [0x0funky/agent-sprite-forge](https://github.com/0x0funky/agent-sprite-forge) · 1,492 stars today · 10,688 total Stars · 922 forks
+2. [Thysrael/Horizon](https://github.com/Thysrael/Horizon) · 1,853 stars today · 22,625 total Stars · 2,960 forks
+3. [thisnick/agent-wechat](https://github.com/thisnick/agent-wechat) · 841 stars today · 3,477 total Stars · 1,569 forks
+4. [BitterSecurity/Decepticon](https://github.com/BitterSecurity/Decepticon) · 1,546 stars today · 28,185 total Stars · 4,951 forks
+5. [NVIDIA/warp](https://github.com/NVIDIA/warp) · 680 stars today · 8,674 total Stars · 866 forks
 
 榜单来源：[https://github.com/trending?since=daily](https://github.com/trending?since=daily)。
 
-**Thysrael/Horizon**：按项目说明生成中英文新闻简报并展示新闻详情。 适合：希望自行配置新闻来源并定期整理简报的团队可先检查来源与配置。 项目原始资料：[项目文档](https://github.com/Thysrael/Horizon)。
+**0x0funky/agent-sprite-forge**：项目提供面向编码智能体的技能，用于生成二维游戏角色、动作和地图。 适合：适合需要快速制作并在浏览器中试玩二维游戏素材的原型工作。 项目原始资料：[项目文档](https://github.com/0x0funky/agent-sprite-forge/blob/main/README.md)。
 
-**google/or-tools**：提供 CP-SAT、线性规划和车辆路径等组合优化工具。 适合：需要求解排班、路径或资源分配问题的开发者可评估相应求解器。 项目原始资料：[项目文档](https://github.com/google/or-tools)。
+**NVIDIA/warp**：Warp 将 Python 函数即时编译为可在 CPU 或 GPU 运行的内核，用于仿真和机器学习。 适合：适合希望在 Python 工作流中编写可微分物理仿真内核的开发者。 项目原始资料：[项目文档](https://github.com/NVIDIA/warp/blob/main/README.md)。
 
 **历史归档**
 
+- [2026-12-29 · WEX 公开智能体网关实践，AI 法草案进入初审](archive/2026-12-29.md)
 - [2026-12-28 · OpenAI 公开 BSD 手稿，智能体与推理工具更新](archive/2026-12-28.md)
 - [2026-12-27 · 机器人智能体公开强化学习权重，评测工具扩展配对比较](archive/2026-12-27.md)
 - [2026-12-26 · Dify 测试智能体接入工作流草稿](archive/2026-12-26.md)
