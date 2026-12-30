@@ -1,77 +1,77 @@
 {
   "source_url": "https://openrouter.ai/rankings?view=day",
   "source_title": "OpenRouter — Top models today, as text",
-  "collection_method": "OpenRouter public daily ranking, transcribed from Top models today, as text and checked against the public page. The page defines Today as the last 24 complete hours.",
-  "observed_at": "2026-12-29T00:50:37.084553+00:00",
-  "period_start": "2026-12-28T00:00:00Z",
-  "period_end": "2026-12-29T00:00:00Z",
-  "source_as_of": "2026-12-28",
+  "collection_method": "OpenRouter public daily ranking, transcribed from Top models today, as text. The page defines Today as the last 24 complete hours.",
+  "observed_at": "2026-12-30T00:15:45.418670+00:00",
+  "period_start": "2026-12-29T00:00:00Z",
+  "period_end": "2026-12-30T00:00:00Z",
+  "source_as_of": "2026-12-29",
   "unit": "trillion_tokens",
   "precision": "Source display is rounded; B and M values converted to T.",
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
-  "attribution": "Source: OpenRouter, https://openrouter.ai/rankings?view=day, usage data through 2026-12-28. Values are transcribed from the rounded display; B and M values converted to T. Licensed under CC BY 4.0: https://creativecommons.org/licenses/by/4.0/.",
-  "scope": "Tokens processed through OpenRouter over the latest 24 complete hours, 2026-12-28T00:00:00Z–2026-12-29T00:00:00Z UTC. The page label Usage data through is 2026-12-28 and does not define the interval boundary. Not users or global market share.",
+  "attribution": "Source: OpenRouter, https://openrouter.ai/rankings?view=day, usage data through 2026-12-29. Values are transcribed from the rounded display; B and M values converted to T. Licensed under CC BY 4.0: https://creativecommons.org/licenses/by/4.0/.",
+  "scope": "Tokens processed through OpenRouter over the latest 24 complete hours, 2026-12-29T00:00:00Z–2026-12-30T00:00:00Z UTC. The page label Usage data through is 2026-12-29 and does not define the interval boundary. Not users or global market share.",
   "rows": [
     {
       "rank": 1,
       "name": "DeepSeek V4.1 Flash 1214",
-      "tokens_trillion": 19.4,
-      "change_label": "+0%"
+      "tokens_trillion": 16.5,
+      "change_label": "-16%"
     },
     {
       "rank": 2,
-      "name": "Hy4.1 flash",
-      "tokens_trillion": 4.31,
+      "name": "DeepSeek V4.1 Flash 1017",
+      "tokens_trillion": 4.08,
       "change_label": "+1%"
     },
     {
       "rank": 3,
-      "name": "DeepSeek V4.1 Flash 1017",
-      "tokens_trillion": 4.04,
-      "change_label": "+16%"
+      "name": "Hy4.1 flash",
+      "tokens_trillion": 3.37,
+      "change_label": "-22%"
     },
     {
       "rank": 4,
       "name": "DeepSeek V4.1 Flash",
-      "tokens_trillion": 1.3,
-      "change_label": "+19%"
+      "tokens_trillion": 1.35,
+      "change_label": "+4%"
     },
     {
       "rank": 5,
-      "name": "GLM 5.3 Flash",
-      "tokens_trillion": 1.07,
-      "change_label": "+37%"
+      "name": "MiniMax M4",
+      "tokens_trillion": 1.18,
+      "change_label": "+100%"
     },
     {
       "rank": 6,
-      "name": "Kimi K3.1 Pro",
-      "tokens_trillion": 1.01,
-      "change_label": "+38%"
+      "name": "GPT-6 Luna",
+      "tokens_trillion": 1.1,
+      "change_label": "+10%"
     },
     {
       "rank": 7,
-      "name": "GPT-6 Luna",
-      "tokens_trillion": 1.01,
-      "change_label": "-12%"
+      "name": "GLM 5.3 Flash",
+      "tokens_trillion": 1.05,
+      "change_label": "-1%"
     },
     {
       "rank": 8,
-      "name": "Muse Ember 1.1",
-      "tokens_trillion": 0.74,
-      "change_label": "-16%"
+      "name": "Kimi K3.1 Pro",
+      "tokens_trillion": 0.883,
+      "change_label": "-10%"
     },
     {
       "rank": 9,
-      "name": "Kimi K3.2 Flash",
-      "tokens_trillion": 0.717,
-      "change_label": "+41%"
+      "name": "Claude Opus 5.5",
+      "tokens_trillion": 0.676,
+      "change_label": "+7%"
     },
     {
       "rank": 10,
-      "name": "Claude Opus 5.5",
-      "tokens_trillion": 0.637,
-      "change_label": "+29%"
+      "name": "Muse Ember 1.1",
+      "tokens_trillion": 0.586,
+      "change_label": "-21%"
     }
   ]
 }

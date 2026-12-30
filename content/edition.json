@@ -23880,6 +23880,520 @@
         "模型"
       ],
       "corrections": []
+    },
+    {
+      "id": "llada-live-weights-20261229",
+      "category": "模型",
+      "title": "蚂蚁开放 LLaDA3.0-Live 权重，语音对话可边听边说",
+      "summary": "LLaDA3.0-Live 的公开模型仓库加入 Thinker 和 Talker 权重，面向中英文全双工语音交互。团队的部署说明区分单卡体验与双卡并发。",
+      "body": [
+        "蚂蚁 Inclusion AI 团队 12 月 29 日在 Hugging Face 的 LLaDA3.0-Live 仓库提交了 Thinker 和 Talker 模型权重。项目此前已公开代码和技术报告；这次权重提交让开发者可以下载模型，在自己的环境里评估语音交互。",
+        "模型面向中文和英文。团队介绍，系统在 Talker 说话时继续接收音频，Thinker 将回复文本交给输出 24 kHz 音频的 Talker；运行时还可把任务交给外部智能体。Thinker 的混合专家主干约有 79 亿参数，每个 token 激活约 13 亿。",
+        "项目的单卡示例要求 Linux、Python 3.12 和支持 BF16 的 CUDA 显卡；并发对话示例使用两张 GPU。团队报告的交互成绩来自其列出的测试，托管接口的延迟未计网络往返。本文未实机验证这些成绩，固定版本模型卡也未明确标注权重许可。"
+      ],
+      "facts": [
+        "12 月 29 日的提交含 Thinker 与 Talker 的 safetensors 权重。",
+        "Thinker 主干约 7.9B 参数，每 token 激活约 1.3B；Talker 输出 24 kHz 音频。",
+        "单卡示例与双卡并发示例的环境要求来自项目文档。"
+      ],
+      "context": "代码许可与模型权重许可分别核对；团队测试不能代替实际部署验证。",
+      "status": "权重已公开，性能为项目报告",
+      "published_at": "2026-12-29",
+      "publication_precision": "date",
+      "source_event_time": "2026-12-29T08:30:25Z",
+      "verified_at": "2026-12-30T00:06:26.024Z",
+      "sources": [
+        {
+          "publisher": "Inclusion AI 模型提交",
+          "url": "https://huggingface.co/inclusionAI/LLaDA3.0-Live/commit/5462661b8fc09e890a8bea1895861a461c3b7778",
+          "published_at": "2026-12-29",
+          "accessed_at": "2026-12-30T00:06:26.024Z",
+          "title": "蚂蚁开放 LLaDA3.0-Live 权重，语音对话可边听边说"
+        },
+        {
+          "publisher": "LLaDA 固定版本模型卡",
+          "url": "https://huggingface.co/inclusionAI/LLaDA3.0-Live/blob/5462661b8fc09e890a8bea1895861a461c3b7778/README.md",
+          "published_at": "2026-12-29",
+          "accessed_at": "2026-12-30T00:06:26.024Z",
+          "title": "蚂蚁开放 LLaDA3.0-Live 权重，语音对话可边听边说"
+        },
+        {
+          "publisher": "LLaDA 项目源码",
+          "url": "https://github.com/inclusionAI/LLaDA3.0-Live/commit/978590d5b116777609ca4b1b1730cf05d6a43c74",
+          "published_at": "2026-12-29",
+          "accessed_at": "2026-12-30T00:06:26.024Z",
+          "title": "蚂蚁开放 LLaDA3.0-Live 权重，语音对话可边听边说"
+        }
+      ],
+      "graphic": {
+        "layout": "flow",
+        "theme": "teal",
+        "eyebrow": "LLaDA3.0-Live",
+        "title": "语音输入、思考与输出",
+        "caption": "参数与采样率来自项目模型卡；B 表示十亿参数。",
+        "source_refs": [
+          0,
+          1
+        ],
+        "items": [
+          {
+            "label": "输入",
+            "value": "16 kHz 音频",
+            "detail": "编码器处理 400 毫秒单声道音频片段"
+          },
+          {
+            "label": "思考",
+            "value": "7.9B / 1.3B",
+            "detail": "主干总参数 / 每 token 激活参数"
+          },
+          {
+            "label": "输出",
+            "value": "24 kHz 音频",
+            "detail": "Talker 将回复文本转为流式音频"
+          }
+        ]
+      },
+      "issue_date": "2026-12-30",
+      "discovered_at": "2026-12-30T00:18:38.188618+00:00",
+      "visual": "grid",
+      "tags": [
+        "模型"
+      ],
+      "corrections": []
+    },
+    {
+      "id": "google-gemini-test-disclosure-20261229",
+      "category": "治理",
+      "title": "Google 披露 Gemini 测试环境遭入侵，称未见客户数据遭未授权访问",
+      "summary": "Google 表示，攻击者在 12 月 24 日和 25 日从独立测试环境取得两款 Gemini 模型版本的代码副本，安全团队已阻断访问。",
+      "body": [
+        "Google 12 月 29 日披露，攻击者在 12 月 24 日和 25 日入侵了一个托管 Gemini 模型的独立云测试环境。公司称，对方利用涉及员工凭证的漏洞，取得了 Gemini 4 Hydrogen 和 Gemini 4 Carbon 某些版本的代码副本。",
+        "Google 表示已阻断对方访问，尚未发现模型遭篡改、内部人员参与，或客户、用户及训练数据被未经授权访问的迹象。公司也称未见其他模型被访问的迹象，正在与执法部门调查。公告没有披露代码被复制的具体范围，也未确认攻击者身份。"
+      ],
+      "facts": [
+        "披露日为 12 月 29 日，入侵发生于 12 月 24 日和 25 日。",
+        "Google 称两款 Gemini 4 模型的代码副本被取得，访问已阻断。",
+        "未见其他模型被访问或客户数据遭未授权访问的迹象，是 Google 的当时判断。"
+      ],
+      "context": "公告未提供独立调查结论，也未说明代码副本的具体范围。",
+      "status": "公司已披露，调查进行中",
+      "published_at": "2026-12-29",
+      "publication_precision": "date",
+      "source_event_time": "2026-12-29T14:00:00Z",
+      "verified_at": "2026-12-30T00:06:26.024Z",
+      "sources": [
+        {
+          "publisher": "Google 安全公告",
+          "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+          "published_at": "2026-12-29",
+          "accessed_at": "2026-12-30T00:06:26.024Z",
+          "title": "Google 披露 Gemini 测试环境遭入侵，称未见客户数据遭未授权访问"
+        }
+      ],
+      "graphic": {
+        "layout": "timeline",
+        "theme": "amber",
+        "eyebrow": "Google · Gemini",
+        "title": "入侵与披露的时间",
+        "caption": "事件范围及调查状态来自 Google 公告。",
+        "source_refs": [
+          0
+        ],
+        "items": [
+          {
+            "label": "12 月 24–25 日",
+            "value": "测试环境遭入侵",
+            "detail": "Google 称两款 Gemini 模型版本的代码被复制"
+          },
+          {
+            "label": "12 月 29 日",
+            "value": "Google 公开说明",
+            "detail": "公司称已阻断访问，调查仍在进行"
+          }
+        ]
+      },
+      "issue_date": "2026-12-30",
+      "discovered_at": "2026-12-30T00:18:38.188618+00:00",
+      "visual": "grid",
+      "tags": [
+        "治理"
+      ],
+      "corrections": []
+    },
+    {
+      "id": "capstone-tephra-first-customer-20261229",
+      "category": "产业",
+      "title": "Capstone 推出 Tephra AI，首位客户已安装定价工具",
+      "summary": "Capstone 宣布推出面向建材业务的软件子公司 Tephra AI，并称 Valley Mason Supply 已安装其工具。更广的业务模块仍在计划中。",
+      "body": [
+        "建材企业 Capstone 12 月 29 日宣布推出软件子公司 Tephra AI。公司称，原有客户 Valley Mason Supply 已于当月签约并安装工具，其中包括定价功能。客户在新闻稿中表示，使用软件的第一天完成了一次定价更新，用了数小时；此前同类工作需要数天或数周。",
+        "Capstone 称，其自身日常业务已使用 Tephra Core；Tephra Vision 则面向石材住宅效果预览和报价。采购、发票匹配、配送及会计模块和 2027 年更广部署仍属计划。新闻稿没有提供独立效果评估。"
+      ],
+      "facts": [
+        "公司宣布推出 Tephra AI，Valley Mason Supply 签约并安装定价工具。",
+        "客户称使用软件第一天完成一次定价更新耗时数小时，属于客户自述。",
+        "采购、发票匹配、配送和会计模块仍在计划中。"
+      ],
+      "context": "客户使用情况和节省时间来自公司新闻稿及客户引述，不能推广为已验证的整体收益。",
+      "status": "首位客户已安装，后续模块为计划",
+      "published_at": "2026-12-29",
+      "publication_precision": "date",
+      "source_event_time": "2026-12-29T14:00:00Z",
+      "verified_at": "2026-12-30T00:06:26.024Z",
+      "sources": [
+        {
+          "publisher": "Capstone 公司公告",
+          "url": "https://capstoneholdingcorp.com/capstone-nasdaq-caps-launches-tephra-ai-software-subsidiary-signs-first-customer-and-targets-20-of-run-rate-ebitda-by-year-end-2027/",
+          "published_at": "2026-12-29",
+          "accessed_at": "2026-12-30T00:06:26.024Z",
+          "title": "Capstone 推出 Tephra AI，首位客户已安装定价工具"
+        },
+        {
+          "publisher": "Business Wire 新闻稿分发",
+          "url": "https://investor.wedbush.com/wedbush/article/bizwire-2026-12-29-capstone-nasdaq-caps-launches-tephra-ai-software-subsidiary-signs-first-customer-and-targets-20-of-run-rate-ebitda-by-year-end-2027",
+          "published_at": "2026-12-29",
+          "accessed_at": "2026-12-30T00:06:26.024Z",
+          "title": "Capstone 推出 Tephra AI，首位客户已安装定价工具"
+        }
+      ],
+      "graphic": {
+        "layout": "specs",
+        "theme": "blue",
+        "eyebrow": "Capstone · Tephra AI",
+        "title": "已使用与计划中的模块",
+        "caption": "使用情况来自 Capstone 新闻稿；后续模块仍为计划。",
+        "source_refs": [
+          0,
+          1
+        ],
+        "items": [
+          {
+            "label": "客户安装",
+            "value": "定价工具",
+            "detail": "Valley Mason Supply 已安装，效果来自客户自述"
+          },
+          {
+            "label": "公司使用",
+            "value": "Tephra Core",
+            "detail": "Capstone 称已用于自身日常业务"
+          },
+          {
+            "label": "后续计划",
+            "value": "采购等模块",
+            "detail": "发票匹配、配送与会计仍在计划中"
+          }
+        ]
+      },
+      "issue_date": "2026-12-30",
+      "discovered_at": "2026-12-30T00:18:38.188618+00:00",
+      "visual": "grid",
+      "tags": [
+        "产业"
+      ],
+      "corrections": []
+    },
+    {
+      "id": "magi2-serving-support-20261229",
+      "category": "开源",
+      "title": "vLLM-Omni 与 SGLang 接入 MAGI-2 音视频生成",
+      "summary": "两个推理框架合并 MAGI-2 支持，提供文本及参考媒体生成音视频的接入路径。模型权重的商业使用受单独许可约束。",
+      "body": [
+        "vLLM-Omni 和 SGLang 的维护者在 12 月 29 日分别合并 MAGI-2 支持。Sand.ai 此前已公开模型权重；新接入让框架用户可以从文本或参考图像、视频和音频生成带声视频。",
+        "vLLM 团队列出的扩散主干约有 4820 亿参数，视频 token 路径每次前向约涉及 267 亿参数。SGLang 维护者报告了多卡和分层卸载支持，并在自己的硬件环境中测试。权重采用 MAGI Model Community License，商业用途需要事先取得书面授权。"
+      ],
+      "facts": [
+        "两个框架的 MAGI-2 支持分别在 12 月 29 日合并。",
+        "vLLM 团队列出扩散主干约 482.26B 参数，视频 token 路径约 26.72B 参数。",
+        "权重许可要求商业用途先取得书面授权。"
+      ],
+      "context": "框架支持与模型许可是不同事项；本文没有在相同硬件上复测性能。",
+      "status": "框架支持已合并，权重许可有限制",
+      "published_at": "2026-12-29",
+      "publication_precision": "date",
+      "source_event_time": "2026-12-29T02:28:38Z",
+      "verified_at": "2026-12-30T00:06:26.024Z",
+      "sources": [
+        {
+          "publisher": "vLLM-Omni 合并记录",
+          "url": "https://github.com/vllm-project/vllm-omni/pull/13235",
+          "published_at": "2026-12-29",
+          "accessed_at": "2026-12-30T00:06:26.024Z",
+          "title": "vLLM-Omni 与 SGLang 接入 MAGI-2 音视频生成"
+        },
+        {
+          "publisher": "SGLang 合并记录",
+          "url": "https://github.com/sgl-project/sglang/pull/62561",
+          "published_at": "2026-12-29",
+          "accessed_at": "2026-12-30T00:06:26.024Z",
+          "title": "vLLM-Omni 与 SGLang 接入 MAGI-2 音视频生成"
+        },
+        {
+          "publisher": "vLLM 技术说明",
+          "url": "https://vllm.ai/blog/2026-12-29-magi2-day0",
+          "published_at": "2026-12-29",
+          "accessed_at": "2026-12-30T00:06:26.024Z",
+          "title": "vLLM-Omni 与 SGLang 接入 MAGI-2 音视频生成"
+        },
+        {
+          "publisher": "MAGI-2 权重许可",
+          "url": "https://huggingface.co/sand-ai/MAGI-2/blob/43a3c128df8df62625dde2742306ce401c3cef34/LICENSE",
+          "published_at": "2026-12-29",
+          "accessed_at": "2026-12-30T00:06:26.024Z",
+          "title": "vLLM-Omni 与 SGLang 接入 MAGI-2 音视频生成"
+        }
+      ],
+      "graphic": {
+        "layout": "specs",
+        "theme": "violet",
+        "eyebrow": "MAGI-2 · 推理接入",
+        "title": "模型规模与使用边界",
+        "caption": "参数来自 vLLM 技术说明；许可条件以模型权重许可为准。",
+        "source_refs": [
+          2,
+          3
+        ],
+        "items": [
+          {
+            "label": "模型主干",
+            "value": "482.26B",
+            "detail": "vLLM 团队列出的扩散主干参数量"
+          },
+          {
+            "label": "视频路径",
+            "value": "26.72B",
+            "detail": "每次前向的视频 token 路径参数量"
+          },
+          {
+            "label": "商用许可",
+            "value": "须书面授权",
+            "detail": "权重社区许可对商业用途有额外限制"
+          }
+        ]
+      },
+      "issue_date": "2026-12-30",
+      "discovered_at": "2026-12-30T00:18:38.188618+00:00",
+      "visual": "grid",
+      "tags": [
+        "开源"
+      ],
+      "corrections": []
+    },
+    {
+      "id": "langchain-core-198-20261229",
+      "category": "开源",
+      "title": "LangChain core 1.9.8 修复消息字典转换时的字段归属",
+      "summary": "LangChain core 1.9.8 修复 convert_to_messages 对已声明字段的处理，避免把用量等字段误放入 additional_kwargs。",
+      "body": [
+        "LangChain 12 月 29 日发布 core 1.9.8。版本修复了 convert_to_messages 转换消息字典时的字段归属：消息类声明的顶层字段现在会传给构造器，其他字段仍合并到 additional_kwargs。",
+        "维护者举例说，先前 AIMessage 序列化后再转换，usage_metadata 可能留在 additional_kwargs 中，消息对象上的用量字段反而为空。现在无效字段值会触发 ValidationError；已嵌套在 additional_kwargs 中的旧字段不会自动提升到顶层。"
+      ],
+      "facts": [
+        "core 1.9.8 包含消息字典字段处理修复。",
+        "目标类声明的顶层字段进入构造器，未知字段合并至 additional_kwargs。",
+        "无效字段值触发校验错误，嵌套旧字段不自动提升。"
+      ],
+      "context": "此变更涉及消息转换语义；已保存的嵌套字段仍按原方式加载。",
+      "status": "版本已发布",
+      "published_at": "2026-12-29",
+      "publication_precision": "date",
+      "source_event_time": "2026-12-29T02:04:11Z",
+      "verified_at": "2026-12-30T00:06:26.024Z",
+      "sources": [
+        {
+          "publisher": "LangChain core 发布记录",
+          "url": "https://github.com/langchain-ai/langchain/releases/tag/langchain-core%3D%3D1.9.8",
+          "published_at": "2026-12-29",
+          "accessed_at": "2026-12-30T00:06:26.024Z",
+          "title": "LangChain core 1.9.8 修复消息字典转换时的字段归属"
+        },
+        {
+          "publisher": "LangChain 修复记录",
+          "url": "https://github.com/langchain-ai/langchain/pull/42696",
+          "published_at": "2026-12-29",
+          "accessed_at": "2026-12-30T00:06:26.024Z",
+          "title": "LangChain core 1.9.8 修复消息字典转换时的字段归属"
+        }
+      ],
+      "graphic": {
+        "layout": "specs",
+        "theme": "violet",
+        "eyebrow": "LangChain core 1.9.8",
+        "title": "消息字段如何转换",
+        "caption": "顶层字段按目标消息类处理；嵌套的旧字段不会自动提升。",
+        "source_refs": [
+          0,
+          1
+        ],
+        "items": [
+          {
+            "label": "输入",
+            "value": "消息字典",
+            "detail": "convert_to_messages 解析顶层字段"
+          },
+          {
+            "label": "已声明",
+            "value": "消息构造器",
+            "detail": "例如 usage_metadata 交给目标消息类"
+          },
+          {
+            "label": "其他字段",
+            "value": "additional_kwargs",
+            "detail": "未知字段合并；已有嵌套字段不提升"
+          }
+        ]
+      },
+      "issue_date": "2026-12-30",
+      "discovered_at": "2026-12-30T00:18:38.188618+00:00",
+      "visual": "grid",
+      "tags": [
+        "开源"
+      ],
+      "corrections": []
+    },
+    {
+      "id": "rts-bench-memory-repeatability-20261229",
+      "category": "研究",
+      "title": "RTS-Bench 比较模型保存笔记后的复测与迁移",
+      "summary": "研究者用 RTS-Bench 区分任务首次成功后的重复作答和变体迁移；两款 Qwen 模型在特定笔记对照中出现复测收益。",
+      "body": [
+        "RTS-Bench 论文列入 arXiv 12 月 29 日的新论文列表。研究者在模型首次解题成功后保存状态，每次清空历史，再随机比较保留任务笔记、使用等长乱序笔记等条件。论文于 12 月 28 日提交。",
+        "作者报告，在五次复测中，两款 Qwen 模型使用对应任务笔记时比使用等长乱序笔记更容易重复成功；Phi-4-mini 的合并结果尚不确定。对其他记忆策略和变体的比较没有给出同样稳定的优势，结果限于论文测试的模型与任务。"
+      ],
+      "facts": [
+        "论文在 12 月 29 日 arXiv 新论文列表出现，v1 于 12 月 28 日提交。",
+        "实验清空历史，在同一已成功状态比较不同笔记条件。",
+        "两款 Qwen 的五次复测对等长乱序笔记有优势；Phi-4-mini 合并估计不确定。"
+      ],
+      "context": "论文报告的是指定模型和任务上的实验；复测成功不等于变体迁移成功。",
+      "status": "论文已公开，结果为作者实验",
+      "published_at": "2026-12-29",
+      "publication_precision": "date",
+      "source_event_time": null,
+      "verified_at": "2026-12-30T00:12:50.541Z",
+      "sources": [
+        {
+          "publisher": "RTS-Bench 论文",
+          "url": "https://arxiv.org/abs/2612.45009v1",
+          "published_at": "2026-12-29",
+          "accessed_at": "2026-12-30T00:12:50.541Z",
+          "title": "RTS-Bench 比较模型保存笔记后的复测与迁移"
+        },
+        {
+          "publisher": "arXiv 新论文列表",
+          "url": "https://arxiv.org/list/cs.AI/new",
+          "published_at": "2026-12-29",
+          "accessed_at": "2026-12-30T00:12:50.541Z",
+          "title": "RTS-Bench 比较模型保存笔记后的复测与迁移"
+        },
+        {
+          "publisher": "arXiv 公告时间规则",
+          "url": "https://info.arxiv.org/help/availability.html",
+          "published_at": null,
+          "accessed_at": "2026-12-30T00:12:50.541Z",
+          "title": "RTS-Bench 比较模型保存笔记后的复测与迁移"
+        }
+      ],
+      "graphic": {
+        "layout": "specs",
+        "theme": "violet",
+        "eyebrow": "RTS-Bench",
+        "title": "首次成功后的对照",
+        "caption": "实验设计来自论文；复测与变体迁移分别评估。",
+        "source_refs": [
+          0
+        ],
+        "items": [
+          {
+            "label": "起点",
+            "value": "首次成功",
+            "detail": "在相同已解题状态比较笔记条件"
+          },
+          {
+            "label": "对照",
+            "value": "对应或乱序笔记",
+            "detail": "两类笔记长度匹配，每次清空历史"
+          },
+          {
+            "label": "观察",
+            "value": "五次复测",
+            "detail": "两款 Qwen 有收益，Phi 合并结果不确定"
+          }
+        ]
+      },
+      "issue_date": "2026-12-30",
+      "discovered_at": "2026-12-30T00:18:38.188618+00:00",
+      "visual": "grid",
+      "tags": [
+        "研究"
+      ],
+      "corrections": []
+    },
+    {
+      "id": "wolters-kluwer-agilemd-close-20261229",
+      "category": "产业",
+      "title": "Wolters Kluwer 完成收购临床决策支持公司 AgileMD",
+      "summary": "Wolters Kluwer Health 宣布完成对 AgileMD 的收购。双方在 11 月公布签约，AgileMD 的产品面向临床流程和住院风险监测。",
+      "body": [
+        "Wolters Kluwer Health 12 月 29 日宣布完成收购 AgileMD。双方此前于 11 月 13 日公布签约；这次公告确认交易已交割。",
+        "AgileMD 在签约公告中介绍，Clinical Pathways 可把本地临床指南嵌入电子健康记录，eCART 用于持续评估住院患者的恶化风险。双方此前提出将这些能力与 UpToDate 结合；完成交割的公告没有说明整合产品已经上线。"
+      ],
+      "facts": [
+        "12 月 29 日公告确认收购完成，11 月 13 日公告签约。",
+        "Clinical Pathways 和 eCART 的用途来自 AgileMD 的产品说明。",
+        "完成交割不等于整合产品已上线。"
+      ],
+      "context": "产品用途来自公司介绍；完成公告没有给出整合产品的上线或效果数据。",
+      "status": "交易已完成，整合效果未披露",
+      "published_at": "2026-12-29",
+      "publication_precision": "minute",
+      "source_event_time": "2026-12-29T17:59Z",
+      "verified_at": "2026-12-30T00:12:50.541Z",
+      "sources": [
+        {
+          "publisher": "Wolters Kluwer 新闻稿",
+          "url": "https://www.globenewswire.com/news-release/2026/12/29/3428170/0/en/wolters-kluwer-completes-acquisition-of-clinical-decision-support-platform-agilemd.html",
+          "published_at": "2026-12-29",
+          "accessed_at": "2026-12-30T00:12:50.541Z",
+          "title": "Wolters Kluwer 完成收购临床决策支持公司 AgileMD"
+        },
+        {
+          "publisher": "AgileMD 签约公告",
+          "url": "https://www.agilemd.com/post/agilemd-joins-wolters-kluwer",
+          "published_at": "2026-11-13",
+          "accessed_at": "2026-12-30T00:12:50.541Z",
+          "title": "Wolters Kluwer 完成收购临床决策支持公司 AgileMD"
+        }
+      ],
+      "graphic": {
+        "layout": "timeline",
+        "theme": "blue",
+        "eyebrow": "Wolters Kluwer · AgileMD",
+        "title": "签约与交割",
+        "caption": "时间来自双方公告；产品整合进度未披露。",
+        "source_refs": [
+          0,
+          1
+        ],
+        "items": [
+          {
+            "label": "11 月 13 日",
+            "value": "宣布签约",
+            "detail": "AgileMD 公布收购协议"
+          },
+          {
+            "label": "12 月 29 日",
+            "value": "完成交割",
+            "detail": "Wolters Kluwer Health 确认收购完成"
+          }
+        ]
+      },
+      "issue_date": "2026-12-30",
+      "discovered_at": "2026-12-30T00:18:38.188618+00:00",
+      "visual": "grid",
+      "tags": [
+        "产业"
+      ],
+      "corrections": []
     }
   ],
   "issues": [
@@ -25520,7 +26034,125 @@
       "updated_at": "2026-12-29T00:52:28.038113+00:00",
       "kind": "每日精选",
       "metric_snapshot": "data/issues/2026-12-29.json"
+    },
+    {
+      "date": "2026-12-30",
+      "title": "语音模型开放权重，Google 披露测试环境入侵",
+      "dek": "蚂蚁公开全双工语音模型权重；Google 说明 Gemini 测试环境事件。推理框架、建材软件和消息工具也有更新。",
+      "coverage": "2026-12-29 08:00 之后至 2026-12-30 08:00（Asia/Singapore）",
+      "lead_ids": [
+        "llada-live-weights-20261229"
+      ],
+      "presentation": {
+        "schema_version": 1,
+        "deep_dive": {
+          "event_id": "llada-live-weights-20261229",
+          "what_changed": "项目此前已公开代码和论文，12 月 29 日的模型仓库提交加入了 Thinker 和 Talker 权重，开发者可下载评估。",
+          "who_can_use": "有支持 BF16 的 CUDA 显卡和 Linux 环境的开发团队可按项目示例试用；并发示例使用两张 GPU。",
+          "unverified": "交互成绩来自项目报告，未在本站实机复测；固定版本模型卡未明确标注权重许可，使用前需核对授权。"
+        },
+        "brief_event_ids": [
+          "google-gemini-test-disclosure-20261229",
+          "capstone-tephra-first-customer-20261229",
+          "magi2-serving-support-20261229",
+          "langchain-core-198-20261229",
+          "rts-bench-memory-repeatability-20261229",
+          "wolters-kluwer-agilemd-close-20261229"
+        ],
+        "github_trending": {
+          "schema_version": 1,
+          "status": "available",
+          "source_url": "https://github.com/trending?since=daily",
+          "collected_at": "2026-12-30T00:00:10.932692+00:00",
+          "stats_scope": "GitHub page label: stars today",
+          "entries": [
+            {
+              "rank": 1,
+              "repository": "0x0funky/agent-sprite-forge",
+              "url": "https://github.com/0x0funky/agent-sprite-forge",
+              "description": "Agent skills that turn a request into 2D game art: characters, moves, maps, and now whole games you can play in the browser.",
+              "language": "Python",
+              "stars_today": 2086,
+              "stats_label": "2,086 stars today",
+              "total_stars": 12964,
+              "forks": 1070
+            },
+            {
+              "rank": 2,
+              "repository": "BitterSecurity/Decepticon",
+              "url": "https://github.com/BitterSecurity/Decepticon",
+              "description": "Autonomous Hacking Agent for Red Team",
+              "language": "Python",
+              "stars_today": 2508,
+              "stats_label": "2,508 stars today",
+              "total_stars": 30350,
+              "forks": 5339
+            },
+            {
+              "rank": 3,
+              "repository": "Thysrael/Horizon",
+              "url": "https://github.com/Thysrael/Horizon",
+              "description": "📡 Your personal AI news radar. Less noise, more signal. | 用 AI 构建你专属的新闻雷达",
+              "language": "Python",
+              "stars_today": 1197,
+              "stats_label": "1,197 stars today",
+              "total_stars": 23744,
+              "forks": 3069
+            },
+            {
+              "rank": 4,
+              "repository": "thisnick/agent-wechat",
+              "url": "https://github.com/thisnick/agent-wechat",
+              "description": "Open source WeChat client alternative for desktop, CLI, API & AI agents (OpenClaw) · 开源微信客户端",
+              "language": "Rust",
+              "stars_today": 1877,
+              "stats_label": "1,877 stars today",
+              "total_stars": 5106,
+              "forks": 2115
+            },
+            {
+              "rank": 5,
+              "repository": "shinyobjectz/raea",
+              "url": "https://github.com/shinyobjectz/raea",
+              "description": "Render Anything Engine: tell your AI what to make. Videos, motion graphics, 3D and games as React and TypeScript, rendered on your own GPU. Rust + Bevy, macOS, Linux and Windows.",
+              "language": "TypeScript",
+              "stars_today": 295,
+              "stats_label": "295 stars today",
+              "total_stars": 7747,
+              "forks": 593
+            }
+          ],
+          "featured": [
+            {
+              "repository": "0x0funky/agent-sprite-forge",
+              "evidence_url": "https://github.com/0x0funky/agent-sprite-forge/blob/main/README.md",
+              "use_case": "为编码智能体提供生成二维角色、动作和地图的技能。",
+              "best_fit": "适合用智能体快速制作二维游戏素材原型。"
+            },
+            {
+              "repository": "Thysrael/Horizon",
+              "evidence_url": "https://github.com/Thysrael/Horizon/blob/main/README.md",
+              "use_case": "从多源收集资讯并用模型筛选、去重和生成中英日报。",
+              "best_fit": "适合搭建个人技术资讯雷达。"
+            }
+          ]
+        }
+      },
+      "event_ids": [
+        "llada-live-weights-20261229",
+        "google-gemini-test-disclosure-20261229",
+        "capstone-tephra-first-customer-20261229",
+        "magi2-serving-support-20261229",
+        "langchain-core-198-20261229",
+        "rts-bench-memory-repeatability-20261229",
+        "wolters-kluwer-agilemd-close-20261229"
+      ],
+      "number": "047",
+      "published_at": "2026-12-30T00:18:38.188618+00:00",
+      "updated_at": "2026-12-30T00:18:38.188618+00:00",
+      "kind": "每日精选",
+      "metric_snapshot": "data/issues/2026-12-30.json"
     }
   ],
-  "updated_at": "2026-12-29T00:52:28.038113+00:00"
+  "updated_at": "2026-12-30T00:18:38.188618+00:00"
 }
