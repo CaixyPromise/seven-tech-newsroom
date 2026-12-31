@@ -24394,6 +24394,425 @@
         "产业"
       ],
       "corrections": []
+    },
+    {
+      "id": "qwen-image-35-launch-20261230",
+      "category": "模型",
+      "title": "Qwen-Image-3.5 支持多图编辑，百轮一致性仍待验证",
+      "summary": "千问发布图像生成与编辑模型 Qwen-Image-3.5，单次最多接收 10 张参考图。百炼文档列出多轮编辑开关和按图计费的国际服务价格。",
+      "body": [
+        "千问团队 12 月 30 日发布 Qwen-Image-3.5，提供文字生成图片、参考图生成和多轮编辑。团队称，模型可在超过 100 轮修改中保持未编辑区域的细节，并支持单次输入最多 10 张参考图。",
+        "阿里云百炼的国际服务价格表列出，每张输入图 0.008 美元，1K 和 2K 输出分别为每张 0.012 美元和 0.024 美元。接口文档说明，连续编辑时要把上一轮结果作为参考图传回；用于保持画面一致的 consistent_edit 默认关闭，开启后不能同时启用强制透明输出的 force_rgba。",
+        "The Next Web 引述了 Arena 的单图编辑比较，也指出千问尚未公布衡量百轮画面漂移的测试。单次编辑的偏好比较无法直接证明连续修改的稳定性。需要批量制作素材的团队仍应按实际图片和修改步骤评估效果及累计费用。"
+      ],
+      "facts": [
+        "团队称单次最多输入 10 张参考图，并展示超过 100 轮的连续编辑。",
+        "国际服务输入每张 0.008 美元；1K 和 2K 输出每张分别为 0.012 和 0.024 美元。",
+        "consistent_edit 默认关闭，与 force_rgba 互斥；连续编辑须回传上轮结果。"
+      ],
+      "context": "百轮一致性由厂商展示，未见其公开连续百轮的量化测试；价格按国际服务范围列示。",
+      "status": "服务已上架，性能为厂商主张",
+      "published_at": "2026-12-30",
+      "source_event_time": "2026-12-30T08:05Z",
+      "sources": [
+        {
+          "publisher": "Qwen 官方博客",
+          "url": "https://qwen.ai/blog?id=qwen-image-3.5",
+          "published_at": "2026-12-30",
+          "accessed_at": "2026-12-31T00:08:10.893347+00:00",
+          "title": "Qwen-Image-3.5 支持多图编辑，百轮一致性仍待验证"
+        },
+        {
+          "publisher": "阿里云百炼接口文档",
+          "url": "https://docs.modelstudio.console.alibabacloud.com/en/model-studio/qwen-image-generation-and-editing-api-reference",
+          "published_at": null,
+          "accessed_at": "2026-12-31T00:08:10.893347+00:00",
+          "title": "Qwen-Image-3.5 支持多图编辑，百轮一致性仍待验证"
+        },
+        {
+          "publisher": "阿里云百炼价格表",
+          "url": "https://docs.modelstudio.console.alibabacloud.com/en/model-studio/model-pricing",
+          "published_at": null,
+          "accessed_at": "2026-12-31T00:08:10.893347+00:00",
+          "title": "Qwen-Image-3.5 支持多图编辑，百轮一致性仍待验证"
+        },
+        {
+          "publisher": "New AI Models 发布记录",
+          "url": "https://newaimodels.org/ai-models-with-api-access",
+          "published_at": null,
+          "accessed_at": "2026-12-31T00:08:10.893347+00:00",
+          "title": "Qwen-Image-3.5 支持多图编辑，百轮一致性仍待验证"
+        },
+        {
+          "publisher": "The Next Web",
+          "url": "https://thenextweb.com/news/alibaba-qwen-image-ai-editing-model",
+          "published_at": "2026-12-30",
+          "accessed_at": "2026-12-31T00:08:10.893347+00:00",
+          "title": "Qwen-Image-3.5 支持多图编辑，百轮一致性仍待验证"
+        }
+      ],
+      "graphic": {
+        "layout": "specs",
+        "theme": "violet",
+        "eyebrow": "QWEN-IMAGE-3.5",
+        "title": "参考图、连续编辑与国际价格",
+        "caption": "参考图与功能来自千问；价格为百炼国际服务标价。连续百轮为厂商演示。",
+        "source_refs": [
+          0,
+          1,
+          2
+        ],
+        "items": [
+          {
+            "label": "单次输入",
+            "value": "最多 10 张",
+            "detail": "参考图可包含人物、物品和场景"
+          },
+          {
+            "label": "连续编辑",
+            "value": "默认关闭",
+            "detail": "开启后与 force_rgba 互斥"
+          },
+          {
+            "label": "国际服务",
+            "value": "$0.012 / 1K",
+            "detail": "输出每张；输入另计 $0.008 / 张"
+          }
+        ]
+      },
+      "verified_at": "2026-12-31T00:08:10.893347+00:00",
+      "issue_date": "2026-12-31",
+      "discovered_at": "2026-12-31T00:51:57.325366+00:00",
+      "visual": "grid",
+      "tags": [
+        "模型"
+      ],
+      "corrections": [],
+      "publication_precision": "date"
+    },
+    {
+      "id": "qwen-code-035-20261230",
+      "category": "开源",
+      "title": "Qwen Code 0.35 增加运行资源管理和消息立即发送",
+      "summary": "Qwen Code 0.35.0 为本地服务增加运行资源管理，并允许托管智能体会话立即发送排队消息。桌面版同时增加托盘任务中心。",
+      "body": [
+        "Qwen Code 12 月 30 日发布 0.35.0。新版在本地服务状态页加入运行资源列表，可搜索、排序和释放空闲运行资源；托管智能体会话也增加立即发送或全部立即发送，能中断正在进行的模型流来处理排队消息。",
+        "同日的桌面版 0.35.0 加入托盘任务中心，并在关闭或更新时保护进行中的工作。该版本还提供默认关闭的实验性 Swarm 编排，使用前需要启用对应设置。"
+      ],
+      "facts": [
+        "0.35.0 增加本地运行资源管理和托管会话的立即发送。",
+        "桌面版增加托盘任务中心；Swarm 为默认关闭的实验功能。"
+      ],
+      "context": "功能描述来自维护者发布说明；实验性 Swarm 的稳定性未经独立验证。",
+      "status": "版本已发布",
+      "published_at": "2026-12-30",
+      "source_event_time": "2026-12-30T05:02:05Z",
+      "sources": [
+        {
+          "publisher": "Qwen Code 发布说明",
+          "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.35.0",
+          "published_at": "2026-12-30",
+          "accessed_at": "2026-12-31T00:08:10.893347+00:00",
+          "title": "Qwen Code 0.35 增加运行资源管理和消息立即发送"
+        },
+        {
+          "publisher": "Qwen Code 桌面版发布说明",
+          "url": "https://github.com/QwenLM/qwen-code/releases/tag/desktop-v0.35.0",
+          "published_at": "2026-12-30",
+          "accessed_at": "2026-12-31T00:08:10.893347+00:00",
+          "title": "Qwen Code 0.35 增加运行资源管理和消息立即发送"
+        }
+      ],
+      "graphic": {
+        "layout": "specs",
+        "theme": "blue",
+        "eyebrow": "QWEN CODE 0.35",
+        "title": "资源与会话管理更新",
+        "caption": "功能范围来自 CLI 与桌面版发布说明。Swarm 默认为关闭的实验功能。",
+        "source_refs": [
+          0,
+          1
+        ],
+        "items": [
+          {
+            "label": "本地服务",
+            "value": "运行资源列表",
+            "detail": "可搜索、排序和释放空闲资源"
+          },
+          {
+            "label": "托管会话",
+            "value": "立即发送",
+            "detail": "可中断当前模型流处理排队消息"
+          },
+          {
+            "label": "桌面版",
+            "value": "托盘任务中心",
+            "detail": "关闭或更新时保护活动工作"
+          }
+        ]
+      },
+      "verified_at": "2026-12-31T00:08:10.893347+00:00",
+      "issue_date": "2026-12-31",
+      "discovered_at": "2026-12-31T00:51:57.325366+00:00",
+      "visual": "grid",
+      "tags": [
+        "开源"
+      ],
+      "corrections": [],
+      "publication_precision": "date"
+    },
+    {
+      "id": "roboflow-inference-1121-20261230",
+      "category": "开源",
+      "title": "Roboflow Inference 1.12.1 增加 WebRTC 会话与图像变换追踪",
+      "summary": "Roboflow Inference 1.12.1 为旋转框保留回到原图的变换信息，并让新服务器可选开启 WebRTC 会话。",
+      "body": [
+        "Roboflow 12 月 30 日发布 Inference 1.12.1。新版让旋转目标框携带返回原图的变换信息，覆盖翻转、缩放、旋转和裁剪等处理；工作流的 Mistral 视觉语言模块 @v3 加入 Mistral 5 Nano 与 Flash。",
+        "新 Inference Server 可以通过接口启动 WebRTC 会话，维护者说明该功能默认关闭，需设置 WEBRTC_WORKER_ENABLED=true。版本还修复灰度视频在 WebRTC 路径下无法显示的问题。"
+      ],
+      "facts": [
+        "旋转框保留变换信息以映射回原始图像。",
+        "新服务器的 WebRTC 会话默认关闭，需显式开启。",
+        "工作流新增 Mistral 5 Nano 和 Flash。"
+      ],
+      "context": "更新内容来自维护者说明，实际部署需核对所用服务器版本与开关。",
+      "status": "版本已发布",
+      "published_at": "2026-12-30",
+      "source_event_time": "2026-12-30T09:23:09Z",
+      "sources": [
+        {
+          "publisher": "Roboflow Inference 发布说明",
+          "url": "https://github.com/roboflow/inference/releases/tag/v1.12.1",
+          "published_at": "2026-12-30",
+          "accessed_at": "2026-12-31T00:08:10.893347+00:00",
+          "title": "Roboflow Inference 1.12.1 增加 WebRTC 会话与图像变换追踪"
+        }
+      ],
+      "graphic": {
+        "layout": "flow",
+        "theme": "teal",
+        "eyebrow": "INFERENCE 1.12.1",
+        "title": "旋转框如何回到原图",
+        "caption": "依据维护者对图像变换追踪的说明；示意流程不代表性能数据。",
+        "source_refs": [
+          0
+        ],
+        "items": [
+          {
+            "label": "处理",
+            "value": "图像变换",
+            "detail": "翻转、缩放、旋转或裁剪"
+          },
+          {
+            "label": "预测",
+            "value": "旋转目标框",
+            "detail": "预测结果携带变换信息"
+          },
+          {
+            "label": "映射",
+            "value": "原图坐标",
+            "detail": "将目标框映射回原始图像"
+          }
+        ]
+      },
+      "verified_at": "2026-12-31T00:08:10.893347+00:00",
+      "issue_date": "2026-12-31",
+      "discovered_at": "2026-12-31T00:51:57.325366+00:00",
+      "visual": "grid",
+      "tags": [
+        "开源"
+      ],
+      "corrections": [],
+      "publication_precision": "date"
+    },
+    {
+      "id": "docker-agent-11750-20261230",
+      "category": "开源",
+      "title": "Docker Agent 1.175 内置目录加入 DropRouter 等服务",
+      "summary": "Docker Agent 1.175.0 把 DropRouter 等兼容 OpenAI 的服务加入内置目录，并在 ACP 通知中传送实时工具输出。",
+      "body": [
+        "Docker Agent 12 月 30 日发布 1.175.0，内置供应商目录加入 DropRouter、GMI Cloud、SparkRay 和 Sidehop 等服务。发布说明将这四家列为兼容 OpenAI 接口的服务。",
+        "支持相应 ACP 通知的客户端现在可在工具运行时接收输出，并收到会话警告或模型回退提示。新版还允许 ACP 重连时调整工作区根目录的顺序，并修复部分 RAG 处理问题。"
+      ],
+      "facts": [
+        "发布说明列出四个新增的兼容 OpenAI 接口的供应商。",
+        "ACP 工具更新通知支持实时输出，部分客户端可接收会话提示。"
+      ],
+      "context": "ACP 通知展示取决于客户端支持；供应商接入情况以各服务配置为准。",
+      "status": "版本已发布",
+      "published_at": "2026-12-30",
+      "source_event_time": "2026-12-30T11:23:17Z",
+      "sources": [
+        {
+          "publisher": "Docker Agent 发布说明",
+          "url": "https://github.com/docker/docker-agent/releases/tag/v1.175.0",
+          "published_at": "2026-12-30",
+          "accessed_at": "2026-12-31T00:08:10.893347+00:00",
+          "title": "Docker Agent 1.175 内置目录加入 DropRouter 等服务"
+        }
+      ],
+      "graphic": {
+        "layout": "specs",
+        "theme": "blue",
+        "eyebrow": "DOCKER AGENT 1.175",
+        "title": "供应商与会话通知",
+        "caption": "功能来自 Docker Agent 发布说明，通知需要客户端支持。",
+        "source_refs": [
+          0
+        ],
+        "items": [
+          {
+            "label": "服务目录",
+            "value": "列举 4 家",
+            "detail": "DropRouter、GMI Cloud、SparkRay、Sidehop"
+          },
+          {
+            "label": "ACP 工具更新",
+            "value": "实时输出",
+            "detail": "工具运行时发送更新通知"
+          },
+          {
+            "label": "会话通知",
+            "value": "警告与回退",
+            "detail": "需要客户端支持对应通知"
+          }
+        ]
+      },
+      "verified_at": "2026-12-31T00:08:10.893347+00:00",
+      "issue_date": "2026-12-31",
+      "discovered_at": "2026-12-31T00:51:57.325366+00:00",
+      "visual": "grid",
+      "tags": [
+        "开源"
+      ],
+      "corrections": [],
+      "publication_precision": "date"
+    },
+    {
+      "id": "deliverz-quailo-20261230",
+      "category": "产品",
+      "title": "Deliverz.AI 推出物流智能体，操作需人工确认",
+      "summary": "Gix 宣布旗下 Deliverz.AI 推出 Quailo AI，可查询物流数据并准备待确认的操作。公司称其底层平台此前已在 Sheba 医疗中心使用。",
+      "body": [
+        "Gix Internet 12 月 30 日宣布，旗下 Deliverz.AI 推出 Quailo AI。该功能接入现有物流调度平台，允许获授权的人员用自然语言查询实时或历史数据，并准备配送请求供人工确认。",
+        "公司称，底层平台此前在 Sheba 医疗中心支持了超过 9,000 次内部配送。这个数字来自新功能推出前的记录，不能视为 Quailo AI 的使用量。首版操作需人工确认，部署取决于站点启用、权限及适用的数据处理审批。"
+      ],
+      "facts": [
+        "Quailo AI 可查询实时与历史数据，准备操作供人工确认。",
+        "公司称旧平台此前在 Sheba 支持超过 9,000 次内部配送；该数字不属于新智能体。"
+      ],
+      "context": "数字和部署情况来自公司公告；未披露新功能在 Sheba 的实际使用量。",
+      "status": "公司宣布推出，按站点启用",
+      "published_at": "2026-12-30",
+      "source_event_time": "2026-12-30T13:05Z",
+      "sources": [
+        {
+          "publisher": "Gix Internet 公告",
+          "url": "https://www.globenewswire.com/news-release/2026/12/30/3428497/0/en/gix-internet-subsidiary-deliverz-ai-introduces-its-first-agentic-ai-for-physical-operations-in-hospitals-and-industrial-campuses.html",
+          "published_at": "2026-12-30",
+          "accessed_at": "2026-12-31T00:08:10.893347+00:00",
+          "title": "Deliverz.AI 推出物流智能体，操作需人工确认"
+        }
+      ],
+      "graphic": {
+        "layout": "flow",
+        "theme": "teal",
+        "eyebrow": "QUAILO AI",
+        "title": "查询与人工确认流程",
+        "caption": "来自公司对首版的描述；9,000 多次配送属于此前的底层平台。",
+        "source_refs": [
+          0
+        ],
+        "items": [
+          {
+            "label": "查询",
+            "value": "运营数据",
+            "detail": "读取获授权的实时与历史记录"
+          },
+          {
+            "label": "准备",
+            "value": "生成请求",
+            "detail": "根据自然语言准备配送操作"
+          },
+          {
+            "label": "确认",
+            "value": "人工确认",
+            "detail": "首版操作需要人员确认"
+          }
+        ]
+      },
+      "verified_at": "2026-12-31T00:08:10.893347+00:00",
+      "issue_date": "2026-12-31",
+      "discovered_at": "2026-12-31T00:51:57.325366+00:00",
+      "visual": "grid",
+      "tags": [
+        "产品"
+      ],
+      "corrections": [],
+      "publication_precision": "date"
+    },
+    {
+      "id": "sharon-ai-gpu-contract-20261230",
+      "category": "基础设施",
+      "title": "Sharon AI 公布 10.6 MW GPU 算力合同，预付款尚属约定",
+      "summary": "Sharon AI 宣布与一家美国 AI 公司签订 4.75 年算力协议，涉及约 10.6 MW，合同总值约 9.2 亿美元。",
+      "body": [
+        "Sharon AI 12 月 30 日宣布，与一家未具名的美国 AI 公司签订 GPU 算力协议，期限为 4.75 年，涉及约 10.6 MW 容量。公司称合同总值约 9.2 亿美元，按期限平均每年约 1.93 亿美元。",
+        "按公告，客户须预付合同金额的 25%，约 2.3 亿美元；Sharon AI 预计将款项用于偿还为相关集群融资的高级债务。公告未称这笔预付款已经到账，合同总值也不等于已确认收入。"
+      ],
+      "facts": [
+        "合同涉及约 10.6 MW、4.75 年，总值约 9.2 亿美元。",
+        "客户须预付 25%，约 2.3 亿美元；公告未称已到账。"
+      ],
+      "context": "金额为公司披露的合同价值和预付款约定，不能视为已实现收入。",
+      "status": "公司宣布签约",
+      "published_at": "2026-12-30",
+      "source_event_time": "2026-12-30T12:00Z",
+      "sources": [
+        {
+          "publisher": "Sharon AI 公告",
+          "url": "https://www.prnewswire.com/news-releases/sharon-ai-signs-us920-million-gpu-contract-for-10-6-mw-over-4-75-years-302976349.html",
+          "published_at": "2026-12-30",
+          "accessed_at": "2026-12-31T00:08:10.893347+00:00",
+          "title": "Sharon AI 公布 10.6 MW GPU 算力合同，预付款尚属约定"
+        }
+      ],
+      "graphic": {
+        "layout": "specs",
+        "theme": "amber",
+        "eyebrow": "SHARON AI 合同",
+        "title": "容量、期限与付款约定",
+        "caption": "金额来自公司公告；预付款为合同约定，公告未确认到账。",
+        "source_refs": [
+          0
+        ],
+        "items": [
+          {
+            "label": "算力容量",
+            "value": "约 10.6 MW",
+            "detail": "GPU 计算容量"
+          },
+          {
+            "label": "合同期限",
+            "value": "4.75 年",
+            "detail": "合同总值约 9.2 亿美元"
+          },
+          {
+            "label": "预付款",
+            "value": "25%",
+            "detail": "约 2.3 亿美元，须由客户预付"
+          }
+        ]
+      },
+      "verified_at": "2026-12-31T00:08:10.893347+00:00",
+      "issue_date": "2026-12-31",
+      "discovered_at": "2026-12-31T00:51:57.325366+00:00",
+      "visual": "grid",
+      "tags": [
+        "基础设施"
+      ],
+      "corrections": [],
+      "publication_precision": "date"
     }
   ],
   "issues": [
@@ -26152,7 +26571,123 @@
       "updated_at": "2026-12-30T00:18:38.188618+00:00",
       "kind": "每日精选",
       "metric_snapshot": "data/issues/2026-12-30.json"
+    },
+    {
+      "date": "2026-12-31",
+      "title": "千问更新图像编辑，开源工具扩展智能体运行能力",
+      "dek": "千问推出图像模型 3.5；Qwen Code、Roboflow 与 Docker Agent 更新。医院物流和 GPU 算力合同也有新进展。",
+      "coverage": "2026-12-30 08:00 之后至 2026-12-31 08:00（Asia/Singapore）",
+      "lead_ids": [
+        "qwen-image-35-launch-20261230"
+      ],
+      "presentation": {
+        "schema_version": 1,
+        "deep_dive": {
+          "event_id": "qwen-image-35-launch-20261230",
+          "what_changed": "百炼接口文档中，3.0 系列支持 1 至 3 张参考图，3.5 将上限提高到 10 张，并增加专用的 consistent_edit 开关。",
+          "who_can_use": "使用 QwenCloud 或阿里云百炼的开发者可按服务开放范围调用，适合评估商品图、海报等需要连续修改的流程。",
+          "unverified": "百轮像素一致性是团队的演示主张；独立偏好榜不能验证连续百轮的稳定性。接口的 consistent_edit 默认关闭，且不能与 force_rgba 同时开启。"
+        },
+        "brief_event_ids": [
+          "qwen-code-035-20261230",
+          "roboflow-inference-1121-20261230",
+          "docker-agent-11750-20261230",
+          "deliverz-quailo-20261230",
+          "sharon-ai-gpu-contract-20261230"
+        ],
+        "github_trending": {
+          "schema_version": 1,
+          "status": "available",
+          "source_url": "https://github.com/trending?since=daily",
+          "collected_at": "2026-12-31T00:00:26.743115+00:00",
+          "stats_scope": "GitHub page label: stars today",
+          "entries": [
+            {
+              "rank": 1,
+              "repository": "cursor/plugins",
+              "url": "https://github.com/cursor/plugins",
+              "description": "Cursor plugin specification and official plugins",
+              "language": "TypeScript",
+              "stars_today": 2574,
+              "stats_label": "2,574 stars today",
+              "total_stars": 32611,
+              "forks": 3445
+            },
+            {
+              "rank": 2,
+              "repository": "0x0funky/agent-sprite-forge",
+              "url": "https://github.com/0x0funky/agent-sprite-forge",
+              "description": "Agent skills that turn a request into 2D game art: characters, moves, maps, and now whole games you can play in the browser.",
+              "language": "Python",
+              "stars_today": 2326,
+              "stats_label": "2,326 stars today",
+              "total_stars": 14737,
+              "forks": 1188
+            },
+            {
+              "rank": 3,
+              "repository": "mattpocock/skills",
+              "url": "https://github.com/mattpocock/skills",
+              "description": "Skills for Real Engineers. Straight from my .agents directory.",
+              "language": "Shell",
+              "stars_today": 1689,
+              "stats_label": "1,689 stars today",
+              "total_stars": 362352,
+              "forks": 30640
+            },
+            {
+              "rank": 4,
+              "repository": "OpenBMB/VoxCPM",
+              "url": "https://github.com/OpenBMB/VoxCPM",
+              "description": "VoxCPM2: Tokenizer-Free TTS for Multilingual Speech Generation, Creative Voice Design, and True-to-Life Cloning",
+              "language": "Python",
+              "stars_today": 495,
+              "stats_label": "495 stars today",
+              "total_stars": 46671,
+              "forks": 5283
+            },
+            {
+              "rank": 5,
+              "repository": "pbakaus/impeccable",
+              "url": "https://github.com/pbakaus/impeccable",
+              "description": "The design vocabulary for your coding agent. Steer with polish and bolder, review with critique and audit, catch AI slop before it ships.",
+              "language": "Rust",
+              "stars_today": 1065,
+              "stats_label": "1,065 stars today",
+              "total_stars": 133977,
+              "forks": 8202
+            }
+          ],
+          "featured": [
+            {
+              "repository": "cursor/plugins",
+              "evidence_url": "https://github.com/cursor/plugins/blob/main/README.md",
+              "use_case": "Cursor 官方插件仓库包含插件清单、技能、规则和 MCP 配置。",
+              "best_fit": "适合核对 Cursor 插件的目录结构和编写示例。"
+            },
+            {
+              "repository": "0x0funky/agent-sprite-forge",
+              "evidence_url": "https://github.com/0x0funky/agent-sprite-forge/blob/main/README.md",
+              "use_case": "项目提供让编码智能体生成二维游戏角色、动作和地图的技能。",
+              "best_fit": "适合制作可在浏览器试玩的二维游戏素材原型。"
+            }
+          ]
+        }
+      },
+      "event_ids": [
+        "qwen-image-35-launch-20261230",
+        "qwen-code-035-20261230",
+        "roboflow-inference-1121-20261230",
+        "docker-agent-11750-20261230",
+        "deliverz-quailo-20261230",
+        "sharon-ai-gpu-contract-20261230"
+      ],
+      "number": "048",
+      "published_at": "2026-12-31T00:51:57.325366+00:00",
+      "updated_at": "2026-12-31T00:51:57.325366+00:00",
+      "kind": "每日精选",
+      "metric_snapshot": "data/issues/2026-12-31.json"
     }
   ],
-  "updated_at": "2026-12-30T00:18:38.188618+00:00"
+  "updated_at": "2026-12-31T00:51:57.325366+00:00"
 }

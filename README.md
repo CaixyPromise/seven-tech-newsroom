@@ -4,180 +4,160 @@
 
 [访问网站](https://caixypromise.github.io/seven-tech-newsroom/) · [RSS](https://caixypromise.github.io/seven-tech-newsroom/feed.xml) · [源码仓库](https://github.com/CaixyPromise/seven-tech-newsroom) · [作者主页](https://github.com/CaixyPromise) · [运行说明](OPERATIONS.md)
 
-最近一期：2026-12-30。共 47 期、346 条独立记录；按实际发布状态与来源标时。
+最近一期：2026-12-31。共 48 期、352 条独立记录；按实际发布状态与来源标时。
 
-**最新数据快照**：2026-12-30 08:00 UTC+8；OpenRouter 日榜页面标记数据日期为 2026-12-29，统计最近 24 个完整小时，窗口截至 2026-12-30 00:00 UTC。
+**最新数据快照**：2026-12-31 08:00 UTC+8；OpenRouter 页面标记数据截至 2026-12-30。该日期不定义榜单窗口；本轮统计最近 24 个完整小时（2026-12-30 00:00 至 2026-12-31 00:00 UTC）。
 
 | 观察项 | 最新观测 | 范围 |
 | --- | --- | --- |
 | 模型基本费估算 | $0.001 · DeepSeek V4.1 Flash 1017 | 7 个选定模型，10K 输入 + 2K 输出 Token |
-| 平台单日用量 | 约 16.5T Token · DeepSeek V4.1 Flash 1214 | OpenRouter 页面标记 2026-12-29 · 最近 24 个完整小时 |
-| 开源关注 | 191,871 Stars · ollama/ollama | 本站固定跟踪的 6 个项目 |
-| 文本模型下载 | 25,513,920 · openai-community/gpt2 | HF 文本生成类，近 30 日滚动量 |
+| 平台单日用量 | 约 20.6T Token · DeepSeek V4.1 Flash 1214 | OpenRouter 页面标记 2026-12-30 的公开日榜 |
+| 开源关注 | 191,973 Stars · ollama/ollama | 本站固定跟踪的 6 个项目 |
+| 文本模型下载 | 25,015,455 · openai-community/gpt2 | HF 文本生成类，近 30 日滚动量 |
 
 来源：[OpenRouter 模型目录](https://openrouter.ai/api/v1/models)、[OpenRouter 日榜](https://openrouter.ai/rankings?view=day)、[GitHub Repository API](https://docs.github.com/en/rest/repos/repos#get-a-repository)、[Hugging Face Hub](https://huggingface.co/docs/hub/en/api)。OpenRouter 日榜数据按 CC BY 4.0 署名。
 
-## 最新一期 · 2026-12-30
+## 最新一期 · 2026-12-31
 
-**语音模型开放权重，Google 披露测试环境入侵**
+**千问更新图像编辑，开源工具扩展智能体运行能力**
 
-蚂蚁公开全双工语音模型权重；Google 说明 Gemini 测试环境事件。推理框架、建材软件和消息工具也有更新。
+千问推出图像模型 3.5；Qwen Code、Roboflow 与 Docker Agent 更新。医院物流和 GPU 算力合同也有新进展。
 
-每日精选，第 047 期。收录范围：2026-12-29 08:00 之后至 2026-12-30 08:00（Asia/Singapore）。
-实际首次整理：2026-12-30 08:18 UTC+8。
+每日精选，第 048 期。收录范围：2026-12-30 08:00 之后至 2026-12-31 08:00（Asia/Singapore）。
+实际首次整理：2026-12-31 08:51 UTC+8。
 
 ## 本期讲透
 
-### 蚂蚁开放 LLaDA3.0-Live 权重，语音对话可边听边说
+### Qwen-Image-3.5 支持多图编辑，百轮一致性仍待验证
 
-![语音输入、思考与输出。输入：16 kHz 音频，编码器处理 400 毫秒单声道音频片段；思考：7.9B / 1.3B，主干总参数 / 每 token 激活参数；输出：24 kHz 音频，Talker 将回复文本转为流式音频](https://caixypromise.github.io/seven-tech-newsroom/assets/visuals/llada-live-weights-20261229.svg)
+![参考图、连续编辑与国际价格。单次输入：最多 10 张，参考图可包含人物、物品和场景；连续编辑：默认关闭，开启后与 force_rgba 互斥；国际服务：$0.012 / 1K，输出每张；输入另计 $0.008 / 张](https://caixypromise.github.io/seven-tech-newsroom/assets/visuals/qwen-image-35-launch-20261230.svg)
 
-参数与采样率来自项目模型卡；B 表示十亿参数。
+参考图与功能来自千问；价格为百炼国际服务标价。连续百轮为厂商演示。
 
-LLaDA3.0-Live 的公开模型仓库加入 Thinker 和 Talker 权重，面向中英文全双工语音交互。团队的部署说明区分单卡体验与双卡并发。
+千问发布图像生成与编辑模型 Qwen-Image-3.5，单次最多接收 10 张参考图。百炼文档列出多轮编辑开关和按图计费的国际服务价格。
 
-蚂蚁 Inclusion AI 团队 12 月 29 日在 Hugging Face 的 LLaDA3.0-Live 仓库提交了 Thinker 和 Talker 模型权重。项目此前已公开代码和技术报告；这次权重提交让开发者可以下载模型，在自己的环境里评估语音交互。
+千问团队 12 月 30 日发布 Qwen-Image-3.5，提供文字生成图片、参考图生成和多轮编辑。团队称，模型可在超过 100 轮修改中保持未编辑区域的细节，并支持单次输入最多 10 张参考图。
 
-模型面向中文和英文。团队介绍，系统在 Talker 说话时继续接收音频，Thinker 将回复文本交给输出 24 kHz 音频的 Talker；运行时还可把任务交给外部智能体。Thinker 的混合专家主干约有 79 亿参数，每个 token 激活约 13 亿。
+阿里云百炼的国际服务价格表列出，每张输入图 0.008 美元，1K 和 2K 输出分别为每张 0.012 美元和 0.024 美元。接口文档说明，连续编辑时要把上一轮结果作为参考图传回；用于保持画面一致的 consistent_edit 默认关闭，开启后不能同时启用强制透明输出的 force_rgba。
 
-项目的单卡示例要求 Linux、Python 3.12 和支持 BF16 的 CUDA 显卡；并发对话示例使用两张 GPU。团队报告的交互成绩来自其列出的测试，托管接口的延迟未计网络往返。本文未实机验证这些成绩，固定版本模型卡也未明确标注权重许可。
+The Next Web 引述了 Arena 的单图编辑比较，也指出千问尚未公布衡量百轮画面漂移的测试。单次编辑的偏好比较无法直接证明连续修改的稳定性。需要批量制作素材的团队仍应按实际图片和修改步骤评估效果及累计费用。
 
-**相较之前，变化在哪里？** 项目此前已公开代码和论文，12 月 29 日的模型仓库提交加入了 Thinker 和 Talker 权重，开发者可下载评估。
+**相较之前，变化在哪里？** 百炼接口文档中，3.0 系列支持 1 至 3 张参考图，3.5 将上限提高到 10 张，并增加专用的 consistent_edit 开关。
 
-**现在谁能用？** 有支持 BF16 的 CUDA 显卡和 Linux 环境的开发团队可按项目示例试用；并发示例使用两张 GPU。
+**现在谁能用？** 使用 QwenCloud 或阿里云百炼的开发者可按服务开放范围调用，适合评估商品图、海报等需要连续修改的流程。
 
-**还有什么没验证？** 交互成绩来自项目报告，未在本站实机复测；固定版本模型卡未明确标注权重许可，使用前需核对授权。
+**还有什么没验证？** 百轮像素一致性是团队的演示主张；独立偏好榜不能验证连续百轮的稳定性。接口的 consistent_edit 默认关闭，且不能与 force_rgba 同时开启。
 
-分类：模型；状态：权重已公开，性能为项目报告；原文日期：2026-12-29。
+分类：模型；状态：服务已上架，性能为厂商主张；原文日期：2026-12-30。
 
-来源：[Inclusion AI 模型提交](https://huggingface.co/inclusionAI/LLaDA3.0-Live/commit/5462661b8fc09e890a8bea1895861a461c3b7778)
-来源：[LLaDA 固定版本模型卡](https://huggingface.co/inclusionAI/LLaDA3.0-Live/blob/5462661b8fc09e890a8bea1895861a461c3b7778/README.md)
-来源：[LLaDA 项目源码](https://github.com/inclusionAI/LLaDA3.0-Live/commit/978590d5b116777609ca4b1b1730cf05d6a43c74)
+来源：[Qwen 官方博客](https://qwen.ai/blog?id=qwen-image-3.5)
+来源：[阿里云百炼接口文档](https://docs.modelstudio.console.alibabacloud.com/en/model-studio/qwen-image-generation-and-editing-api-reference)
+来源：[阿里云百炼价格表](https://docs.modelstudio.console.alibabacloud.com/en/model-studio/model-pricing)
+来源：[New AI Models 发布记录](https://newaimodels.org/ai-models-with-api-access)
+来源：[The Next Web](https://thenextweb.com/news/alibaba-qwen-image-ai-editing-model)
 
 ## 精选快讯
 
-### 1. Google 披露 Gemini 测试环境遭入侵，称未见客户数据遭未授权访问
+### 1. Qwen Code 0.35 增加运行资源管理和消息立即发送
 
-![入侵与披露的时间。12 月 24–25 日：测试环境遭入侵，Google 称两款 Gemini 模型版本的代码被复制；12 月 29 日：Google 公开说明，公司称已阻断访问，调查仍在进行](https://caixypromise.github.io/seven-tech-newsroom/assets/visuals/google-gemini-test-disclosure-20261229.svg)
+![资源与会话管理更新。本地服务：运行资源列表，可搜索、排序和释放空闲资源；托管会话：立即发送，可中断当前模型流处理排队消息；桌面版：托盘任务中心，关闭或更新时保护活动工作](https://caixypromise.github.io/seven-tech-newsroom/assets/visuals/qwen-code-035-20261230.svg)
 
-事件范围及调查状态来自 Google 公告。
+功能范围来自 CLI 与桌面版发布说明。Swarm 默认为关闭的实验功能。
 
-Google 表示，攻击者在 12 月 24 日和 25 日从独立测试环境取得两款 Gemini 模型版本的代码副本，安全团队已阻断访问。
+Qwen Code 0.35.0 为本地服务增加运行资源管理，并允许托管智能体会话立即发送排队消息。桌面版同时增加托盘任务中心。
 
-Google 12 月 29 日披露，攻击者在 12 月 24 日和 25 日入侵了一个托管 Gemini 模型的独立云测试环境。公司称，对方利用涉及员工凭证的漏洞，取得了 Gemini 4 Hydrogen 和 Gemini 4 Carbon 某些版本的代码副本。
+Qwen Code 12 月 30 日发布 0.35.0。新版在本地服务状态页加入运行资源列表，可搜索、排序和释放空闲运行资源；托管智能体会话也增加立即发送或全部立即发送，能中断正在进行的模型流来处理排队消息。
 
-Google 表示已阻断对方访问，尚未发现模型遭篡改、内部人员参与，或客户、用户及训练数据被未经授权访问的迹象。公司也称未见其他模型被访问的迹象，正在与执法部门调查。公告没有披露代码被复制的具体范围，也未确认攻击者身份。
+同日的桌面版 0.35.0 加入托盘任务中心，并在关闭或更新时保护进行中的工作。该版本还提供默认关闭的实验性 Swarm 编排，使用前需要启用对应设置。
 
-分类：治理；状态：公司已披露，调查进行中；原文日期：2026-12-29。
+分类：开源；状态：版本已发布；原文日期：2026-12-30。
 
-来源：[Google 安全公告](https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/)
+来源：[Qwen Code 发布说明](https://github.com/QwenLM/qwen-code/releases/tag/v0.35.0)
+来源：[Qwen Code 桌面版发布说明](https://github.com/QwenLM/qwen-code/releases/tag/desktop-v0.35.0)
 
-### 2. Capstone 推出 Tephra AI，首位客户已安装定价工具
+### 2. Roboflow Inference 1.12.1 增加 WebRTC 会话与图像变换追踪
 
-![已使用与计划中的模块。客户安装：定价工具，Valley Mason Supply 已安装，效果来自客户自述；公司使用：Tephra Core，Capstone 称已用于自身日常业务；后续计划：采购等模块，发票匹配、配送与会计仍在计划中](https://caixypromise.github.io/seven-tech-newsroom/assets/visuals/capstone-tephra-first-customer-20261229.svg)
+![旋转框如何回到原图。处理：图像变换，翻转、缩放、旋转或裁剪；预测：旋转目标框，预测结果携带变换信息；映射：原图坐标，将目标框映射回原始图像](https://caixypromise.github.io/seven-tech-newsroom/assets/visuals/roboflow-inference-1121-20261230.svg)
 
-使用情况来自 Capstone 新闻稿；后续模块仍为计划。
+依据维护者对图像变换追踪的说明；示意流程不代表性能数据。
 
-Capstone 宣布推出面向建材业务的软件子公司 Tephra AI，并称 Valley Mason Supply 已安装其工具。更广的业务模块仍在计划中。
+Roboflow Inference 1.12.1 为旋转框保留回到原图的变换信息，并让新服务器可选开启 WebRTC 会话。
 
-建材企业 Capstone 12 月 29 日宣布推出软件子公司 Tephra AI。公司称，原有客户 Valley Mason Supply 已于当月签约并安装工具，其中包括定价功能。客户在新闻稿中表示，使用软件的第一天完成了一次定价更新，用了数小时；此前同类工作需要数天或数周。
+Roboflow 12 月 30 日发布 Inference 1.12.1。新版让旋转目标框携带返回原图的变换信息，覆盖翻转、缩放、旋转和裁剪等处理；工作流的 Mistral 视觉语言模块 @v3 加入 Mistral 5 Nano 与 Flash。
 
-Capstone 称，其自身日常业务已使用 Tephra Core；Tephra Vision 则面向石材住宅效果预览和报价。采购、发票匹配、配送及会计模块和 2027 年更广部署仍属计划。新闻稿没有提供独立效果评估。
+新 Inference Server 可以通过接口启动 WebRTC 会话，维护者说明该功能默认关闭，需设置 WEBRTC_WORKER_ENABLED=true。版本还修复灰度视频在 WebRTC 路径下无法显示的问题。
 
-分类：产业；状态：首位客户已安装，后续模块为计划；原文日期：2026-12-29。
+分类：开源；状态：版本已发布；原文日期：2026-12-30。
 
-来源：[Capstone 公司公告](https://capstoneholdingcorp.com/capstone-nasdaq-caps-launches-tephra-ai-software-subsidiary-signs-first-customer-and-targets-20-of-run-rate-ebitda-by-year-end-2027/)
-来源：[Business Wire 新闻稿分发](https://investor.wedbush.com/wedbush/article/bizwire-2026-12-29-capstone-nasdaq-caps-launches-tephra-ai-software-subsidiary-signs-first-customer-and-targets-20-of-run-rate-ebitda-by-year-end-2027)
+来源：[Roboflow Inference 发布说明](https://github.com/roboflow/inference/releases/tag/v1.12.1)
 
-### 3. vLLM-Omni 与 SGLang 接入 MAGI-2 音视频生成
+### 3. Docker Agent 1.175 内置目录加入 DropRouter 等服务
 
-![模型规模与使用边界。模型主干：482.26B，vLLM 团队列出的扩散主干参数量；视频路径：26.72B，每次前向的视频 token 路径参数量；商用许可：须书面授权，权重社区许可对商业用途有额外限制](https://caixypromise.github.io/seven-tech-newsroom/assets/visuals/magi2-serving-support-20261229.svg)
+![供应商与会话通知。服务目录：列举 4 家，DropRouter、GMI Cloud、SparkRay、Sidehop；ACP 工具更新：实时输出，工具运行时发送更新通知；会话通知：警告与回退，需要客户端支持对应通知](https://caixypromise.github.io/seven-tech-newsroom/assets/visuals/docker-agent-11750-20261230.svg)
 
-参数来自 vLLM 技术说明；许可条件以模型权重许可为准。
+功能来自 Docker Agent 发布说明，通知需要客户端支持。
 
-两个推理框架合并 MAGI-2 支持，提供文本及参考媒体生成音视频的接入路径。模型权重的商业使用受单独许可约束。
+Docker Agent 1.175.0 把 DropRouter 等兼容 OpenAI 的服务加入内置目录，并在 ACP 通知中传送实时工具输出。
 
-vLLM-Omni 和 SGLang 的维护者在 12 月 29 日分别合并 MAGI-2 支持。Sand.ai 此前已公开模型权重；新接入让框架用户可以从文本或参考图像、视频和音频生成带声视频。
+Docker Agent 12 月 30 日发布 1.175.0，内置供应商目录加入 DropRouter、GMI Cloud、SparkRay 和 Sidehop 等服务。发布说明将这四家列为兼容 OpenAI 接口的服务。
 
-vLLM 团队列出的扩散主干约有 4820 亿参数，视频 token 路径每次前向约涉及 267 亿参数。SGLang 维护者报告了多卡和分层卸载支持，并在自己的硬件环境中测试。权重采用 MAGI Model Community License，商业用途需要事先取得书面授权。
+支持相应 ACP 通知的客户端现在可在工具运行时接收输出，并收到会话警告或模型回退提示。新版还允许 ACP 重连时调整工作区根目录的顺序，并修复部分 RAG 处理问题。
 
-分类：开源；状态：框架支持已合并，权重许可有限制；原文日期：2026-12-29。
+分类：开源；状态：版本已发布；原文日期：2026-12-30。
 
-来源：[vLLM-Omni 合并记录](https://github.com/vllm-project/vllm-omni/pull/13235)
-来源：[SGLang 合并记录](https://github.com/sgl-project/sglang/pull/62561)
-来源：[vLLM 技术说明](https://vllm.ai/blog/2026-12-29-magi2-day0)
-来源：[MAGI-2 权重许可](https://huggingface.co/sand-ai/MAGI-2/blob/43a3c128df8df62625dde2742306ce401c3cef34/LICENSE)
+来源：[Docker Agent 发布说明](https://github.com/docker/docker-agent/releases/tag/v1.175.0)
 
-### 4. LangChain core 1.9.8 修复消息字典转换时的字段归属
+### 4. Deliverz.AI 推出物流智能体，操作需人工确认
 
-![消息字段如何转换。输入：消息字典，convert_to_messages 解析顶层字段；已声明：消息构造器，例如 usage_metadata 交给目标消息类；其他字段：additional_kwargs，未知字段合并；已有嵌套字段不提升](https://caixypromise.github.io/seven-tech-newsroom/assets/visuals/langchain-core-198-20261229.svg)
+![查询与人工确认流程。查询：运营数据，读取获授权的实时与历史记录；准备：生成请求，根据自然语言准备配送操作；确认：人工确认，首版操作需要人员确认](https://caixypromise.github.io/seven-tech-newsroom/assets/visuals/deliverz-quailo-20261230.svg)
 
-顶层字段按目标消息类处理；嵌套的旧字段不会自动提升。
+来自公司对首版的描述；9,000 多次配送属于此前的底层平台。
 
-LangChain core 1.9.8 修复 convert_to_messages 对已声明字段的处理，避免把用量等字段误放入 additional_kwargs。
+Gix 宣布旗下 Deliverz.AI 推出 Quailo AI，可查询物流数据并准备待确认的操作。公司称其底层平台此前已在 Sheba 医疗中心使用。
 
-LangChain 12 月 29 日发布 core 1.9.8。版本修复了 convert_to_messages 转换消息字典时的字段归属：消息类声明的顶层字段现在会传给构造器，其他字段仍合并到 additional_kwargs。
+Gix Internet 12 月 30 日宣布，旗下 Deliverz.AI 推出 Quailo AI。该功能接入现有物流调度平台，允许获授权的人员用自然语言查询实时或历史数据，并准备配送请求供人工确认。
 
-维护者举例说，先前 AIMessage 序列化后再转换，usage_metadata 可能留在 additional_kwargs 中，消息对象上的用量字段反而为空。现在无效字段值会触发 ValidationError；已嵌套在 additional_kwargs 中的旧字段不会自动提升到顶层。
+公司称，底层平台此前在 Sheba 医疗中心支持了超过 9,000 次内部配送。这个数字来自新功能推出前的记录，不能视为 Quailo AI 的使用量。首版操作需人工确认，部署取决于站点启用、权限及适用的数据处理审批。
 
-分类：开源；状态：版本已发布；原文日期：2026-12-29。
+分类：产品；状态：公司宣布推出，按站点启用；原文日期：2026-12-30。
 
-来源：[LangChain core 发布记录](https://github.com/langchain-ai/langchain/releases/tag/langchain-core%3D%3D1.9.8)
-来源：[LangChain 修复记录](https://github.com/langchain-ai/langchain/pull/42696)
+来源：[Gix Internet 公告](https://www.globenewswire.com/news-release/2026/12/30/3428497/0/en/gix-internet-subsidiary-deliverz-ai-introduces-its-first-agentic-ai-for-physical-operations-in-hospitals-and-industrial-campuses.html)
 
-### 5. RTS-Bench 比较模型保存笔记后的复测与迁移
+### 5. Sharon AI 公布 10.6 MW GPU 算力合同，预付款尚属约定
 
-![首次成功后的对照。起点：首次成功，在相同已解题状态比较笔记条件；对照：对应或乱序笔记，两类笔记长度匹配，每次清空历史；观察：五次复测，两款 Qwen 有收益，Phi 合并结果不确定](https://caixypromise.github.io/seven-tech-newsroom/assets/visuals/rts-bench-memory-repeatability-20261229.svg)
+![容量、期限与付款约定。算力容量：约 10.6 MW，GPU 计算容量；合同期限：4.75 年，合同总值约 9.2 亿美元；预付款：25%，约 2.3 亿美元，须由客户预付](https://caixypromise.github.io/seven-tech-newsroom/assets/visuals/sharon-ai-gpu-contract-20261230.svg)
 
-实验设计来自论文；复测与变体迁移分别评估。
+金额来自公司公告；预付款为合同约定，公告未确认到账。
 
-研究者用 RTS-Bench 区分任务首次成功后的重复作答和变体迁移；两款 Qwen 模型在特定笔记对照中出现复测收益。
+Sharon AI 宣布与一家美国 AI 公司签订 4.75 年算力协议，涉及约 10.6 MW，合同总值约 9.2 亿美元。
 
-RTS-Bench 论文列入 arXiv 12 月 29 日的新论文列表。研究者在模型首次解题成功后保存状态，每次清空历史，再随机比较保留任务笔记、使用等长乱序笔记等条件。论文于 12 月 28 日提交。
+Sharon AI 12 月 30 日宣布，与一家未具名的美国 AI 公司签订 GPU 算力协议，期限为 4.75 年，涉及约 10.6 MW 容量。公司称合同总值约 9.2 亿美元，按期限平均每年约 1.93 亿美元。
 
-作者报告，在五次复测中，两款 Qwen 模型使用对应任务笔记时比使用等长乱序笔记更容易重复成功；Phi-4-mini 的合并结果尚不确定。对其他记忆策略和变体的比较没有给出同样稳定的优势，结果限于论文测试的模型与任务。
+按公告，客户须预付合同金额的 25%，约 2.3 亿美元；Sharon AI 预计将款项用于偿还为相关集群融资的高级债务。公告未称这笔预付款已经到账，合同总值也不等于已确认收入。
 
-分类：研究；状态：论文已公开，结果为作者实验；原文日期：2026-12-29。
+分类：基础设施；状态：公司宣布签约；原文日期：2026-12-30。
 
-来源：[RTS-Bench 论文](https://arxiv.org/abs/2612.45009v1)
-来源：[arXiv 新论文列表](https://arxiv.org/list/cs.AI/new)
-来源：[arXiv 公告时间规则](https://info.arxiv.org/help/availability.html)
-
-### 6. Wolters Kluwer 完成收购临床决策支持公司 AgileMD
-
-![签约与交割。11 月 13 日：宣布签约，AgileMD 公布收购协议；12 月 29 日：完成交割，Wolters Kluwer Health 确认收购完成](https://caixypromise.github.io/seven-tech-newsroom/assets/visuals/wolters-kluwer-agilemd-close-20261229.svg)
-
-时间来自双方公告；产品整合进度未披露。
-
-Wolters Kluwer Health 宣布完成对 AgileMD 的收购。双方在 11 月公布签约，AgileMD 的产品面向临床流程和住院风险监测。
-
-Wolters Kluwer Health 12 月 29 日宣布完成收购 AgileMD。双方此前于 11 月 13 日公布签约；这次公告确认交易已交割。
-
-AgileMD 在签约公告中介绍，Clinical Pathways 可把本地临床指南嵌入电子健康记录，eCART 用于持续评估住院患者的恶化风险。双方此前提出将这些能力与 UpToDate 结合；完成交割的公告没有说明整合产品已经上线。
-
-分类：产业；状态：交易已完成，整合效果未披露；原文日期：2026-12-29。
-
-来源：[Wolters Kluwer 新闻稿](https://www.globenewswire.com/news-release/2026/12/29/3428170/0/en/wolters-kluwer-completes-acquisition-of-clinical-decision-support-platform-agilemd.html)
-来源：[AgileMD 签约公告](https://www.agilemd.com/post/agilemd-joins-wolters-kluwer)
+来源：[Sharon AI 公告](https://www.prnewswire.com/news-releases/sharon-ai-signs-us920-million-gpu-contract-for-10-6-mw-over-4-75-years-302976349.html)
 
 ## GitHub 今日关注
 
-采集时间：2026-12-30 08:00 UTC+8。数值沿用 GitHub 页面原样显示的 “stars today” 标签，不宣称为北京时间滚动 24 小时数据。
+采集时间：2026-12-31 08:00 UTC+8。数值沿用 GitHub 页面原样显示的 “stars today” 标签，不宣称为北京时间滚动 24 小时数据。
 
-1. [0x0funky/agent-sprite-forge](https://github.com/0x0funky/agent-sprite-forge) · 2,086 stars today · 12,964 total Stars · 1,070 forks
-2. [BitterSecurity/Decepticon](https://github.com/BitterSecurity/Decepticon) · 2,508 stars today · 30,350 total Stars · 5,339 forks
-3. [Thysrael/Horizon](https://github.com/Thysrael/Horizon) · 1,197 stars today · 23,744 total Stars · 3,069 forks
-4. [thisnick/agent-wechat](https://github.com/thisnick/agent-wechat) · 1,877 stars today · 5,106 total Stars · 2,115 forks
-5. [shinyobjectz/raea](https://github.com/shinyobjectz/raea) · 295 stars today · 7,747 total Stars · 593 forks
+1. [cursor/plugins](https://github.com/cursor/plugins) · 2,574 stars today · 32,611 total Stars · 3,445 forks
+2. [0x0funky/agent-sprite-forge](https://github.com/0x0funky/agent-sprite-forge) · 2,326 stars today · 14,737 total Stars · 1,188 forks
+3. [mattpocock/skills](https://github.com/mattpocock/skills) · 1,689 stars today · 362,352 total Stars · 30,640 forks
+4. [OpenBMB/VoxCPM](https://github.com/OpenBMB/VoxCPM) · 495 stars today · 46,671 total Stars · 5,283 forks
+5. [pbakaus/impeccable](https://github.com/pbakaus/impeccable) · 1,065 stars today · 133,977 total Stars · 8,202 forks
 
 榜单来源：[https://github.com/trending?since=daily](https://github.com/trending?since=daily)。
 
-**0x0funky/agent-sprite-forge**：为编码智能体提供生成二维角色、动作和地图的技能。 适合：适合用智能体快速制作二维游戏素材原型。 项目原始资料：[项目文档](https://github.com/0x0funky/agent-sprite-forge/blob/main/README.md)。
+**cursor/plugins**：Cursor 官方插件仓库包含插件清单、技能、规则和 MCP 配置。 适合：适合核对 Cursor 插件的目录结构和编写示例。 项目原始资料：[项目文档](https://github.com/cursor/plugins/blob/main/README.md)。
 
-**Thysrael/Horizon**：从多源收集资讯并用模型筛选、去重和生成中英日报。 适合：适合搭建个人技术资讯雷达。 项目原始资料：[项目文档](https://github.com/Thysrael/Horizon/blob/main/README.md)。
+**0x0funky/agent-sprite-forge**：项目提供让编码智能体生成二维游戏角色、动作和地图的技能。 适合：适合制作可在浏览器试玩的二维游戏素材原型。 项目原始资料：[项目文档](https://github.com/0x0funky/agent-sprite-forge/blob/main/README.md)。
 
 **历史归档**
 
+- [2026-12-31 · 千问更新图像编辑，开源工具扩展智能体运行能力](archive/2026-12-31.md)
 - [2026-12-30 · 语音模型开放权重，Google 披露测试环境入侵](archive/2026-12-30.md)
 - [2026-12-29 · WEX 公开智能体网关实践，AI 法草案进入初审](archive/2026-12-29.md)
 - [2026-12-28 · OpenAI 公开 BSD 手稿，智能体与推理工具更新](archive/2026-12-28.md)
