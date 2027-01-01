@@ -24813,6 +24813,382 @@
       ],
       "corrections": [],
       "publication_precision": "date"
+    },
+    {
+      "id": "qwen-audio-4-launch-20261231",
+      "category": "模型",
+      "title": "千问发布 Audio 4，实时语音可边对话边委派任务",
+      "summary": "千问发布 Live、ASR 和 TTS 三类语音模型。Live 支持双向语音交互，并可把任务交给应用或后台模型处理。",
+      "body": [
+        "千问团队 12 月 31 日发布 Qwen-Audio-4 系列，分别面向实时对话、语音识别和语音合成。Live 可以同时听和说，团队表示用户能在对话期间补充指令或调整任务。ASR 用于转写，流式说话人区分功能需获邀使用。TTS 则把音色和表达风格分开控制。",
+        "上一代 Qwen-Audio-3.1-Live 已支持双向对话。新版文档把任务处理分为由应用执行和由云端调用后台模型两种方式，并提供待机与恢复设置。开发者接入 4 代时要使用新的 Live 接口路径，按文档配置任务委派方式；旧版 realtime 路径仍可用，但文档称其不再维护。",
+        "千问称 ASR 覆盖 153 种语言，TTS 覆盖 138 种。QwenCloud 将 Live 列为新加坡和北京可接入的服务，实际调用需要对应地域的密钥。语言覆盖和实时效果仍需用目标口音、重叠发言与工具调用场景实测，发布声明没有给出逐语言的独立测试结果。"
+      ],
+      "facts": [
+        "千问宣布 Live、ASR、TTS 三类模型，称 ASR 和 TTS 分别支持 153 和 138 种语言；流式说话人区分需获邀。",
+        "4 代 Live 文档列出应用或后台模型处理任务的方式；3.1 已支持双向对话。",
+        "Live 在新加坡和北京提供服务，旧 realtime 路径不再维护。"
+      ],
+      "context": "语言数量为千问发布口径，流式说话人区分需获邀；区域与接口以文档为准。",
+      "status": "服务已列出，覆盖数字为厂商说明",
+      "published_at": "2026-12-31",
+      "publication_precision": "date",
+      "source_event_time": "2026-12-31T03:00:21.562Z",
+      "sources": [
+        {
+          "publisher": "千问官方公告",
+          "url": "https://x.com/Alibaba_Qwen/status/2138470285439598687",
+          "published_at": "2026-12-31",
+          "accessed_at": "2027-01-01T00:06:58.503479+00:00",
+          "title": "千问发布 Audio 4，实时语音可边对话边委派任务"
+        },
+        {
+          "publisher": "QwenCloud Live 文档",
+          "url": "https://docs.qwencloud.com/developer-guides/speech/qwen-audio-live",
+          "published_at": null,
+          "accessed_at": "2027-01-01T00:06:58.503479+00:00",
+          "title": "千问发布 Audio 4，实时语音可边对话边委派任务"
+        },
+        {
+          "publisher": "QwenCloud ASR 文档",
+          "url": "https://docs.qwencloud.com/models/qwen-audio-4-asr-streaming",
+          "published_at": null,
+          "accessed_at": "2027-01-01T00:06:58.503479+00:00",
+          "title": "千问发布 Audio 4，实时语音可边对话边委派任务"
+        },
+        {
+          "publisher": "QwenCloud TTS 文档",
+          "url": "https://docs.qwencloud.com/models/qwen-audio-4-tts",
+          "published_at": null,
+          "accessed_at": "2027-01-01T00:06:58.503479+00:00",
+          "title": "千问发布 Audio 4，实时语音可边对话边委派任务"
+        },
+        {
+          "publisher": "QwenCloud Live 接口概览",
+          "url": "https://docs.qwencloud.com/api-reference/qwen-audio-live/overview",
+          "published_at": null,
+          "accessed_at": "2027-01-01T00:06:58.503479+00:00",
+          "title": "千问发布 Audio 4，实时语音可边对话边委派任务"
+        }
+      ],
+      "graphic": {
+        "layout": "specs",
+        "theme": "violet",
+        "eyebrow": "QWEN-AUDIO-4",
+        "title": "三类语音服务的分工",
+        "caption": "功能与语言覆盖来自千问；数字为厂商公布的覆盖数量。",
+        "source_refs": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "items": [
+          {
+            "label": "实时对话",
+            "value": "Live",
+            "detail": "双向语音，支持任务委派"
+          },
+          {
+            "label": "语音识别",
+            "value": "ASR · 153 种",
+            "detail": "流式说话人区分需获邀"
+          },
+          {
+            "label": "语音合成",
+            "value": "TTS · 138 种",
+            "detail": "音色与表达风格分别控制"
+          }
+        ]
+      },
+      "issue_date": "2027-01-01",
+      "discovered_at": "2027-01-01T00:32:28.560955+00:00",
+      "verified_at": "2027-01-01T00:32:28.560955+00:00",
+      "visual": "grid",
+      "tags": [
+        "模型"
+      ],
+      "corrections": []
+    },
+    {
+      "id": "llama-cpp-130-20261231",
+      "category": "开源",
+      "title": "llama.cpp 1.3.0 增加模型支持与磁盘层专家缓存",
+      "summary": "llama.cpp 发布 1.3.0，加入多种模型支持，并扩展混合专家模型缓存、服务端提示缓存和预分词实现。",
+      "body": [
+        "llama.cpp 12 月 31 日发布 1.3.0，列出 GLM-5.4、Mistral NemoChonk Nano/Flash 和 Microsoft Aion Instruct 等模型的支持。版本也更新了 ggml，调整了本地推理和服务端接口。",
+        "面向混合专家模型，维护者加入可由磁盘支撑的主机缓存、预热和自动适配选项，并提供按需启用的 BF16 激活及稀疏 KV 卸载。服务端新增持久提示缓存选项，预分词改用专用引擎。实际收益取决于模型、硬件与存储配置，发布说明没有给出统一的加速比例。"
+      ],
+      "facts": [
+        "1.3.0 发布说明列出 GLM-5.4、NemoChonk Nano/Flash、Aion Instruct 等支持。",
+        "增加磁盘支撑的主机 MoE 缓存、预热与自动适配；BF16 激活为可选。",
+        "服务端加入持久提示缓存选项，使用专用 BPE 预分词引擎。"
+      ],
+      "context": "功能来自维护者发布说明；不同设备上的吞吐与延迟未在本文实测。",
+      "status": "正式版本已发布",
+      "published_at": "2026-12-31",
+      "publication_precision": "date",
+      "source_event_time": "2026-12-31T14:33:09Z",
+      "sources": [
+        {
+          "publisher": "llama.cpp 1.3.0 发布说明",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/v1.3.0",
+          "published_at": "2026-12-31",
+          "accessed_at": "2027-01-01T00:06:58.503479+00:00",
+          "title": "llama.cpp 1.3.0 增加模型支持与磁盘层专家缓存"
+        }
+      ],
+      "graphic": {
+        "layout": "specs",
+        "theme": "blue",
+        "eyebrow": "LLAMA.CPP 1.3.0",
+        "title": "本地推理的三处更新",
+        "caption": "功能依据维护者发布说明，硬件效果需要分别测量。",
+        "source_refs": [
+          0
+        ],
+        "items": [
+          {
+            "label": "模型支持",
+            "value": "GLM-5.4 等",
+            "detail": "新增多个架构的支持"
+          },
+          {
+            "label": "专家缓存",
+            "value": "磁盘主机层",
+            "detail": "可预热并自动适配"
+          },
+          {
+            "label": "服务端",
+            "value": "持久提示缓存",
+            "detail": "新增可选缓存方式"
+          }
+        ]
+      },
+      "issue_date": "2027-01-01",
+      "discovered_at": "2027-01-01T00:32:28.560955+00:00",
+      "verified_at": "2027-01-01T00:32:28.560955+00:00",
+      "visual": "grid",
+      "tags": [
+        "开源"
+      ],
+      "corrections": []
+    },
+    {
+      "id": "vllm-omni-0360-20261231",
+      "category": "开源",
+      "title": "vLLM-Omni 0.36 增加实验性全双工服务",
+      "summary": "vLLM-Omni 0.36.0 支持 MiniCPM-o 5.5 的轮流与全双工服务，并扩展实时转写、翻译和视频接口。",
+      "body": [
+        "vLLM-Omni 12 月 31 日发布 0.36.0。项目将 MiniCPM-o 5.5 的轮流对话和全双工服务列为实验性支持，同时将自回归和生成阶段的异步调度统一到 Model Runner V2，扩散阶段仍用专用运行器。发布说明称，本版合并 1,055 项变更，来自 269 位贡献者。",
+        "部分模型的实时接口增加转写和中英同时翻译，Vidu S3 Mini、Pro 的视频流水线也可通过实时视频端点流式输出。项目给出的 MiniCPM-o 5.5 默认双工配置允许 16 个会话、上下文为 32,768 token；单独的 H200 配置将上限提高到 32 个。H200 的 32 会话为配置上限，实际容量仍需在该硬件上验证。"
+      ],
+      "facts": [
+        "0.36.0 发布说明将 MiniCPM-o 5.5 的双工服务标为实验性。",
+        "发布说明称合并 1,055 项变更，涉及 269 位贡献者。",
+        "默认双工配置 16 会话、32,768 token 上下文，H200 配置上限 32 会话，未独立实测。"
+      ],
+      "context": "会话上限是发布说明中的配置值，不代表任意硬件的实测吞吐。",
+      "status": "正式版本已发布，双工支持为实验性",
+      "published_at": "2026-12-31",
+      "publication_precision": "date",
+      "source_event_time": "2026-12-31T09:51:10Z",
+      "sources": [
+        {
+          "publisher": "vLLM-Omni 0.36.0 发布说明",
+          "url": "https://github.com/vllm-project/vllm-omni/releases/tag/v0.36.0",
+          "published_at": "2026-12-31",
+          "accessed_at": "2027-01-01T00:06:58.503479+00:00",
+          "title": "vLLM-Omni 0.36 增加实验性全双工服务"
+        },
+        {
+          "publisher": "vLLM-Omni 双工支持合并请求",
+          "url": "https://github.com/vllm-project/vllm-omni/pull/13432",
+          "published_at": null,
+          "accessed_at": "2027-01-01T00:09:16.827937+00:00",
+          "title": "vLLM-Omni 0.36 增加实验性全双工服务"
+        }
+      ],
+      "graphic": {
+        "layout": "specs",
+        "theme": "teal",
+        "eyebrow": "VLLM-OMNI 0.36.0",
+        "title": "双工配置与实时接口",
+        "caption": "会话数来自项目的 MiniCPM-o 5.5 配置，不是吞吐测试。",
+        "source_refs": [
+          0,
+          1
+        ],
+        "items": [
+          {
+            "label": "默认双工",
+            "value": "16 个会话",
+            "detail": "上下文 32,768 token"
+          },
+          {
+            "label": "H200 配置",
+            "value": "32 个会话",
+            "detail": "H200 配置上限，需实测"
+          },
+          {
+            "label": "实时接口",
+            "value": "转写与翻译",
+            "detail": "MiniCPM-o 5.5 支持仍属实验性"
+          }
+        ]
+      },
+      "issue_date": "2027-01-01",
+      "discovered_at": "2027-01-01T00:32:28.560955+00:00",
+      "verified_at": "2027-01-01T00:32:28.560955+00:00",
+      "visual": "grid",
+      "tags": [
+        "开源"
+      ],
+      "corrections": []
+    },
+    {
+      "id": "hermes-agent-canary-20261231",
+      "category": "开源",
+      "title": "Hermes Agent 发布桌面端 Canary，加入库内文本搜索",
+      "summary": "Hermes Agent 发布 1.1.2 的 Canary 构建，桌面端可按需搜索库内符合条件的文本文件。",
+      "body": [
+        "Nous Research 12 月 31 日发布 Hermes Agent 1.1.2 的 Canary 构建。更新说明列出桌面端按需搜索库内符合条件的文本文件、在应用内浏览器处理登录弹窗和新标签，以及保存文件后保留编辑器等改动。",
+        "发布页提供 Apple Silicon macOS 的 DMG，以及 Windows ARM64、x64 的 MSIX。原生冒烟表将 macOS 的 DMG 和 ZIP、两种 Windows MSIX 的安装与聊天检查标为通过。此次为 Canary 预览构建，检查结果来自维护者；文本搜索只覆盖已索引的文本文件，仍需在目标环境中验证。"
+      ],
+      "facts": [
+        "Canary 1.1.2 列出桌面库内符合条件的文本文件搜索、浏览器登录弹窗与编辑器改动。",
+        "下载表链接 macOS ARM64 DMG，以及 Windows ARM64 和 x64 MSIX。",
+        "原生冒烟表将 macOS DMG+ZIP 和两种 Windows MSIX 的安装与聊天检查标为通过。"
+      ],
+      "context": "这是 Canary 构建；原生冒烟状态由项目报告，搜索仅限已索引的文本文件。",
+      "status": "Canary 预览已发布",
+      "published_at": "2026-12-31",
+      "publication_precision": "date",
+      "source_event_time": "2026-12-31T07:29:54Z",
+      "sources": [
+        {
+          "publisher": "Hermes Agent Canary 发布说明",
+          "url": "https://github.com/NousResearch/hermes-agent/releases/tag/canary.20261231T064742Z-v1.1.2",
+          "published_at": "2026-12-31",
+          "accessed_at": "2027-01-01T00:06:58.503479+00:00",
+          "title": "Hermes Agent 发布桌面端 Canary，加入库内文本搜索"
+        },
+        {
+          "publisher": "Hermes Agent 文本搜索合并请求",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/179953",
+          "published_at": null,
+          "accessed_at": "2027-01-01T00:09:56.890529+00:00",
+          "title": "Hermes Agent 发布桌面端 Canary，加入库内文本搜索"
+        }
+      ],
+      "graphic": {
+        "layout": "specs",
+        "theme": "amber",
+        "eyebrow": "HERMES AGENT CANARY",
+        "title": "桌面端搜索与安装检查",
+        "caption": "功能和冒烟状态来自维护者的 Canary 发布说明。",
+        "source_refs": [
+          0,
+          1
+        ],
+        "items": [
+          {
+            "label": "库文件",
+            "value": "按需搜索",
+            "detail": "限已索引的合格文本文件"
+          },
+          {
+            "label": "应用内浏览器",
+            "value": "登录弹窗",
+            "detail": "支持新标签处理"
+          },
+          {
+            "label": "安装检查",
+            "value": "Passed",
+            "detail": "发布页列出原生安装与聊天检查"
+          }
+        ]
+      },
+      "issue_date": "2027-01-01",
+      "discovered_at": "2027-01-01T00:32:28.560955+00:00",
+      "verified_at": "2027-01-01T00:32:28.560955+00:00",
+      "visual": "grid",
+      "tags": [
+        "开源"
+      ],
+      "corrections": []
+    },
+    {
+      "id": "grok-5-select-beta-20261231",
+      "category": "模型",
+      "title": "马斯克称 Grok 5 测试版向少量用户开放",
+      "summary": "马斯克称 Grok 5 beta 已向少量用户开放以收集反馈，尚未公开工程测试的具体分数或普遍接入方式。",
+      "body": [
+        "马斯克在 12 月 31 日的 X 帖文中称，新模型可以叫作 Grok 5，测试版已向少量用户开放，目的是收集仍需改进之处的反馈。他同时称，模型在部分 Tesla 和 SpaceX 的真实工程基准上超过已公开的前沿模型。",
+        "帖文没有列出任务、对照模型、分数或测试方法，也没有公布公开申请入口、API 价格和全面开放日期。现阶段只能确认这是马斯克对有限测试的表述，无法据此判断模型在其他任务上的表现。"
+      ],
+      "facts": [
+        "马斯克称 Grok 5 beta 已向少量用户开放以收集反馈。",
+        "有关工程基准领先的说法未附任务、对照模型、分数或方法。",
+        "帖文未给出公开申请入口、API 价格或全面开放日期。"
+      ],
+      "context": "有限测试和性能均为马斯克的表述，未获得可复核的独立分数。",
+      "status": "有限测试由马斯克宣布",
+      "published_at": "2026-12-31",
+      "publication_precision": "date",
+      "source_event_time": "2026-12-31T01:01:31.961Z",
+      "sources": [
+        {
+          "publisher": "马斯克在 X 的公告",
+          "url": "https://x.com/elonmusk/status/2138440381725319215",
+          "published_at": "2026-12-31",
+          "accessed_at": "2027-01-01T00:06:58.503479+00:00",
+          "title": "马斯克称 Grok 5 测试版向少量用户开放"
+        },
+        {
+          "publisher": "BSCN 报道",
+          "url": "https://bsc.news/news/musk-grok-5-beta-select-users",
+          "published_at": "2026-12-31",
+          "accessed_at": "2027-01-01T00:06:58.503479+00:00",
+          "title": "马斯克称 Grok 5 测试版向少量用户开放"
+        }
+      ],
+      "graphic": {
+        "layout": "specs",
+        "theme": "teal",
+        "eyebrow": "GROK 5 BETA",
+        "title": "开放范围与待核实项目",
+        "caption": "开放范围来自马斯克帖文；未公布可复核的工程测试数据。",
+        "source_refs": [
+          0,
+          1
+        ],
+        "items": [
+          {
+            "label": "测试范围",
+            "value": "少量用户",
+            "detail": "马斯克称用于收集反馈"
+          },
+          {
+            "label": "工程基准",
+            "value": "未公布分数",
+            "detail": "未列任务与对照模型"
+          },
+          {
+            "label": "公开接入",
+            "value": "时间未公布",
+            "detail": "帖文未给出申请入口或价格"
+          }
+        ]
+      },
+      "issue_date": "2027-01-01",
+      "discovered_at": "2027-01-01T00:32:28.560955+00:00",
+      "verified_at": "2027-01-01T00:32:28.560955+00:00",
+      "visual": "grid",
+      "tags": [
+        "模型"
+      ],
+      "corrections": []
     }
   ],
   "issues": [
@@ -26687,7 +27063,121 @@
       "updated_at": "2026-12-31T00:51:57.325366+00:00",
       "kind": "每日精选",
       "metric_snapshot": "data/issues/2026-12-31.json"
+    },
+    {
+      "date": "2027-01-01",
+      "title": "千问更新语音服务，开源推理工具扩展多模态支持",
+      "dek": "千问发布 Audio 4；llama.cpp 与 vLLM-Omni 更新推理支持。Hermes Agent 发布 Canary，Grok 5 测试范围由马斯克公布。",
+      "coverage": "2026-12-31 08:00 之后至 2027-01-01 08:00（Asia/Singapore）",
+      "lead_ids": [
+        "qwen-audio-4-launch-20261231"
+      ],
+      "presentation": {
+        "schema_version": 1,
+        "deep_dive": {
+          "event_id": "qwen-audio-4-launch-20261231",
+          "what_changed": "3.1 Live 已支持双向对话。4 代文档列出应用与后台模型两种任务处理方式，提供新的 Live 接口及待机恢复设置。",
+          "who_can_use": "QwenCloud 列出新加坡和北京服务，开发者需使用对应地域密钥，并配置任务委派方式。",
+          "unverified": "语言数量来自千问，尚缺逐语言及真实多人交谈的独立验证；业务工具调用和中断恢复也需在目标场景测试。"
+        },
+        "brief_event_ids": [
+          "llama-cpp-130-20261231",
+          "vllm-omni-0360-20261231",
+          "hermes-agent-canary-20261231",
+          "grok-5-select-beta-20261231"
+        ],
+        "github_trending": {
+          "schema_version": 1,
+          "status": "available",
+          "source_url": "https://github.com/trending?since=daily",
+          "collected_at": "2027-01-01T00:02:20.451981+00:00",
+          "stats_scope": "GitHub page label: stars today",
+          "entries": [
+            {
+              "rank": 1,
+              "repository": "0x0funky/agent-sprite-forge",
+              "url": "https://github.com/0x0funky/agent-sprite-forge",
+              "description": "Agent skills that turn a request into 2D game art: characters, moves, maps, and now whole games you can play in the browser.",
+              "language": "Python",
+              "stars_today": 1260,
+              "stats_label": "1,260 stars today",
+              "total_stars": 15922,
+              "forks": 1288
+            },
+            {
+              "rank": 2,
+              "repository": "mattpocock/skills",
+              "url": "https://github.com/mattpocock/skills",
+              "description": "Skills for Real Engineers. Straight from my .agents directory.",
+              "language": "Shell",
+              "stars_today": 1489,
+              "stats_label": "1,489 stars today",
+              "total_stars": 363584,
+              "forks": 30739
+            },
+            {
+              "rank": 3,
+              "repository": "KeygraphHQ/shannon",
+              "url": "https://github.com/KeygraphHQ/shannon",
+              "description": "Shannon is an AI pentester for web applications and APIs. It analyzes your source code, identifies attack vectors, and executes real exploits to prove vulnerabilities before they reach production.",
+              "language": "TypeScript",
+              "stars_today": 207,
+              "stats_label": "207 stars today",
+              "total_stars": 55990,
+              "forks": 6609
+            },
+            {
+              "rank": 4,
+              "repository": "opendatalab/MinerU",
+              "url": "https://github.com/opendatalab/MinerU",
+              "description": "Transforms complex documents like PDFs and Office docs into LLM-ready markdown/JSON for your Agentic workflows.",
+              "language": "Python",
+              "stars_today": 968,
+              "stats_label": "968 stars today",
+              "total_stars": 90562,
+              "forks": 7270
+            },
+            {
+              "rank": 5,
+              "repository": "soxoj/maigret",
+              "url": "https://github.com/soxoj/maigret",
+              "description": "🕵️‍♂️ Collect a dossier on a person by username from 30K websites",
+              "language": "Python",
+              "stars_today": 152,
+              "stats_label": "152 stars today",
+              "total_stars": 42921,
+              "forks": 3573
+            }
+          ],
+          "featured": [
+            {
+              "repository": "0x0funky/agent-sprite-forge",
+              "evidence_url": "https://github.com/0x0funky/agent-sprite-forge/blob/main/README.md",
+              "use_case": "项目提供给编码智能体使用的技能，用文字需求制作二维游戏角色、动作和地图。",
+              "best_fit": "适合制作二维游戏素材和可在浏览器试玩的原型。"
+            },
+            {
+              "repository": "opendatalab/MinerU",
+              "evidence_url": "https://github.com/opendatalab/MinerU/blob/master/README.md",
+              "use_case": "MinerU 可解析 PDF 和办公文档，提取文字、表格、公式与图像并输出 Markdown 或结构化 JSON。",
+              "best_fit": "适合把扫描文档和复杂版式整理成检索或模型输入。"
+            }
+          ]
+        }
+      },
+      "event_ids": [
+        "qwen-audio-4-launch-20261231",
+        "llama-cpp-130-20261231",
+        "vllm-omni-0360-20261231",
+        "hermes-agent-canary-20261231",
+        "grok-5-select-beta-20261231"
+      ],
+      "number": "049",
+      "published_at": "2027-01-01T00:32:28.560955+00:00",
+      "updated_at": "2027-01-01T00:32:28.560955+00:00",
+      "kind": "每日精选",
+      "metric_snapshot": "data/issues/2027-01-01.json"
     }
   ],
-  "updated_at": "2026-12-31T00:51:57.325366+00:00"
+  "updated_at": "2027-01-01T00:32:28.560955+00:00"
 }
