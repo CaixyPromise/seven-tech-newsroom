@@ -4,145 +4,145 @@
 
 [访问网站](https://caixypromise.github.io/seven-tech-newsroom/) · [RSS](https://caixypromise.github.io/seven-tech-newsroom/feed.xml) · [源码仓库](https://github.com/CaixyPromise/seven-tech-newsroom) · [作者主页](https://github.com/CaixyPromise) · [运行说明](OPERATIONS.md)
 
-最近一期：2027-01-01。共 49 期、357 条独立记录；按实际发布状态与来源标时。
+最近一期：2027-01-02。共 50 期、362 条独立记录；按实际发布状态与来源标时。
 
-**最新数据快照**：2027-01-01 08:01 UTC+8。OpenRouter 页面标记截至 2026-12-31，用量窗口为 2026-12-31 00:00 至 2027-01-01 00:00 UTC，共 24 个完整小时。
+**最新数据快照**：2027-01-02 08:08 UTC+8；OpenRouter 页面标记截至 2027-01-01，用量窗口为 2027-01-01 00:00 至 2027-01-02 00:00 UTC，共 24 个完整小时。
 
 | 观察项 | 最新观测 | 范围 |
 | --- | --- | --- |
 | 模型基本费估算 | $0.001 · DeepSeek V4.1 Flash 1017 | 7 个选定模型，10K 输入 + 2K 输出 Token |
-| 平台单日用量 | 约 17.7T Token · DeepSeek V4.1 Flash 1214 | OpenRouter 页面标记 2026-12-31，最近 24 个完整小时 |
-| 开源关注 | 192,063 Stars · ollama/ollama | 本站固定跟踪的 6 个项目 |
-| 文本模型下载 | 24,506,005 · openai-community/gpt2 | HF 文本生成类，近 30 日滚动量 |
+| 平台单日用量 | 约 16.6T Token · DeepSeek V4.1 Flash 1214 | OpenRouter 页面标记 2027-01-01，最近 24 个完整小时 |
+| 开源关注 | 192,153 Stars · ollama/ollama | 本站固定跟踪的 6 个项目 |
+| 文本模型下载 | 23,854,738 · openai-community/gpt2 | HF 文本生成类，近 30 日滚动量 |
 
-来源：[OpenRouter 模型目录](https://openrouter.ai/api/v1/models)、[OpenRouter 日榜](https://openrouter.ai/rankings?view=day)、[GitHub Repository API](https://docs.github.com/en/rest/repos/repos#get-a-repository)、[Hugging Face Hub](https://huggingface.co/docs/hub/en/api)。OpenRouter 日榜数据按 CC BY 4.0 署名。
+来源：[OpenRouter 模型目录](https://openrouter.ai/api/v1/models)、[OpenRouter 日榜](https://openrouter.ai/rankings)、[GitHub Repository API](https://docs.github.com/en/rest/repos/repos#get-a-repository)、[Hugging Face Hub](https://huggingface.co/docs/hub/en/api)。OpenRouter 日榜数据按 CC BY 4.0 署名。
 
-## 最新一期 · 2027-01-01
+## 最新一期 · 2027-01-02
 
-**千问更新语音服务，开源推理工具扩展多模态支持**
+**Arcee 发布循环基座模型，开源智能体更新会话与工作流**
 
-千问发布 Audio 4；llama.cpp 与 vLLM-Omni 更新推理支持。Hermes Agent 发布 Canary，Grok 5 测试范围由马斯克公布。
+Arcee 发布 Neo-Flash 和 Neo-Lite；Qwen Code、Hermes Agent、OpenClaw 和 AutoGPT 更新。
 
-每日精选，第 049 期。收录范围：2026-12-31 08:00 之后至 2027-01-01 08:00（Asia/Singapore）。
-实际首次整理：2027-01-01 08:32 UTC+8。
+每日精选，第 050 期。收录范围：2027-01-01 08:00 之后至 2027-01-02 08:00（Asia/Singapore）。
+实际首次整理：2027-01-02 08:14 UTC+8。
 
 ## 本期讲透
 
-### 千问发布 Audio 4，实时语音可边对话边委派任务
+### Arcee 发布 Neo 基座模型，Flash 采用循环层
 
-![三类语音服务的分工。实时对话：Live，双向语音，支持任务委派；语音识别：ASR · 153 种，流式说话人区分需获邀；语音合成：TTS · 138 种，音色与表达风格分别控制](https://caixypromise.github.io/seven-tech-newsroom/assets/visuals/qwen-audio-4-launch-20261231.svg)
+![两款基座的训练与激活规模。Neo-Lite：206B 总参数，每 token 激活 4.07B，训练 65T tokens；Neo-Flash：426B 总参数，单次激活 7.04B，训练 18T tokens；Flash 循环：13.19B 激活量，中间层共运行三遍，计入重复使用](https://caixypromise.github.io/seven-tech-newsroom/assets/visuals/arcee-neo-flash-lite-base-20270101.svg)
 
-功能与语言覆盖来自千问；数字为厂商公布的覆盖数量。
+参数和训练量来自 Arcee；Flash 的循环激活量计入重复计算。
 
-千问发布 Live、ASR 和 TTS 三类语音模型。Live 支持双向语音交互，并可把任务交给应用或后台模型处理。
+Arcee 发布 Neo-Flash-Base 和 Neo-Lite-Base。团队称 Flash 在训练后段引入循环层，Lite 则扩展了训练数据量。
 
-千问团队 12 月 31 日发布 Qwen-Audio-4 系列，分别面向实时对话、语音识别和语音合成。Live 可以同时听和说，团队表示用户能在对话期间补充指令或调整任务。ASR 用于转写，流式说话人区分功能需获邀使用。TTS 则把音色和表达风格分开控制。
+Arcee 在新加坡时间 1 月 2 日 01:00 发布 Neo-Flash-Base 和 Neo-Lite-Base，称它们是 Trinity 之后第二代预训练模型。Flash 有 4260 亿总参数，单次通过激活约 70.4 亿参数；中间层循环后，每个 token 的权重激活量按重复计算约为 131.9 亿。Lite 有 2060 亿总参数，每个 token 激活约 40.7 亿。
 
-上一代 Qwen-Audio-3.1-Live 已支持双向对话。新版文档把任务处理分为由应用执行和由云端调用后台模型两种方式，并提供待机与恢复设置。开发者接入 4 代时要使用新的 Live 接口路径，按文档配置任务委派方式；旧版 realtime 路径仍可用，但文档称其不再维护。
+团队称 Flash 在 18 万亿个 token 的训练中，最后 7.5 万亿 token 使用中间层循环，让这些层共运行三遍，使 48 层模型的有效深度扩至 96 层。训练先使用 64K 上下文，再用 3 万亿 token 做 512K 上下文训练；Lite 的训练量为 65 万亿 token。
 
-千问称 ASR 覆盖 153 种语言，TTS 覆盖 138 种。QwenCloud 将 Live 列为新加坡和北京可接入的服务，实际调用需要对应地域的密钥。语言覆盖和实时效果仍需用目标口音、重叠发言与工具调用场景实测，发布声明没有给出逐语言的独立测试结果。
+这些是基座模型，适合有算力的团队下载权重做评测或继续训练。Arcee 报告了内部评测和训练效率结果，尚不能据此推断对话模型在真实业务中的效果；循环带来的推理成本也需按硬件和任务实测。
 
-**相较之前，变化在哪里？** 3.1 Live 已支持双向对话。4 代文档列出应用与后台模型两种任务处理方式，提供新的 Live 接口及待机恢复设置。
+**相较之前，变化在哪里？** Trinity Large 每次选择 256 个路由专家中的 4 个；Neo-Flash 选择 576 个中的 4 个，并在训练后段加入中间层循环。
 
-**现在谁能用？** QwenCloud 列出新加坡和北京服务，开发者需使用对应地域密钥，并配置任务委派方式。
+**现在谁能用？** 有足够算力的团队可获取基座权重，用于继续训练和评测；它们不是开箱即用的对话产品。
 
-**还有什么没验证？** 语言数量来自千问，尚缺逐语言及真实多人交谈的独立验证；业务工具调用和中断恢复也需在目标场景测试。
+**还有什么没验证？** 训练效率与评测由 Arcee 报告。循环后的推理成本、长上下文和真实业务表现仍需按目标环境独立验证。
 
-分类：模型；状态：服务已列出，覆盖数字为厂商说明；原文日期：2026-12-31。
+分类：模型；状态：已发布基座权重，性能由团队报告；原文日期：2027-01-01。
 
-来源：[千问官方公告](https://x.com/Alibaba_Qwen/status/2138470285439598687)
-来源：[QwenCloud Live 文档](https://docs.qwencloud.com/developer-guides/speech/qwen-audio-live)
-来源：[QwenCloud ASR 文档](https://docs.qwencloud.com/models/qwen-audio-4-asr-streaming)
-来源：[QwenCloud TTS 文档](https://docs.qwencloud.com/models/qwen-audio-4-tts)
-来源：[QwenCloud Live 接口概览](https://docs.qwencloud.com/api-reference/qwen-audio-live/overview)
+来源：[Arcee AI 发布文章](https://www.arcee.ai/blog/introducing-neo-flash-base-and-neo-lite-base)
 
 ## 精选快讯
 
-### 1. llama.cpp 1.3.0 增加模型支持与磁盘层专家缓存
+### 1. Qwen Code 0.36 更新会话设置与权限审批
 
-![本地推理的三处更新。模型支持：GLM-5.4 等，新增多个架构的支持；专家缓存：磁盘主机层，可预热并自动适配；服务端：持久提示缓存，新增可选缓存方式](https://caixypromise.github.io/seven-tech-newsroom/assets/visuals/llama-cpp-130-20261231.svg)
+![会话设置如何生效。输入框：推理强度，托管会话可预览和切换；重载运行时：现有 ACP 会话，忙碌会话可能需空闲后重载；只读命令：按条件审批，询问模式下按规则与路径判断](https://caixypromise.github.io/seven-tech-newsroom/assets/visuals/qwen-code-0360-20270101.svg)
 
-功能依据维护者发布说明，硬件效果需要分别测量。
+版本说明及后续实现区分询问和 Auto 模式；已授权规则会影响审批。
 
-llama.cpp 发布 1.3.0，加入多种模型支持，并扩展混合专家模型缓存、服务端提示缓存和预分词实现。
+Qwen Code 0.36.0 为托管会话加入推理强度控制，并调整 Web Shell 重载和只读命令的审批行为。
 
-llama.cpp 12 月 31 日发布 1.3.0，列出 GLM-5.4、Mistral NemoChonk Nano/Flash 和 Microsoft Aion Instruct 等模型的支持。版本也更新了 ggml，调整了本地推理和服务端接口。
+Qwen Code 1 月 1 日发布 0.36.0。托管会话可在输入框预览和切换推理强度或开关思考；Web Shell 重载运行时可将工作区的权限、审批模式、工具、提供方、钩子和技能设置应用到现有 ACP 会话。忙碌会话可能只应用部分设置，空闲后需再次重载。
 
-面向混合专家模型，维护者加入可由磁盘支撑的主机缓存、预热和自动适配选项，并提供按需启用的 BF16 激活及稀疏 KV 卸载。服务端新增持久提示缓存选项，预分词改用专用引擎。实际收益取决于模型、硬件与存储配置，发布说明没有给出统一的加速比例。
+在逐次询问的权限模式下，未被已有规则覆盖的只读命令若使用未知选项或读取允许范围外的路径，会要求审批。Auto 模式仍放行普通跨工作区读取，但会对已知敏感位置要求确认。带扩展包的外部 Worker 默认可运行后台 Shell 和 Monitor；其他 Worker 的开关仍默认关闭。
 
-分类：开源；状态：正式版本已发布；原文日期：2026-12-31。
+分类：开源；状态：版本已发布；原文日期：2027-01-01。
 
-来源：[llama.cpp 1.3.0 发布说明](https://github.com/ggml-org/llama.cpp/releases/tag/v1.3.0)
+来源：[Qwen Code 0.36.0](https://github.com/QwenLM/qwen-code/releases/tag/v0.36.0)
+来源：[Qwen Code 后台任务默认设置](https://github.com/QwenLM/qwen-code/pull/23474)
+来源：[Qwen Code 会话重载实现](https://github.com/QwenLM/qwen-code/pull/23309)
+来源：[Qwen Code 只读审批实现](https://github.com/QwenLM/qwen-code/pull/23195)
+来源：[Qwen Code Auto 模式审批修订](https://github.com/QwenLM/qwen-code/pull/23281)
 
-### 2. vLLM-Omni 0.36 增加实验性全双工服务
+### 2. Hermes Agent 1.1.3 将本地转写设为默认
 
-![双工配置与实时接口。默认双工：16 个会话，上下文 32,768 token；H200 配置：32 个会话，H200 配置上限，需实测；实时接口：转写与翻译，MiniCPM-o 5.5 支持仍属实验性](https://caixypromise.github.io/seven-tech-newsroom/assets/visuals/vllm-omni-0360-20261231.svg)
+![市场与语音的两项变化。智能体市场：13 个预设，各自保留聊天与设置，例行任务初始暂停；本地转写：75 种语言，团队称按语言下载约 35 MB 模型；已知问题：双窗口显示，消息可能短暂错序或重复显示](https://caixypromise.github.io/seven-tech-newsroom/assets/visuals/hermes-agent-113-stable-20270101.svg)
 
-会话数来自项目的 MiniCPM-o 5.5 配置，不是吞吐测试。
+数量和大小来自发布说明；双窗口显示问题仍存在。
 
-vLLM-Omni 0.36.0 支持 MiniCPM-o 5.5 的轮流与全双工服务，并扩展实时转写、翻译和视频接口。
+Hermes Agent 发布 1.1.3 稳定版，桌面市场新增预设智能体，本地转写成为默认选项。
 
-vLLM-Omni 12 月 31 日发布 0.36.0。项目将 MiniCPM-o 5.5 的轮流对话和全双工服务列为实验性支持，同时将自回归和生成阶段的异步调度统一到 Model Runner V2，扩散阶段仍用专用运行器。发布说明称，本版合并 1,055 项变更，来自 269 位贡献者。
+Hermes Agent 在新加坡时间 1 月 2 日 03:26 发布 1.1.3 稳定版。发布说明称，市场的 Agents 页提供 13 个预设智能体，添加后各自保留聊天和设置；例行任务初始暂停，模型密钥需用户选择才复制。
 
-部分模型的实时接口增加转写和中英同时翻译，Vidu S3 Mini、Pro 的视频流水线也可通过实时视频端点流式输出。项目给出的 MiniCPM-o 5.5 默认双工配置允许 16 个会话、上下文为 32,768 token；单独的 H200 配置将上限提高到 32 个。H200 的 32 会话为配置上限，实际容量仍需在该硬件上验证。
+新版默认使用本地 TinyASR 转写，团队称可识别 75 种语言，按需下载约 35 MB 的语言模型。此前由系统自动指向 Nous 订阅的设置会迁移；用户自行选择的语音引擎保留。发布说明同时列出双窗口打开同一聊天时的短暂重复显示问题。
 
-分类：开源；状态：正式版本已发布，双工支持为实验性；原文日期：2026-12-31。
+分类：开源；状态：稳定版已发布；原文日期：2027-01-01。
 
-来源：[vLLM-Omni 0.36.0 发布说明](https://github.com/vllm-project/vllm-omni/releases/tag/v0.36.0)
-来源：[vLLM-Omni 双工支持合并请求](https://github.com/vllm-project/vllm-omni/pull/13432)
+来源：[Hermes Agent 1.1.3 发布说明](https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.3)
 
-### 3. Hermes Agent 发布桌面端 Canary，加入库内文本搜索
+### 3. OpenClaw 更新接入流程，增加 OpenRouter 免费入门
 
-![桌面端搜索与安装检查。库文件：按需搜索，限已索引的合格文本文件；应用内浏览器：登录弹窗，支持新标签处理；安装检查：Passed，发布页列出原生安装与聊天检查](https://caixypromise.github.io/seven-tech-newsroom/assets/visuals/hermes-agent-canary-20261231.svg)
+![免费入口先验证再切换。连接：OpenRouter 登录，没有模型连接时提供免费开始选项；验证：首次回复，成功后才切换默认模型；保留：已有密钥，付费备用模型仍可能计费](https://caixypromise.github.io/seven-tech-newsroom/assets/visuals/openclaw-20261227-20270101.svg)
 
-功能和冒烟状态来自维护者的 Canary 发布说明。
+官方文档说明每日限额和数据使用条件；付费备用模型可能收费。
 
-Hermes Agent 发布 1.1.2 的 Canary 构建，桌面端可按需搜索库内符合条件的文本文件。
+OpenClaw 2026.12.27 修补版在无模型连接时提供 OpenRouter 免费入门，并修复部分聊天与更新问题。
 
-Nous Research 12 月 31 日发布 Hermes Agent 1.1.2 的 Canary 构建。更新说明列出桌面端按需搜索库内符合条件的文本文件、在应用内浏览器处理登录弹窗和新标签，以及保存文件后保留编辑器等改动。
+OpenClaw 1 月 1 日发布 2026.12.27。终端和网页引导在没有 AI 连接时提供免费开始选项，用户可登录 OpenRouter；每日限额和模型的数据使用条件仍适用，已配置的付费备用模型可能产生费用。
 
-发布页提供 Apple Silicon macOS 的 DMG，以及 Windows ARM64、x64 的 MSIX。原生冒烟表将 macOS 的 DMG 和 ZIP、两种 Windows MSIX 的安装与聊天检查标为通过。此次为 Canary 预览构建，检查结果来自维护者；文本搜索只覆盖已索引的文本文件，仍需在目标环境中验证。
+发布说明称，设置流程保留已有密钥，免费模型首次回复成功后才切换默认值。版本还修复了关闭浏览器标签后部分回复失败的问题，以及作为系统服务运行的 Linux 网关在后续更新时丢失回复的问题。更新相关修复从安装该版本后的后续更新开始生效。
 
-分类：开源；状态：Canary 预览已发布；原文日期：2026-12-31。
+分类：开源；状态：修补版已发布；原文日期：2027-01-01。
 
-来源：[Hermes Agent Canary 发布说明](https://github.com/NousResearch/hermes-agent/releases/tag/canary.20261231T064742Z-v1.1.2)
-来源：[Hermes Agent 文本搜索合并请求](https://github.com/NousResearch/hermes-agent/pull/179953)
+来源：[OpenClaw 版本记录](https://github.com/openclaw/openclaw/releases/tag/v2026.12.27)
+来源：[OpenClaw 官方发布文档](https://docs.openclaw.ai/releases/2026.12.27)
 
-### 4. 马斯克称 Grok 5 测试版向少量用户开放
+### 4. AutoGPT 0.12.32 修复工作流账户与时间设置
 
-![开放范围与待核实项目。测试范围：少量用户，马斯克称用于收集反馈；工程基准：未公布分数，未列任务与对照模型；公开接入：时间未公布，帖文未给出申请入口或价格](https://caixypromise.github.io/seven-tech-newsroom/assets/visuals/grok-5-select-beta-20261231.svg)
+![工作流修复的两个重点。步骤连接：保留账户，保留仍适用的本人连接及所选文件；计划时间：午夜 12 点，修正显示和保存时的时间偏差；升级范围：无迁移，发布说明称无数据库或配置变更](https://caixypromise.github.io/seven-tech-newsroom/assets/visuals/autogpt-01232-20270101.svg)
 
-开放范围来自马斯克帖文；未公布可复核的工程测试数据。
+发布说明建议此前由 Otto 修改过工作流的用户检查账户。
 
-马斯克称 Grok 5 beta 已向少量用户开放以收集反馈，尚未公开工程测试的具体分数或普遍接入方式。
+AutoGPT Platform 0.12.32 修复 Otto 修改工作流时丢失仍适用的本人连接和所选文件的问题，并修正午夜时间显示。
 
-马斯克在 12 月 31 日的 X 帖文中称，新模型可以叫作 Grok 5，测试版已向少量用户开放，目的是收集仍需改进之处的反馈。他同时称，模型在部分 Tesla 和 SpaceX 的真实工程基准上超过已公开的前沿模型。
+AutoGPT Platform 在新加坡时间 1 月 2 日 07:08 发布 0.12.32。发布说明称，Otto 修改工作流时原先会移除步骤里连接的账户和选中的 Google Drive 文件。修复后，原有步骤中属于本人且仍适用的连接及其所选文件会保留；连接不再适用时，用户仍需重新连接。
 
-帖文没有列出任务、对照模型、分数或测试方法，也没有公布公开申请入口、API 价格和全面开放日期。现阶段只能确认这是马斯克对有限测试的表述，无法据此判断模型在其他任务上的表现。
+版本还修复工作流计划将午夜 12 点显示为上午 9 点、甚至可能按错误时间保存的问题，并调整开启系统减少动态效果时的界面显示。维护者建议曾让 Otto 修改工作流的用户检查步骤是否仍关联账户；本次没有数据库或配置变更。
 
-分类：模型；状态：有限测试由马斯克宣布；原文日期：2026-12-31。
+分类：开源；状态：修补版已发布；原文日期：2027-01-01。
 
-来源：[马斯克在 X 的公告](https://x.com/elonmusk/status/2138440381725319215)
-来源：[BSCN 报道](https://bsc.news/news/musk-grok-5-beta-select-users)
+来源：[AutoGPT Platform 0.12.32](https://github.com/Significant-Gravitas/AutoGPT/releases/tag/autogpt-platform-beta-v0.12.32)
+来源：[AutoGPT 工作流修复实现](https://github.com/Significant-Gravitas/AutoGPT/pull/19163)
 
 ## GitHub 今日关注
 
-采集时间：2027-01-01 08:02 UTC+8。数值沿用 GitHub 页面原样显示的 “stars today” 标签，不宣称为北京时间滚动 24 小时数据。
+采集时间：2027-01-02 08:00 UTC+8。数值沿用 GitHub 页面原样显示的 “stars today” 标签，不宣称为北京时间滚动 24 小时数据。
 
-1. [0x0funky/agent-sprite-forge](https://github.com/0x0funky/agent-sprite-forge) · 1,260 stars today · 15,922 total Stars · 1,288 forks
-2. [mattpocock/skills](https://github.com/mattpocock/skills) · 1,489 stars today · 363,584 total Stars · 30,739 forks
-3. [KeygraphHQ/shannon](https://github.com/KeygraphHQ/shannon) · 207 stars today · 55,990 total Stars · 6,609 forks
-4. [opendatalab/MinerU](https://github.com/opendatalab/MinerU) · 968 stars today · 90,562 total Stars · 7,270 forks
-5. [soxoj/maigret](https://github.com/soxoj/maigret) · 152 stars today · 42,921 total Stars · 3,573 forks
+1. [physicsdolphin/nv-uefi-unlocker](https://github.com/physicsdolphin/nv-uefi-unlocker) · 1,564 stars today · 9,524 total Stars · 646 forks
+2. [mattpocock/skills](https://github.com/mattpocock/skills) · 1,051 stars today · 364,786 total Stars · 30,849 forks
+3. [firecrawl/firecrawl](https://github.com/firecrawl/firecrawl) · 909 stars today · 228,320 total Stars · 11,923 forks
+4. [t8y2/motty](https://github.com/t8y2/motty) · 124 stars today · 6,893 total Stars · 625 forks
+5. [AlexsJones/llmfit](https://github.com/AlexsJones/llmfit) · 45 stars today · 42,460 total Stars · 2,812 forks
 
 榜单来源：[https://github.com/trending?since=daily](https://github.com/trending?since=daily)。
 
-**0x0funky/agent-sprite-forge**：项目提供给编码智能体使用的技能，用文字需求制作二维游戏角色、动作和地图。 适合：适合制作二维游戏素材和可在浏览器试玩的原型。 项目原始资料：[项目文档](https://github.com/0x0funky/agent-sprite-forge/blob/main/README.md)。
+**firecrawl/firecrawl**：Firecrawl 提供网页抓取、Markdown 输出及本地 MCP 服务，云端另有搜索等功能。 适合：适合给需要读取网页的智能体接入结构化内容。 项目原始资料：[项目文档](https://github.com/firecrawl/firecrawl/blob/main/README.md)。
 
-**opendatalab/MinerU**：MinerU 可解析 PDF 和办公文档，提取文字、表格、公式与图像并输出 Markdown 或结构化 JSON。 适合：适合把扫描文档和复杂版式整理成检索或模型输入。 项目原始资料：[项目文档](https://github.com/opendatalab/MinerU/blob/master/README.md)。
+**AlexsJones/llmfit**：llmfit 检测 CPU、内存和 GPU 等配置，推荐可运行的模型与量化版本。 适合：适合在本机或集群部署前做硬件与模型匹配。 项目原始资料：[项目文档](https://github.com/AlexsJones/llmfit/blob/main/README.md)。
 
 **历史归档**
 
+- [2027-01-02 · Arcee 发布循环基座模型，开源智能体更新会话与工作流](archive/2027-01-02.md)
 - [2027-01-01 · 千问更新语音服务，开源推理工具扩展多模态支持](archive/2027-01-01.md)
 - [2026-12-31 · 千问更新图像编辑，开源工具扩展智能体运行能力](archive/2026-12-31.md)
 - [2026-12-30 · 语音模型开放权重，Google 披露测试环境入侵](archive/2026-12-30.md)

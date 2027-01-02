@@ -25189,6 +25189,375 @@
         "模型"
       ],
       "corrections": []
+    },
+    {
+      "id": "arcee-neo-flash-lite-base-20270101",
+      "category": "模型",
+      "title": "Arcee 发布 Neo 基座模型，Flash 采用循环层",
+      "summary": "Arcee 发布 Neo-Flash-Base 和 Neo-Lite-Base。团队称 Flash 在训练后段引入循环层，Lite 则扩展了训练数据量。",
+      "body": [
+        "Arcee 在新加坡时间 1 月 2 日 01:00 发布 Neo-Flash-Base 和 Neo-Lite-Base，称它们是 Trinity 之后第二代预训练模型。Flash 有 4260 亿总参数，单次通过激活约 70.4 亿参数；中间层循环后，每个 token 的权重激活量按重复计算约为 131.9 亿。Lite 有 2060 亿总参数，每个 token 激活约 40.7 亿。",
+        "团队称 Flash 在 18 万亿个 token 的训练中，最后 7.5 万亿 token 使用中间层循环，让这些层共运行三遍，使 48 层模型的有效深度扩至 96 层。训练先使用 64K 上下文，再用 3 万亿 token 做 512K 上下文训练；Lite 的训练量为 65 万亿 token。",
+        "这些是基座模型，适合有算力的团队下载权重做评测或继续训练。Arcee 报告了内部评测和训练效率结果，尚不能据此推断对话模型在真实业务中的效果；循环带来的推理成本也需按硬件和任务实测。"
+      ],
+      "facts": [
+        "Flash 总参数 426B，单次通过激活 7.04B；计入循环约 13.19B 权重激活。",
+        "Flash 训练 18T tokens，后 7.5T 使用循环；Lite 训练 65T tokens。",
+        "Flash 先用 64K 上下文，再以 3T tokens 进行 512K 上下文训练。"
+      ],
+      "context": "规格和训练结果来自 Arcee；基座模型需另行验证下游表现。",
+      "status": "已发布基座权重，性能由团队报告",
+      "published_at": "2027-01-01",
+      "publication_precision": "date",
+      "source_event_time": "2027-01-01T17:00:00Z",
+      "sources": [
+        {
+          "publisher": "Arcee AI 发布文章",
+          "url": "https://www.arcee.ai/blog/introducing-neo-flash-base-and-neo-lite-base",
+          "published_at": "2027-01-01",
+          "accessed_at": "2027-01-02T00:05:47.464672+00:00",
+          "title": "Arcee 发布 Neo 基座模型，Flash 采用循环层"
+        }
+      ],
+      "graphic": {
+        "layout": "specs",
+        "theme": "violet",
+        "eyebrow": "Arcee Neo Base",
+        "title": "两款基座的训练与激活规模",
+        "caption": "参数和训练量来自 Arcee；Flash 的循环激活量计入重复计算。",
+        "source_refs": [
+          0
+        ],
+        "items": [
+          {
+            "label": "Neo-Lite",
+            "value": "206B 总参数",
+            "detail": "每 token 激活 4.07B，训练 65T tokens"
+          },
+          {
+            "label": "Neo-Flash",
+            "value": "426B 总参数",
+            "detail": "单次激活 7.04B，训练 18T tokens"
+          },
+          {
+            "label": "Flash 循环",
+            "value": "13.19B 激活量",
+            "detail": "中间层共运行三遍，计入重复使用"
+          }
+        ]
+      },
+      "issue_date": "2027-01-02",
+      "discovered_at": "2027-01-02T00:14:11.423014+00:00",
+      "verified_at": "2027-01-02T00:14:11.423014+00:00",
+      "visual": "grid",
+      "tags": [
+        "模型"
+      ],
+      "corrections": []
+    },
+    {
+      "id": "qwen-code-0360-20270101",
+      "category": "开源",
+      "title": "Qwen Code 0.36 更新会话设置与权限审批",
+      "summary": "Qwen Code 0.36.0 为托管会话加入推理强度控制，并调整 Web Shell 重载和只读命令的审批行为。",
+      "body": [
+        "Qwen Code 1 月 1 日发布 0.36.0。托管会话可在输入框预览和切换推理强度或开关思考；Web Shell 重载运行时可将工作区的权限、审批模式、工具、提供方、钩子和技能设置应用到现有 ACP 会话。忙碌会话可能只应用部分设置，空闲后需再次重载。",
+        "在逐次询问的权限模式下，未被已有规则覆盖的只读命令若使用未知选项或读取允许范围外的路径，会要求审批。Auto 模式仍放行普通跨工作区读取，但会对已知敏感位置要求确认。带扩展包的外部 Worker 默认可运行后台 Shell 和 Monitor；其他 Worker 的开关仍默认关闭。"
+      ],
+      "facts": [
+        "托管会话可调整推理强度；重载可更新现有 ACP 会话，忙碌会话可能需空闲后重载。",
+        "询问模式下审批受已有规则、命令选项和路径影响；Auto 仍放行普通跨工作区读取。",
+        "带扩展包的外部 Worker 默认支持后台 Shell 和 Monitor；其他 Worker 的两个开关仍默认关闭。"
+      ],
+      "context": "外部 Worker 的默认行为由后续实现改为开启；部署时应先更新服务端和 Harness，再更新 Worker。",
+      "status": "版本已发布",
+      "published_at": "2027-01-01",
+      "publication_precision": "date",
+      "source_event_time": "2027-01-01T07:03:35Z",
+      "sources": [
+        {
+          "publisher": "Qwen Code 0.36.0",
+          "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.36.0",
+          "published_at": "2027-01-01",
+          "accessed_at": "2027-01-02T00:05:47.464672+00:00",
+          "title": "Qwen Code 0.36 更新会话设置与权限审批"
+        },
+        {
+          "publisher": "Qwen Code 后台任务默认设置",
+          "url": "https://github.com/QwenLM/qwen-code/pull/23474",
+          "published_at": null,
+          "accessed_at": "2027-01-02T00:07:18.875628+00:00",
+          "title": "Qwen Code 0.36 更新会话设置与权限审批"
+        },
+        {
+          "publisher": "Qwen Code 会话重载实现",
+          "url": "https://github.com/QwenLM/qwen-code/pull/23309",
+          "published_at": null,
+          "accessed_at": "2027-01-02T00:07:18.875628+00:00",
+          "title": "Qwen Code 0.36 更新会话设置与权限审批"
+        },
+        {
+          "publisher": "Qwen Code 只读审批实现",
+          "url": "https://github.com/QwenLM/qwen-code/pull/23195",
+          "published_at": null,
+          "accessed_at": "2027-01-02T00:07:18.875628+00:00",
+          "title": "Qwen Code 0.36 更新会话设置与权限审批"
+        },
+        {
+          "publisher": "Qwen Code Auto 模式审批修订",
+          "url": "https://github.com/QwenLM/qwen-code/pull/23281",
+          "published_at": null,
+          "accessed_at": "2027-01-02T00:07:18.875628+00:00",
+          "title": "Qwen Code 0.36 更新会话设置与权限审批"
+        }
+      ],
+      "graphic": {
+        "layout": "specs",
+        "theme": "teal",
+        "eyebrow": "Qwen Code 0.36",
+        "title": "会话设置如何生效",
+        "caption": "版本说明及后续实现区分询问和 Auto 模式；已授权规则会影响审批。",
+        "source_refs": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "items": [
+          {
+            "label": "输入框",
+            "value": "推理强度",
+            "detail": "托管会话可预览和切换"
+          },
+          {
+            "label": "重载运行时",
+            "value": "现有 ACP 会话",
+            "detail": "忙碌会话可能需空闲后重载"
+          },
+          {
+            "label": "只读命令",
+            "value": "按条件审批",
+            "detail": "询问模式下按规则与路径判断"
+          }
+        ]
+      },
+      "issue_date": "2027-01-02",
+      "discovered_at": "2027-01-02T00:14:11.423014+00:00",
+      "verified_at": "2027-01-02T00:14:11.423014+00:00",
+      "visual": "grid",
+      "tags": [
+        "开源"
+      ],
+      "corrections": []
+    },
+    {
+      "id": "hermes-agent-113-stable-20270101",
+      "category": "开源",
+      "title": "Hermes Agent 1.1.3 将本地转写设为默认",
+      "summary": "Hermes Agent 发布 1.1.3 稳定版，桌面市场新增预设智能体，本地转写成为默认选项。",
+      "body": [
+        "Hermes Agent 在新加坡时间 1 月 2 日 03:26 发布 1.1.3 稳定版。发布说明称，市场的 Agents 页提供 13 个预设智能体，添加后各自保留聊天和设置；例行任务初始暂停，模型密钥需用户选择才复制。",
+        "新版默认使用本地 TinyASR 转写，团队称可识别 75 种语言，按需下载约 35 MB 的语言模型。此前由系统自动指向 Nous 订阅的设置会迁移；用户自行选择的语音引擎保留。发布说明同时列出双窗口打开同一聊天时的短暂重复显示问题。"
+      ],
+      "facts": [
+        "1.1.3 的市场列出 13 个预设智能体，例行任务初始暂停。",
+        "发布方称 TinyASR 支持 75 种语言，按需下载约 35 MB 的模型。",
+        "用户自行选择的语音引擎保留；同一聊天双窗口有短暂显示问题。"
+      ],
+      "context": "语言数量及模型大小为发布方说明，具体识别质量仍需实测。",
+      "status": "稳定版已发布",
+      "published_at": "2027-01-01",
+      "publication_precision": "date",
+      "source_event_time": "2027-01-01T19:26:41Z",
+      "sources": [
+        {
+          "publisher": "Hermes Agent 1.1.3 发布说明",
+          "url": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.3",
+          "published_at": "2027-01-01",
+          "accessed_at": "2027-01-02T00:05:47.464672+00:00",
+          "title": "Hermes Agent 1.1.3 将本地转写设为默认"
+        }
+      ],
+      "graphic": {
+        "layout": "specs",
+        "theme": "blue",
+        "eyebrow": "Hermes Agent 1.1.3",
+        "title": "市场与语音的两项变化",
+        "caption": "数量和大小来自发布说明；双窗口显示问题仍存在。",
+        "source_refs": [
+          0
+        ],
+        "items": [
+          {
+            "label": "智能体市场",
+            "value": "13 个预设",
+            "detail": "各自保留聊天与设置，例行任务初始暂停"
+          },
+          {
+            "label": "本地转写",
+            "value": "75 种语言",
+            "detail": "团队称按语言下载约 35 MB 模型"
+          },
+          {
+            "label": "已知问题",
+            "value": "双窗口显示",
+            "detail": "消息可能短暂错序或重复显示"
+          }
+        ]
+      },
+      "issue_date": "2027-01-02",
+      "discovered_at": "2027-01-02T00:14:11.423014+00:00",
+      "verified_at": "2027-01-02T00:14:11.423014+00:00",
+      "visual": "grid",
+      "tags": [
+        "开源"
+      ],
+      "corrections": []
+    },
+    {
+      "id": "openclaw-20261227-20270101",
+      "category": "开源",
+      "title": "OpenClaw 更新接入流程，增加 OpenRouter 免费入门",
+      "summary": "OpenClaw 2026.12.27 修补版在无模型连接时提供 OpenRouter 免费入门，并修复部分聊天与更新问题。",
+      "body": [
+        "OpenClaw 1 月 1 日发布 2026.12.27。终端和网页引导在没有 AI 连接时提供免费开始选项，用户可登录 OpenRouter；每日限额和模型的数据使用条件仍适用，已配置的付费备用模型可能产生费用。",
+        "发布说明称，设置流程保留已有密钥，免费模型首次回复成功后才切换默认值。版本还修复了关闭浏览器标签后部分回复失败的问题，以及作为系统服务运行的 Linux 网关在后续更新时丢失回复的问题。更新相关修复从安装该版本后的后续更新开始生效。"
+      ],
+      "facts": [
+        "免费入门通过 OpenRouter 登录，受每日限额和模型数据使用条件约束。",
+        "首次回复成功后才切换默认模型，已有密钥保留。",
+        "作为系统服务运行的 Linux 网关可在后续更新中恢复回复；安装本版的更新不受保护。"
+      ],
+      "context": "免费入口不保证所有调用免费；付费备用模型仍可能计费。",
+      "status": "修补版已发布",
+      "published_at": "2027-01-01",
+      "publication_precision": "date",
+      "source_event_time": "2027-01-01T15:43:47Z",
+      "sources": [
+        {
+          "publisher": "OpenClaw 版本记录",
+          "url": "https://github.com/openclaw/openclaw/releases/tag/v2026.12.27",
+          "published_at": "2027-01-01",
+          "accessed_at": "2027-01-02T00:05:47.464672+00:00",
+          "title": "OpenClaw 更新接入流程，增加 OpenRouter 免费入门"
+        },
+        {
+          "publisher": "OpenClaw 官方发布文档",
+          "url": "https://docs.openclaw.ai/releases/2026.12.27",
+          "published_at": null,
+          "accessed_at": "2027-01-02T00:05:47.464672+00:00",
+          "title": "OpenClaw 更新接入流程，增加 OpenRouter 免费入门"
+        }
+      ],
+      "graphic": {
+        "layout": "specs",
+        "theme": "amber",
+        "eyebrow": "OpenClaw 2026.12.27",
+        "title": "免费入口先验证再切换",
+        "caption": "官方文档说明每日限额和数据使用条件；付费备用模型可能收费。",
+        "source_refs": [
+          0,
+          1
+        ],
+        "items": [
+          {
+            "label": "连接",
+            "value": "OpenRouter 登录",
+            "detail": "没有模型连接时提供免费开始选项"
+          },
+          {
+            "label": "验证",
+            "value": "首次回复",
+            "detail": "成功后才切换默认模型"
+          },
+          {
+            "label": "保留",
+            "value": "已有密钥",
+            "detail": "付费备用模型仍可能计费"
+          }
+        ]
+      },
+      "issue_date": "2027-01-02",
+      "discovered_at": "2027-01-02T00:14:11.423014+00:00",
+      "verified_at": "2027-01-02T00:14:11.423014+00:00",
+      "visual": "grid",
+      "tags": [
+        "开源"
+      ],
+      "corrections": []
+    },
+    {
+      "id": "autogpt-01232-20270101",
+      "category": "开源",
+      "title": "AutoGPT 0.12.32 修复工作流账户与时间设置",
+      "summary": "AutoGPT Platform 0.12.32 修复 Otto 修改工作流时丢失仍适用的本人连接和所选文件的问题，并修正午夜时间显示。",
+      "body": [
+        "AutoGPT Platform 在新加坡时间 1 月 2 日 07:08 发布 0.12.32。发布说明称，Otto 修改工作流时原先会移除步骤里连接的账户和选中的 Google Drive 文件。修复后，原有步骤中属于本人且仍适用的连接及其所选文件会保留；连接不再适用时，用户仍需重新连接。",
+        "版本还修复工作流计划将午夜 12 点显示为上午 9 点、甚至可能按错误时间保存的问题，并调整开启系统减少动态效果时的界面显示。维护者建议曾让 Otto 修改工作流的用户检查步骤是否仍关联账户；本次没有数据库或配置变更。"
+      ],
+      "facts": [
+        "原有步骤中属于本人且仍适用的连接及其选定文件会保留；不适用的连接须重新选择。",
+        "修复午夜 12 点可能显示或保存为上午 9 点的问题。",
+        "无数据库或配置变更；此前受影响的工作流仍建议检查。"
+      ],
+      "context": "修复适用于新版本，已受影响的旧工作流需要用户检查。",
+      "status": "修补版已发布",
+      "published_at": "2027-01-01",
+      "publication_precision": "date",
+      "source_event_time": "2027-01-01T23:08:41Z",
+      "sources": [
+        {
+          "publisher": "AutoGPT Platform 0.12.32",
+          "url": "https://github.com/Significant-Gravitas/AutoGPT/releases/tag/autogpt-platform-beta-v0.12.32",
+          "published_at": "2027-01-01",
+          "accessed_at": "2027-01-02T00:05:47.464672+00:00",
+          "title": "AutoGPT 0.12.32 修复工作流账户与时间设置"
+        },
+        {
+          "publisher": "AutoGPT 工作流修复实现",
+          "url": "https://github.com/Significant-Gravitas/AutoGPT/pull/19163",
+          "published_at": null,
+          "accessed_at": "2027-01-02T00:10:01.502383+00:00",
+          "title": "AutoGPT 0.12.32 修复工作流账户与时间设置"
+        }
+      ],
+      "graphic": {
+        "layout": "specs",
+        "theme": "teal",
+        "eyebrow": "AutoGPT Platform 0.12.32",
+        "title": "工作流修复的两个重点",
+        "caption": "发布说明建议此前由 Otto 修改过工作流的用户检查账户。",
+        "source_refs": [
+          0,
+          1
+        ],
+        "items": [
+          {
+            "label": "步骤连接",
+            "value": "保留账户",
+            "detail": "保留仍适用的本人连接及所选文件"
+          },
+          {
+            "label": "计划时间",
+            "value": "午夜 12 点",
+            "detail": "修正显示和保存时的时间偏差"
+          },
+          {
+            "label": "升级范围",
+            "value": "无迁移",
+            "detail": "发布说明称无数据库或配置变更"
+          }
+        ]
+      },
+      "issue_date": "2027-01-02",
+      "discovered_at": "2027-01-02T00:14:11.423014+00:00",
+      "verified_at": "2027-01-02T00:14:11.423014+00:00",
+      "visual": "grid",
+      "tags": [
+        "开源"
+      ],
+      "corrections": []
     }
   ],
   "issues": [
@@ -27177,7 +27546,121 @@
       "updated_at": "2027-01-01T00:32:28.560955+00:00",
       "kind": "每日精选",
       "metric_snapshot": "data/issues/2027-01-01.json"
+    },
+    {
+      "date": "2027-01-02",
+      "title": "Arcee 发布循环基座模型，开源智能体更新会话与工作流",
+      "dek": "Arcee 发布 Neo-Flash 和 Neo-Lite；Qwen Code、Hermes Agent、OpenClaw 和 AutoGPT 更新。",
+      "coverage": "2027-01-01 08:00 之后至 2027-01-02 08:00（Asia/Singapore）",
+      "lead_ids": [
+        "arcee-neo-flash-lite-base-20270101"
+      ],
+      "presentation": {
+        "schema_version": 1,
+        "deep_dive": {
+          "event_id": "arcee-neo-flash-lite-base-20270101",
+          "what_changed": "Trinity Large 每次选择 256 个路由专家中的 4 个；Neo-Flash 选择 576 个中的 4 个，并在训练后段加入中间层循环。",
+          "who_can_use": "有足够算力的团队可获取基座权重，用于继续训练和评测；它们不是开箱即用的对话产品。",
+          "unverified": "训练效率与评测由 Arcee 报告。循环后的推理成本、长上下文和真实业务表现仍需按目标环境独立验证。"
+        },
+        "brief_event_ids": [
+          "qwen-code-0360-20270101",
+          "hermes-agent-113-stable-20270101",
+          "openclaw-20261227-20270101",
+          "autogpt-01232-20270101"
+        ],
+        "github_trending": {
+          "schema_version": 1,
+          "status": "available",
+          "source_url": "https://github.com/trending?since=daily",
+          "collected_at": "2027-01-02T00:00:12.228829+00:00",
+          "stats_scope": "GitHub page label: stars today",
+          "entries": [
+            {
+              "rank": 1,
+              "repository": "physicsdolphin/nv-uefi-unlocker",
+              "url": "https://github.com/physicsdolphin/nv-uefi-unlocker",
+              "description": "UEFI pre-driver NVIDIA GPU unlocker ( SS+rebar+GPC/TPC etc.) for Windows Linux Hackintosh and all EFI-bootable system (Rust): SEC2 scrubber -> FWSEC/WPR2 -> signed Booter -> general-purpose arbitrary-PLM-attack falcgen-payload. Verified on most RTX 20 30 40 & GTX 16 Series.",
+              "language": "Rust",
+              "stars_today": 1564,
+              "stats_label": "1,564 stars today",
+              "total_stars": 9524,
+              "forks": 646
+            },
+            {
+              "rank": 2,
+              "repository": "mattpocock/skills",
+              "url": "https://github.com/mattpocock/skills",
+              "description": "Skills for Real Engineers. Straight from my .agents directory.",
+              "language": "Shell",
+              "stars_today": 1051,
+              "stats_label": "1,051 stars today",
+              "total_stars": 364786,
+              "forks": 30849
+            },
+            {
+              "rank": 3,
+              "repository": "firecrawl/firecrawl",
+              "url": "https://github.com/firecrawl/firecrawl",
+              "description": "Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else.",
+              "language": "TypeScript",
+              "stars_today": 909,
+              "stats_label": "909 stars today",
+              "total_stars": 228320,
+              "forks": 11923
+            },
+            {
+              "rank": 4,
+              "repository": "t8y2/motty",
+              "url": "https://github.com/t8y2/motty",
+              "description": "SSH, SFTP, port forwarding, VNC/RDP, AI assistant and MCP in one native window — Go desktop app on Viva, no webview. Also runs in a browser via Docker.",
+              "language": "Go",
+              "stars_today": 124,
+              "stats_label": "124 stars today",
+              "total_stars": 6893,
+              "forks": 625
+            },
+            {
+              "rank": 5,
+              "repository": "AlexsJones/llmfit",
+              "url": "https://github.com/AlexsJones/llmfit",
+              "description": "Hundreds of models & providers. One command to find what runs on your hardware.",
+              "language": "Rust",
+              "stars_today": 45,
+              "stats_label": "45 stars today",
+              "total_stars": 42460,
+              "forks": 2812
+            }
+          ],
+          "featured": [
+            {
+              "repository": "firecrawl/firecrawl",
+              "evidence_url": "https://github.com/firecrawl/firecrawl/blob/main/README.md",
+              "use_case": "Firecrawl 提供网页抓取、Markdown 输出及本地 MCP 服务，云端另有搜索等功能。",
+              "best_fit": "适合给需要读取网页的智能体接入结构化内容。"
+            },
+            {
+              "repository": "AlexsJones/llmfit",
+              "evidence_url": "https://github.com/AlexsJones/llmfit/blob/main/README.md",
+              "use_case": "llmfit 检测 CPU、内存和 GPU 等配置，推荐可运行的模型与量化版本。",
+              "best_fit": "适合在本机或集群部署前做硬件与模型匹配。"
+            }
+          ]
+        }
+      },
+      "event_ids": [
+        "arcee-neo-flash-lite-base-20270101",
+        "qwen-code-0360-20270101",
+        "hermes-agent-113-stable-20270101",
+        "openclaw-20261227-20270101",
+        "autogpt-01232-20270101"
+      ],
+      "number": "050",
+      "published_at": "2027-01-02T00:14:11.423014+00:00",
+      "updated_at": "2027-01-02T00:14:11.423014+00:00",
+      "kind": "每日精选",
+      "metric_snapshot": "data/issues/2027-01-02.json"
     }
   ],
-  "updated_at": "2027-01-01T00:32:28.560955+00:00"
+  "updated_at": "2027-01-02T00:14:11.423014+00:00"
 }
